@@ -1,0 +1,845 @@
+{
+  "schema_version": "archie.experiment-record.v1",
+  "schema_revision": 2,
+  "run_id": "run:9cee087c797649298665eadfb8cd871c",
+  "benchmark_version": "fixture-heldout-v1",
+  "benchmark_snapshot": {
+    "schema_version": "archie.benchmark.v1",
+    "version": "fixture-heldout-v1",
+    "split": "held_out",
+    "research_question": "Does source-backed dependency-graph context improve factual correctness on multi-hop C# architecture questions, compared with source-only retrieval using the same local model and context ceiling?",
+    "source": {
+      "id": "fixture",
+      "content_hash": "sha256:450aba2d1f8f30230a7cda5eda6481632adabd6b9ca0515db80eadaccd4a1f7d",
+      "revision": "6879c6fc301ec3443184dca60daab5fe9467ce86",
+      "provenance_note": "Tracked fixture at this project revision; source hash freezes indexed source/project bytes."
+    },
+    "review": {
+      "status": "approved",
+      "reviewer": "Rosa Cortes",
+      "reviewed_at": "2026-11-14T03:18:48.258000+00:00"
+    },
+    "questions": [
+      {
+        "schema_version": "archie.benchmark-question.v1",
+        "schema_revision": 2,
+        "id": "question:fixture-ho-create-interface-path",
+        "question": "What connects Fixture.App.Controller.Create to Fixture.Core.IService?",
+        "expected_facts": [
+          {
+            "id": "fact:fixture-ho-create-interface-path-1",
+            "text": "Controller.Create constructs a Service with new Service()."
+          },
+          {
+            "id": "fact:fixture-ho-create-interface-path-2",
+            "text": "Service implements IService."
+          }
+        ],
+        "dependency_depth": 2,
+        "category": "path",
+        "expected_action": "answer",
+        "acceptable_citations": [
+          "App/Controller.cs:10-10",
+          "Core/Service.cs:5-5"
+        ],
+        "review_notes": "The Controller field and constructor parameter of type IService are a direct dependency, not the path asked for. Added by Rosa Cortes on 2026-11-14; drafted with Claude and manually verified against the source. Held out: frozen and never run during development."
+      }
+    ]
+  },
+  "answers": [
+    {
+      "schema_version": "archie.answer-record.v1",
+      "schema_revision": 2,
+      "question_id": "question:fixture-ho-create-interface-path",
+      "question": "What connects Fixture.App.Controller.Create to Fixture.Core.IService?",
+      "index_id": "index:6a2bf98e4ab8459687c9be04908c19f9",
+      "mode": "source",
+      "answer": "- The dependency from Fixture.App.Controller.Create to Fixture.Core.IService is established through the constructor injection of IService into the Controller class, as the Controller class takes an IService parameter in its constructor and uses it in the Handle method and in the Create method via the service instance [evidence:1]",
+      "claims": [
+        {
+          "id": "claim:1",
+          "text": "The dependency from Fixture.App.Controller.Create to Fixture.Core.IService is established through the constructor injection of IService into the Controller class, as the Controller class takes an IService parameter in its constructor and uses it in the Handle method and in the Create method via the service instance",
+          "evidence_ids": [
+            "evidence:1"
+          ],
+          "support_status": "uncertain"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "evidence:1",
+          "kind": "source_span",
+          "source": {
+            "path": "App/Controller.cs",
+            "start_line": 1,
+            "start_column": 1,
+            "end_line": 12,
+            "end_column": 1
+          }
+        },
+        {
+          "id": "evidence:2",
+          "kind": "source_span",
+          "source": {
+            "path": "Core/Service.cs",
+            "start_line": 1,
+            "start_column": 1,
+            "end_line": 8,
+            "end_column": 1
+          }
+        },
+        {
+          "id": "evidence:3",
+          "kind": "source_span",
+          "source": {
+            "path": "Core/Cycles.cs",
+            "start_line": 1,
+            "start_column": 1,
+            "end_line": 4,
+            "end_column": 43
+          }
+        }
+      ],
+      "context_chunk_ids": [
+        "chunk:3d3d6c3b9c92f9551090f0d7cffb3d4704f2cbf7ceca9562b79b874ab9b72b57",
+        "chunk:0e9444d672f7934575082671d93c74d5b748736dcacf0c099a8cf306b6276913",
+        "chunk:16ea7907c9504b4844aeb36204d0782fd145529fa561e53b5222fc61e01d5d90"
+      ],
+      "status": "succeeded",
+      "extraction_status": "succeeded",
+      "source_diagnostics": [],
+      "run": {
+        "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+        "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "runtime_version": "transformers:5.22.1 torch:2.11.0+cu128 lm-format-enforcer:0.11.3",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "embedding_model_id": "sentence-transformers/all-MiniLM-L6-v2",
+        "context_tokens": 515,
+        "context_budget": 4096,
+        "max_new_tokens": 1024,
+        "timeout_seconds": 180.0,
+        "output_tokens": 76,
+        "latency_ms": 12520.190358000036,
+        "truncated": false,
+        "finish_reason": "stop",
+        "pipeline_latency_ms": 12571.012907999942
+      },
+      "raw_response": "{\"abstain\":false,\"claims\":[{\"text\":\"The dependency from Fixture.App.Controller.Create to Fixture.Core.IService is established through the constructor injection of IService into the Controller class, as the Controller class takes an IService parameter in its constructor and uses it in the Handle method and in the Create method via the service instance\",\"evidence_ids\":[\"evidence:1\"]}]}"
+    },
+    {
+      "schema_version": "archie.answer-record.v1",
+      "schema_revision": 3,
+      "question_id": "question:fixture-ho-create-interface-path",
+      "question": "What connects Fixture.App.Controller.Create to Fixture.Core.IService?",
+      "index_id": "index:6a2bf98e4ab8459687c9be04908c19f9",
+      "mode": "graph",
+      "answer": "- The connection from Fixture.App.Controller.Create to Fixture.Core.IService is established through the constructor use of Fixture.Core.Service, which implements Fixture.Core.IService [evidence:8]",
+      "claims": [
+        {
+          "id": "claim:1",
+          "text": "The connection from Fixture.App.Controller.Create to Fixture.Core.IService is established through the constructor use of Fixture.Core.Service, which implements Fixture.Core.IService",
+          "evidence_ids": [
+            "evidence:8"
+          ],
+          "support_status": "uncertain"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "evidence:1",
+          "kind": "source_span",
+          "source": {
+            "path": "App/Controller.cs",
+            "start_line": 1,
+            "start_column": 1,
+            "end_line": 12,
+            "end_column": 1
+          }
+        },
+        {
+          "id": "evidence:2",
+          "kind": "source_span",
+          "source": {
+            "path": "Core/Service.cs",
+            "start_line": 1,
+            "start_column": 1,
+            "end_line": 8,
+            "end_column": 1
+          }
+        },
+        {
+          "id": "evidence:3",
+          "kind": "source_span",
+          "source": {
+            "path": "Core/Cycles.cs",
+            "start_line": 1,
+            "start_column": 1,
+            "end_line": 4,
+            "end_column": 43
+          }
+        },
+        {
+          "id": "evidence:4",
+          "kind": "graph_path",
+          "node_ids": [
+            "type:App%2FApp.csproj:T%3AFixture.App.Controller",
+            "type:Core%2FCore.csproj:T%3AFixture.Core.IService"
+          ],
+          "edge_ids": [
+            "edge:0132e4b83e228374f59302026f334821b0e556a479dca03e32c98e312aa57ae5"
+          ]
+        },
+        {
+          "id": "evidence:5",
+          "kind": "graph_path",
+          "node_ids": [
+            "type:App%2FApp.csproj:T%3AFixture.App.Controller",
+            "type:Core%2FCore.csproj:T%3AFixture.Core.Service"
+          ],
+          "edge_ids": [
+            "edge:8d4f41fb2f2884f6c96e07e020ec4d5172c78f58af1302988a27dabd59a5e595"
+          ]
+        },
+        {
+          "id": "evidence:6",
+          "kind": "graph_path",
+          "node_ids": [
+            "type:App%2FApp.csproj:T%3AFixture.App.Controller",
+            "type:Core%2FCore.csproj:T%3AFixture.Core.IService"
+          ],
+          "edge_ids": [
+            "edge:ce59a5dc8982062dac27206b3571ffcd8738d364c6489ee199360f108680ab12"
+          ]
+        },
+        {
+          "id": "evidence:7",
+          "kind": "graph_path",
+          "node_ids": [
+            "type:App%2FApp.csproj:T%3AFixture.App.Controller",
+            "type:Core%2FCore.csproj:T%3AFixture.Core.Service"
+          ],
+          "edge_ids": [
+            "edge:df8a7bf96122b578f6470cc2a3dc8d22b078ea8732914a2ae4f070280fb44e73"
+          ]
+        },
+        {
+          "id": "evidence:8",
+          "kind": "graph_path",
+          "node_ids": [
+            "type:App%2FApp.csproj:T%3AFixture.App.Controller",
+            "type:Core%2FCore.csproj:T%3AFixture.Core.Service",
+            "type:Core%2FCore.csproj:T%3AFixture.Core.IService"
+          ],
+          "edge_ids": [
+            "edge:8d4f41fb2f2884f6c96e07e020ec4d5172c78f58af1302988a27dabd59a5e595",
+            "edge:1360c8dd5cd2691553ff9cec29a6d2e49185ec95b2bd20bb39807fe9f3c994f2"
+          ]
+        },
+        {
+          "id": "evidence:9",
+          "kind": "graph_path",
+          "node_ids": [
+            "type:App%2FApp.csproj:T%3AFixture.App.Controller",
+            "type:Core%2FCore.csproj:T%3AFixture.Core.Service",
+            "type:Core%2FCore.csproj:T%3AFixture.Core.BaseService"
+          ],
+          "edge_ids": [
+            "edge:8d4f41fb2f2884f6c96e07e020ec4d5172c78f58af1302988a27dabd59a5e595",
+            "edge:beda4d3948a142659b0a23ccbf35058c72446d2c188a25253da93b1b3990c223"
+          ]
+        }
+      ],
+      "context_chunk_ids": [
+        "chunk:3d3d6c3b9c92f9551090f0d7cffb3d4704f2cbf7ceca9562b79b874ab9b72b57",
+        "chunk:0e9444d672f7934575082671d93c74d5b748736dcacf0c099a8cf306b6276913",
+        "chunk:16ea7907c9504b4844aeb36204d0782fd145529fa561e53b5222fc61e01d5d90"
+      ],
+      "status": "succeeded",
+      "extraction_status": "succeeded",
+      "source_diagnostics": [],
+      "run": {
+        "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+        "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "runtime_version": "transformers:5.22.1 torch:2.11.0+cu128 lm-format-enforcer:0.11.3",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "embedding_model_id": "sentence-transformers/all-MiniLM-L6-v2",
+        "context_tokens": 2118,
+        "context_budget": 4096,
+        "max_new_tokens": 1024,
+        "timeout_seconds": 180.0,
+        "output_tokens": 53,
+        "latency_ms": 12255.235413000037,
+        "truncated": true,
+        "finish_reason": "stop",
+        "pipeline_latency_ms": 12362.235543999986
+      },
+      "graph_context": {
+        "index_id": "index:6a2bf98e4ab8459687c9be04908c19f9",
+        "extractor": {
+          "capabilities": [
+            "types",
+            "methods",
+            "inherits",
+            "implements",
+            "calls",
+            "field_use",
+            "constructor_use"
+          ],
+          "id": "roslyn",
+          "interface_version": "archie.extractor-interface.v1",
+          "version": "0.1.0"
+        },
+        "paths": [
+          {
+            "nodes": [
+              {
+                "id": "type:App%2FApp.csproj:T%3AFixture.App.Controller",
+                "kind": "type",
+                "name": "Controller",
+                "project_id": "project:App%2FApp.csproj",
+                "qualified_name": "Fixture.App.Controller",
+                "source": {
+                  "end_column": 1,
+                  "end_line": 12,
+                  "path": "App/Controller.cs",
+                  "start_column": 1,
+                  "start_line": 5
+                }
+              },
+              {
+                "id": "type:Core%2FCore.csproj:T%3AFixture.Core.IService",
+                "kind": "type",
+                "name": "IService",
+                "project_id": "project:Core%2FCore.csproj",
+                "qualified_name": "Fixture.Core.IService",
+                "source": {
+                  "end_column": 41,
+                  "end_line": 3,
+                  "path": "Core/Service.cs",
+                  "start_column": 1,
+                  "start_line": 3
+                }
+              }
+            ],
+            "edges": [
+              {
+                "confidence": 1,
+                "from": "type:App%2FApp.csproj:T%3AFixture.App.Controller",
+                "id": "edge:0132e4b83e228374f59302026f334821b0e556a479dca03e32c98e312aa57ae5",
+                "kind": "field_use",
+                "source": {
+                  "end_column": 29,
+                  "end_line": 7,
+                  "path": "App/Controller.cs",
+                  "start_column": 22,
+                  "start_line": 7
+                },
+                "status": "extracted",
+                "to": "type:Core%2FCore.csproj:T%3AFixture.Core.IService"
+              }
+            ],
+            "source_chunks": [
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:3d3d6c3b9c92f9551090f0d7cffb3d4704f2cbf7ceca9562b79b874ab9b72b57",
+                "path": "App/Controller.cs",
+                "start_line": 1,
+                "start_column": 1,
+                "end_line": 12,
+                "end_column": 1,
+                "text": "using Fixture.Core;\n\nnamespace Fixture.App;\n\npublic class Controller\n{\n    private readonly IService service;\n    public Controller(IService service) { this.service = service; }\n    public void Handle() { service.Run(); }\n    public Service Create() => new Service();\n    public Service CreateImplicit() => new();\n}",
+                "content_hash": "sha256:92dd268e5364ad1866876652271f8324fd05de1a1bef3471b752e4e381bc437b",
+                "token_estimate": 85
+              }
+            ],
+            "evidence_id": "evidence:4"
+          },
+          {
+            "nodes": [
+              {
+                "id": "type:App%2FApp.csproj:T%3AFixture.App.Controller",
+                "kind": "type",
+                "name": "Controller",
+                "project_id": "project:App%2FApp.csproj",
+                "qualified_name": "Fixture.App.Controller",
+                "source": {
+                  "end_column": 1,
+                  "end_line": 12,
+                  "path": "App/Controller.cs",
+                  "start_column": 1,
+                  "start_line": 5
+                }
+              },
+              {
+                "id": "type:Core%2FCore.csproj:T%3AFixture.Core.Service",
+                "kind": "type",
+                "name": "Service",
+                "project_id": "project:Core%2FCore.csproj",
+                "qualified_name": "Fixture.Core.Service",
+                "source": {
+                  "end_column": 1,
+                  "end_line": 8,
+                  "path": "Core/Service.cs",
+                  "start_column": 1,
+                  "start_line": 5
+                }
+              }
+            ],
+            "edges": [
+              {
+                "confidence": 1,
+                "from": "type:App%2FApp.csproj:T%3AFixture.App.Controller",
+                "id": "edge:8d4f41fb2f2884f6c96e07e020ec4d5172c78f58af1302988a27dabd59a5e595",
+                "kind": "constructor_use",
+                "source": {
+                  "end_column": 44,
+                  "end_line": 11,
+                  "path": "App/Controller.cs",
+                  "start_column": 40,
+                  "start_line": 11
+                },
+                "status": "extracted",
+                "to": "type:Core%2FCore.csproj:T%3AFixture.Core.Service"
+              }
+            ],
+            "source_chunks": [
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:3d3d6c3b9c92f9551090f0d7cffb3d4704f2cbf7ceca9562b79b874ab9b72b57",
+                "path": "App/Controller.cs",
+                "start_line": 1,
+                "start_column": 1,
+                "end_line": 12,
+                "end_column": 1,
+                "text": "using Fixture.Core;\n\nnamespace Fixture.App;\n\npublic class Controller\n{\n    private readonly IService service;\n    public Controller(IService service) { this.service = service; }\n    public void Handle() { service.Run(); }\n    public Service Create() => new Service();\n    public Service CreateImplicit() => new();\n}",
+                "content_hash": "sha256:92dd268e5364ad1866876652271f8324fd05de1a1bef3471b752e4e381bc437b",
+                "token_estimate": 85
+              }
+            ],
+            "evidence_id": "evidence:5"
+          },
+          {
+            "nodes": [
+              {
+                "id": "type:App%2FApp.csproj:T%3AFixture.App.Controller",
+                "kind": "type",
+                "name": "Controller",
+                "project_id": "project:App%2FApp.csproj",
+                "qualified_name": "Fixture.App.Controller",
+                "source": {
+                  "end_column": 1,
+                  "end_line": 12,
+                  "path": "App/Controller.cs",
+                  "start_column": 1,
+                  "start_line": 5
+                }
+              },
+              {
+                "id": "type:Core%2FCore.csproj:T%3AFixture.Core.IService",
+                "kind": "type",
+                "name": "IService",
+                "project_id": "project:Core%2FCore.csproj",
+                "qualified_name": "Fixture.Core.IService",
+                "source": {
+                  "end_column": 41,
+                  "end_line": 3,
+                  "path": "Core/Service.cs",
+                  "start_column": 1,
+                  "start_line": 3
+                }
+              }
+            ],
+            "edges": [
+              {
+                "confidence": 1,
+                "from": "type:App%2FApp.csproj:T%3AFixture.App.Controller",
+                "id": "edge:ce59a5dc8982062dac27206b3571ffcd8738d364c6489ee199360f108680ab12",
+                "kind": "constructor_use",
+                "source": {
+                  "end_column": 30,
+                  "end_line": 8,
+                  "path": "App/Controller.cs",
+                  "start_column": 23,
+                  "start_line": 8
+                },
+                "status": "extracted",
+                "to": "type:Core%2FCore.csproj:T%3AFixture.Core.IService"
+              }
+            ],
+            "source_chunks": [
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:3d3d6c3b9c92f9551090f0d7cffb3d4704f2cbf7ceca9562b79b874ab9b72b57",
+                "path": "App/Controller.cs",
+                "start_line": 1,
+                "start_column": 1,
+                "end_line": 12,
+                "end_column": 1,
+                "text": "using Fixture.Core;\n\nnamespace Fixture.App;\n\npublic class Controller\n{\n    private readonly IService service;\n    public Controller(IService service) { this.service = service; }\n    public void Handle() { service.Run(); }\n    public Service Create() => new Service();\n    public Service CreateImplicit() => new();\n}",
+                "content_hash": "sha256:92dd268e5364ad1866876652271f8324fd05de1a1bef3471b752e4e381bc437b",
+                "token_estimate": 85
+              }
+            ],
+            "evidence_id": "evidence:6"
+          },
+          {
+            "nodes": [
+              {
+                "id": "type:App%2FApp.csproj:T%3AFixture.App.Controller",
+                "kind": "type",
+                "name": "Controller",
+                "project_id": "project:App%2FApp.csproj",
+                "qualified_name": "Fixture.App.Controller",
+                "source": {
+                  "end_column": 1,
+                  "end_line": 12,
+                  "path": "App/Controller.cs",
+                  "start_column": 1,
+                  "start_line": 5
+                }
+              },
+              {
+                "id": "type:Core%2FCore.csproj:T%3AFixture.Core.Service",
+                "kind": "type",
+                "name": "Service",
+                "project_id": "project:Core%2FCore.csproj",
+                "qualified_name": "Fixture.Core.Service",
+                "source": {
+                  "end_column": 1,
+                  "end_line": 8,
+                  "path": "Core/Service.cs",
+                  "start_column": 1,
+                  "start_line": 5
+                }
+              }
+            ],
+            "edges": [
+              {
+                "confidence": 1,
+                "from": "type:App%2FApp.csproj:T%3AFixture.App.Controller",
+                "id": "edge:df8a7bf96122b578f6470cc2a3dc8d22b078ea8732914a2ae4f070280fb44e73",
+                "kind": "constructor_use",
+                "source": {
+                  "end_column": 44,
+                  "end_line": 10,
+                  "path": "App/Controller.cs",
+                  "start_column": 32,
+                  "start_line": 10
+                },
+                "status": "extracted",
+                "to": "type:Core%2FCore.csproj:T%3AFixture.Core.Service"
+              }
+            ],
+            "source_chunks": [
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:3d3d6c3b9c92f9551090f0d7cffb3d4704f2cbf7ceca9562b79b874ab9b72b57",
+                "path": "App/Controller.cs",
+                "start_line": 1,
+                "start_column": 1,
+                "end_line": 12,
+                "end_column": 1,
+                "text": "using Fixture.Core;\n\nnamespace Fixture.App;\n\npublic class Controller\n{\n    private readonly IService service;\n    public Controller(IService service) { this.service = service; }\n    public void Handle() { service.Run(); }\n    public Service Create() => new Service();\n    public Service CreateImplicit() => new();\n}",
+                "content_hash": "sha256:92dd268e5364ad1866876652271f8324fd05de1a1bef3471b752e4e381bc437b",
+                "token_estimate": 85
+              }
+            ],
+            "evidence_id": "evidence:7"
+          },
+          {
+            "nodes": [
+              {
+                "id": "type:App%2FApp.csproj:T%3AFixture.App.Controller",
+                "kind": "type",
+                "name": "Controller",
+                "project_id": "project:App%2FApp.csproj",
+                "qualified_name": "Fixture.App.Controller",
+                "source": {
+                  "end_column": 1,
+                  "end_line": 12,
+                  "path": "App/Controller.cs",
+                  "start_column": 1,
+                  "start_line": 5
+                }
+              },
+              {
+                "id": "type:Core%2FCore.csproj:T%3AFixture.Core.Service",
+                "kind": "type",
+                "name": "Service",
+                "project_id": "project:Core%2FCore.csproj",
+                "qualified_name": "Fixture.Core.Service",
+                "source": {
+                  "end_column": 1,
+                  "end_line": 8,
+                  "path": "Core/Service.cs",
+                  "start_column": 1,
+                  "start_line": 5
+                }
+              },
+              {
+                "id": "type:Core%2FCore.csproj:T%3AFixture.Core.IService",
+                "kind": "type",
+                "name": "IService",
+                "project_id": "project:Core%2FCore.csproj",
+                "qualified_name": "Fixture.Core.IService",
+                "source": {
+                  "end_column": 41,
+                  "end_line": 3,
+                  "path": "Core/Service.cs",
+                  "start_column": 1,
+                  "start_line": 3
+                }
+              }
+            ],
+            "edges": [
+              {
+                "confidence": 1,
+                "from": "type:App%2FApp.csproj:T%3AFixture.App.Controller",
+                "id": "edge:8d4f41fb2f2884f6c96e07e020ec4d5172c78f58af1302988a27dabd59a5e595",
+                "kind": "constructor_use",
+                "source": {
+                  "end_column": 44,
+                  "end_line": 11,
+                  "path": "App/Controller.cs",
+                  "start_column": 40,
+                  "start_line": 11
+                },
+                "status": "extracted",
+                "to": "type:Core%2FCore.csproj:T%3AFixture.Core.Service"
+              },
+              {
+                "confidence": 1,
+                "from": "type:Core%2FCore.csproj:T%3AFixture.Core.Service",
+                "id": "edge:1360c8dd5cd2691553ff9cec29a6d2e49185ec95b2bd20bb39807fe9f3c994f2",
+                "kind": "implements",
+                "source": {
+                  "end_column": 44,
+                  "end_line": 5,
+                  "path": "Core/Service.cs",
+                  "start_column": 37,
+                  "start_line": 5
+                },
+                "status": "extracted",
+                "to": "type:Core%2FCore.csproj:T%3AFixture.Core.IService"
+              }
+            ],
+            "source_chunks": [
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:0e9444d672f7934575082671d93c74d5b748736dcacf0c099a8cf306b6276913",
+                "path": "Core/Service.cs",
+                "start_line": 1,
+                "start_column": 1,
+                "end_line": 8,
+                "end_column": 1,
+                "text": "namespace Fixture.Core;\n\npublic interface IService { void Run(); }\npublic class BaseService { public virtual void Run() { } }\npublic class Service : BaseService, IService\n{\n    public override void Run() { }\n}",
+                "content_hash": "sha256:b11782832f00d7e2f41393c58d3114748ecd400131e1c4521004946df9f26596",
+                "token_estimate": 61
+              },
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:3d3d6c3b9c92f9551090f0d7cffb3d4704f2cbf7ceca9562b79b874ab9b72b57",
+                "path": "App/Controller.cs",
+                "start_line": 1,
+                "start_column": 1,
+                "end_line": 12,
+                "end_column": 1,
+                "text": "using Fixture.Core;\n\nnamespace Fixture.App;\n\npublic class Controller\n{\n    private readonly IService service;\n    public Controller(IService service) { this.service = service; }\n    public void Handle() { service.Run(); }\n    public Service Create() => new Service();\n    public Service CreateImplicit() => new();\n}",
+                "content_hash": "sha256:92dd268e5364ad1866876652271f8324fd05de1a1bef3471b752e4e381bc437b",
+                "token_estimate": 85
+              }
+            ],
+            "evidence_id": "evidence:8"
+          },
+          {
+            "nodes": [
+              {
+                "id": "type:App%2FApp.csproj:T%3AFixture.App.Controller",
+                "kind": "type",
+                "name": "Controller",
+                "project_id": "project:App%2FApp.csproj",
+                "qualified_name": "Fixture.App.Controller",
+                "source": {
+                  "end_column": 1,
+                  "end_line": 12,
+                  "path": "App/Controller.cs",
+                  "start_column": 1,
+                  "start_line": 5
+                }
+              },
+              {
+                "id": "type:Core%2FCore.csproj:T%3AFixture.Core.Service",
+                "kind": "type",
+                "name": "Service",
+                "project_id": "project:Core%2FCore.csproj",
+                "qualified_name": "Fixture.Core.Service",
+                "source": {
+                  "end_column": 1,
+                  "end_line": 8,
+                  "path": "Core/Service.cs",
+                  "start_column": 1,
+                  "start_line": 5
+                }
+              },
+              {
+                "id": "type:Core%2FCore.csproj:T%3AFixture.Core.BaseService",
+                "kind": "type",
+                "name": "BaseService",
+                "project_id": "project:Core%2FCore.csproj",
+                "qualified_name": "Fixture.Core.BaseService",
+                "source": {
+                  "end_column": 58,
+                  "end_line": 4,
+                  "path": "Core/Service.cs",
+                  "start_column": 1,
+                  "start_line": 4
+                }
+              }
+            ],
+            "edges": [
+              {
+                "confidence": 1,
+                "from": "type:App%2FApp.csproj:T%3AFixture.App.Controller",
+                "id": "edge:8d4f41fb2f2884f6c96e07e020ec4d5172c78f58af1302988a27dabd59a5e595",
+                "kind": "constructor_use",
+                "source": {
+                  "end_column": 44,
+                  "end_line": 11,
+                  "path": "App/Controller.cs",
+                  "start_column": 40,
+                  "start_line": 11
+                },
+                "status": "extracted",
+                "to": "type:Core%2FCore.csproj:T%3AFixture.Core.Service"
+              },
+              {
+                "confidence": 1,
+                "from": "type:Core%2FCore.csproj:T%3AFixture.Core.Service",
+                "id": "edge:beda4d3948a142659b0a23ccbf35058c72446d2c188a25253da93b1b3990c223",
+                "kind": "inherits",
+                "source": {
+                  "end_column": 34,
+                  "end_line": 5,
+                  "path": "Core/Service.cs",
+                  "start_column": 24,
+                  "start_line": 5
+                },
+                "status": "extracted",
+                "to": "type:Core%2FCore.csproj:T%3AFixture.Core.BaseService"
+              }
+            ],
+            "source_chunks": [
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:0e9444d672f7934575082671d93c74d5b748736dcacf0c099a8cf306b6276913",
+                "path": "Core/Service.cs",
+                "start_line": 1,
+                "start_column": 1,
+                "end_line": 8,
+                "end_column": 1,
+                "text": "namespace Fixture.Core;\n\npublic interface IService { void Run(); }\npublic class BaseService { public virtual void Run() { } }\npublic class Service : BaseService, IService\n{\n    public override void Run() { }\n}",
+                "content_hash": "sha256:b11782832f00d7e2f41393c58d3114748ecd400131e1c4521004946df9f26596",
+                "token_estimate": 61
+              },
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:3d3d6c3b9c92f9551090f0d7cffb3d4704f2cbf7ceca9562b79b874ab9b72b57",
+                "path": "App/Controller.cs",
+                "start_line": 1,
+                "start_column": 1,
+                "end_line": 12,
+                "end_column": 1,
+                "text": "using Fixture.Core;\n\nnamespace Fixture.App;\n\npublic class Controller\n{\n    private readonly IService service;\n    public Controller(IService service) { this.service = service; }\n    public void Handle() { service.Run(); }\n    public Service Create() => new Service();\n    public Service CreateImplicit() => new();\n}",
+                "content_hash": "sha256:92dd268e5364ad1866876652271f8324fd05de1a1bef3471b752e4e381bc437b",
+                "token_estimate": 85
+              }
+            ],
+            "evidence_id": "evidence:9"
+          }
+        ],
+        "diagnostics": {
+          "seed_node_ids": [
+            "method:App%2FApp.csproj:M%3AFixture.App.Controller.Create",
+            "type:Core%2FCore.csproj:T%3AFixture.Core.IService",
+            "type:App%2FApp.csproj:T%3AFixture.App.Controller",
+            "method:App%2FApp.csproj:M%3AFixture.App.Controller.%23ctor%28Fixture.Core.IService%29",
+            "method:App%2FApp.csproj:M%3AFixture.App.Controller.CreateImplicit"
+          ],
+          "limits": {
+            "max_seeds": 5,
+            "max_depth": 2,
+            "max_nodes_per_seed": 100,
+            "max_edges_per_seed": 30,
+            "max_paths": 20,
+            "max_paths_per_pair": 2,
+            "max_steps_per_pair": 1000
+          },
+          "truncated": true,
+          "truncation_reasons": [
+            "context_budget",
+            "max_seeds"
+          ],
+          "skipped_unbacked_edges": 0
+        }
+      },
+      "raw_response": "{\"abstain\":false,\"claims\":[{\"text\":\"The connection from Fixture.App.Controller.Create to Fixture.Core.IService is established through the constructor use of Fixture.Core.Service, which implements Fixture.Core.IService\",\"evidence_ids\":[\"evidence:8\"]}]}"
+    }
+  ],
+  "status": "complete",
+  "started_at": "2026-11-30T01:27:09.202653+00:00",
+  "benchmark_hash": "sha256:f8c0c587d28426241b66358fb90fa9ed00935e088d0cc47d86919aaf7d4fb01f",
+  "index_id": "index:6a2bf98e4ab8459687c9be04908c19f9",
+  "source_content_hash": "sha256:450aba2d1f8f30230a7cda5eda6481632adabd6b9ca0515db80eadaccd4a1f7d",
+  "extraction_status": "succeeded",
+  "seed": 42,
+  "configuration": {
+    "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "runtime_version": "transformers:5.22.1 torch:2.11.0+cu128 lm-format-enforcer:0.11.3",
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "embedding_model_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_identity": {
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "runtime": "sentence-transformers",
+      "runtime_version": "sentence-transformers:5.7.0 transformers:5.22.1 torch:2.11.0",
+      "dimensions": 384,
+      "max_tokens": 256,
+      "normalized": true
+    },
+    "context_budget_tokens": 4096,
+    "max_new_tokens": 1024,
+    "timeout_seconds": 180.0,
+    "top_k": 8,
+    "hardware": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "python_version": "3.12.3",
+    "graph_limits": {
+      "max_seeds": 5,
+      "max_depth": 2,
+      "max_nodes_per_seed": 100,
+      "max_edges_per_seed": 30,
+      "max_paths": 20,
+      "max_paths_per_pair": 2,
+      "max_steps_per_pair": 1000
+    },
+    "software_hash": "sha256:24692e3a709b92d2138db62d2f35558dee95b72bdb26a30aca372344e61eed17",
+    "modes": [
+      "source",
+      "graph"
+    ]
+  },
+  "execution_order": [
+    {
+      "question_id": "question:fixture-ho-create-interface-path",
+      "mode": "source"
+    },
+    {
+      "question_id": "question:fixture-ho-create-interface-path",
+      "mode": "graph"
+    }
+  ],
+  "finished_at": "2026-11-30T01:27:34.341479+00:00"
+}

@@ -1,0 +1,113 @@
+{
+  "run_id": "run:0077a88bd8404403afa6ce4323e19d43",
+  "status": "pending",
+  "items": [
+    {
+      "answer_index": 0,
+      "question_id": "question:markov-ho-onenode-field-path",
+      "mode": "source",
+      "status": "pending",
+      "assessment": {
+        "claim_labels": {},
+        "fact_matches": {
+          "fact:markov-ho-onenode-field-path-1": null,
+          "fact:markov-ho-onenode-field-path-2": null
+        },
+        "correct_abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "answer_index": 1,
+      "question_id": "question:markov-ho-onenode-field-path",
+      "mode": "graph",
+      "status": "pending",
+      "assessment": {
+        "claim_labels": {
+          "claim:1": null
+        },
+        "fact_matches": {
+          "fact:markov-ho-onenode-field-path-1": null,
+          "fact:markov-ho-onenode-field-path-2": null
+        },
+        "correct_abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "answer_index": 2,
+      "question_id": "question:markov-ho-branch-subclasses",
+      "mode": "graph",
+      "status": "pending",
+      "assessment": {
+        "claim_labels": {
+          "claim:1": null,
+          "claim:2": null
+        },
+        "fact_matches": {
+          "fact:markov-ho-branch-subclasses-1": null,
+          "fact:markov-ho-branch-subclasses-2": null,
+          "fact:markov-ho-branch-subclasses-3": null,
+          "fact:markov-ho-branch-subclasses-4": null
+        },
+        "correct_abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "answer_index": 3,
+      "question_id": "question:markov-ho-branch-subclasses",
+      "mode": "source",
+      "status": "pending",
+      "assessment": {
+        "claim_labels": {
+          "claim:1": null
+        },
+        "fact_matches": {
+          "fact:markov-ho-branch-subclasses-1": null,
+          "fact:markov-ho-branch-subclasses-2": null,
+          "fact:markov-ho-branch-subclasses-3": null,
+          "fact:markov-ho-branch-subclasses-4": null
+        },
+        "correct_abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "answer_index": 4,
+      "question_id": "question:markov-ho-tilenode-factory-path",
+      "mode": "source",
+      "status": "pending",
+      "assessment": {
+        "claim_labels": {
+          "claim:1": null
+        },
+        "fact_matches": {
+          "fact:markov-ho-tilenode-factory-path-1": null,
+          "fact:markov-ho-tilenode-factory-path-2": null,
+          "fact:markov-ho-tilenode-factory-path-3": null
+        },
+        "correct_abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "answer_index": 5,
+      "question_id": "question:markov-ho-tilenode-factory-path",
+      "mode": "graph",
+      "status": "pending",
+      "assessment": {
+        "claim_labels": {
+          "claim:1": null
+        },
+        "fact_matches": {
+          "fact:markov-ho-tilenode-factory-path-1": null,
+          "fact:markov-ho-tilenode-factory-path-2": null,
+          "fact:markov-ho-tilenode-factory-path-3": null
+        },
+        "correct_abstention": null,
+        "notes": ""
+      }
+    }
+  ]
+}

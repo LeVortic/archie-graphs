@@ -1,0 +1,90 @@
+{
+  "run_id": "run:0077a88bd8404403afa6ce4323e19d43",
+  "status": "complete",
+  "benchmark_version": "markovjunior-heldout-v1",
+  "benchmark_review": "approved",
+  "extraction_status": "partial",
+  "factual_grading": "pending_human_review",
+  "modes": {
+    "source": {
+      "attempts": 3,
+      "succeeded": 3,
+      "failed": 0,
+      "answered": 2,
+      "abstained": 1,
+      "citations_checked": 3,
+      "citations_valid": 3,
+      "citations_invalid": 0,
+      "citation_error_records": 0,
+      "mean_context_tokens": 1917.3333333333333,
+      "mean_output_tokens": 44.333333333333336,
+      "mean_latency_ms": 11502.29674866667,
+      "mean_pipeline_latency_ms": 12132.338486000008
+    },
+    "graph": {
+      "attempts": 3,
+      "succeeded": 3,
+      "failed": 0,
+      "answered": 3,
+      "abstained": 0,
+      "citations_checked": 8,
+      "citations_valid": 8,
+      "citations_invalid": 0,
+      "citation_error_records": 0,
+      "mean_context_tokens": 3712.0,
+      "mean_output_tokens": 91.66666666666667,
+      "mean_latency_ms": 13114.823593333342,
+      "mean_pipeline_latency_ms": 14039.141574333344
+    }
+  },
+  "citation_checks": [
+    {
+      "question_id": "question:markov-ho-onenode-field-path",
+      "mode": "source",
+      "checked": 0,
+      "valid": 0,
+      "invalid": 0,
+      "errors": []
+    },
+    {
+      "question_id": "question:markov-ho-onenode-field-path",
+      "mode": "graph",
+      "checked": 3,
+      "valid": 3,
+      "invalid": 0,
+      "errors": []
+    },
+    {
+      "question_id": "question:markov-ho-branch-subclasses",
+      "mode": "graph",
+      "checked": 2,
+      "valid": 2,
+      "invalid": 0,
+      "errors": []
+    },
+    {
+      "question_id": "question:markov-ho-branch-subclasses",
+      "mode": "source",
+      "checked": 1,
+      "valid": 1,
+      "invalid": 0,
+      "errors": []
+    },
+    {
+      "question_id": "question:markov-ho-tilenode-factory-path",
+      "mode": "source",
+      "checked": 2,
+      "valid": 2,
+      "invalid": 0,
+      "errors": []
+    },
+    {
+      "question_id": "question:markov-ho-tilenode-factory-path",
+      "mode": "graph",
+      "checked": 3,
+      "valid": 3,
+      "invalid": 0,
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "run_id": "run:9cee087c797649298665eadfb8cd871c",
+  "status": "complete",
+  "benchmark_version": "fixture-heldout-v1",
+  "benchmark_review": "approved",
+  "extraction_status": "succeeded",
+  "factual_grading": "pending_human_review",
+  "modes": {
+    "source": {
+      "attempts": 1,
+      "succeeded": 1,
+      "failed": 0,
+      "answered": 1,
+      "abstained": 0,
+      "citations_checked": 1,
+      "citations_valid": 1,
+      "citations_invalid": 0,
+      "citation_error_records": 0,
+      "mean_context_tokens": 515.0,
+      "mean_output_tokens": 76.0,
+      "mean_latency_ms": 12520.190358000036,
+      "mean_pipeline_latency_ms": 12571.012907999942
+    },
+    "graph": {
+      "attempts": 1,
+      "succeeded": 1,
+      "failed": 0,
+      "answered": 1,
+      "abstained": 0,
+      "citations_checked": 1,
+      "citations_valid": 1,
+      "citations_invalid": 0,
+      "citation_error_records": 0,
+      "mean_context_tokens": 2118.0,
+      "mean_output_tokens": 53.0,
+      "mean_latency_ms": 12255.235413000037,
+      "mean_pipeline_latency_ms": 12362.235543999986
+    }
+  },
+  "citation_checks": [
+    {
+      "question_id": "question:fixture-ho-create-interface-path",
+      "mode": "source",
+      "checked": 1,
+      "valid": 1,
+      "invalid": 0,
+      "errors": []
+    },
+    {
+      "question_id": "question:fixture-ho-create-interface-path",
+      "mode": "graph",
+      "checked": 1,
+      "valid": 1,
+      "invalid": 0,
+      "errors": []
+    }
+  ]
+}

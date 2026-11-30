@@ -1,0 +1,40 @@
+{
+  "run_id": "run:9cee087c797649298665eadfb8cd871c",
+  "status": "pending",
+  "items": [
+    {
+      "answer_index": 0,
+      "question_id": "question:fixture-ho-create-interface-path",
+      "mode": "source",
+      "status": "pending",
+      "assessment": {
+        "claim_labels": {
+          "claim:1": null
+        },
+        "fact_matches": {
+          "fact:fixture-ho-create-interface-path-1": null,
+          "fact:fixture-ho-create-interface-path-2": null
+        },
+        "correct_abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "answer_index": 1,
+      "question_id": "question:fixture-ho-create-interface-path",
+      "mode": "graph",
+      "status": "pending",
+      "assessment": {
+        "claim_labels": {
+          "claim:1": null
+        },
+        "fact_matches": {
+          "fact:fixture-ho-create-interface-path-1": null,
+          "fact:fixture-ho-create-interface-path-2": null
+        },
+        "correct_abstention": null,
+        "notes": ""
+      }
+    }
+  ]
+}

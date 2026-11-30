@@ -1,0 +1,3073 @@
+{
+  "schema_version": "archie.experiment-record.v1",
+  "schema_revision": 2,
+  "run_id": "run:0077a88bd8404403afa6ce4323e19d43",
+  "benchmark_version": "markovjunior-heldout-v1",
+  "benchmark_snapshot": {
+    "schema_version": "archie.benchmark.v1",
+    "version": "markovjunior-heldout-v1",
+    "split": "held_out",
+    "research_question": "Does source-backed dependency-graph context improve factual correctness on multi-hop C# architecture questions, compared with source-only retrieval using the same local model and context ceiling?",
+    "source": {
+      "id": "markovjunior",
+      "content_hash": "sha256:b2534eee221ce2ad219b05235864e77cda3fff0d04e42e9b94dd70b3c9e03db1",
+      "revision": null,
+      "provenance_note": "Local vendored checkout has no verified upstream Git revision; source hash freezes indexed source/project bytes."
+    },
+    "review": {
+      "status": "approved",
+      "reviewer": "Rosa Cortes",
+      "reviewed_at": "2026-11-14T03:18:48.258000+00:00"
+    },
+    "questions": [
+      {
+        "schema_version": "archie.benchmark-question.v1",
+        "schema_revision": 2,
+        "id": "question:markov-ho-onenode-field-path",
+        "question": "What static call path connects OneNode.Go to Field.Compute?",
+        "expected_facts": [
+          {
+            "id": "fact:markov-ho-onenode-field-path-1",
+            "text": "OneNode.Go calls base.Go(), statically resolved to RuleNode.Go."
+          },
+          {
+            "id": "fact:markov-ho-onenode-field-path-2",
+            "text": "RuleNode.Go calls Field.Compute."
+          }
+        ],
+        "dependency_depth": 2,
+        "category": "path",
+        "expected_action": "answer",
+        "acceptable_citations": [
+          "source/OneNode.cs:53-53",
+          "source/RuleNode.cs:208-208"
+        ],
+        "review_notes": "Static calls only; the condition on counter == 0 or field.recompute is not a required fact. Added by Rosa Cortes on 2026-11-14; drafted with Claude and manually verified against the source. Held out: frozen and never run during development."
+      },
+      {
+        "schema_version": "archie.benchmark-question.v1",
+        "schema_revision": 2,
+        "id": "question:markov-ho-tilenode-factory-path",
+        "question": "What static call path connects TileNode.Load to Node.Factory?",
+        "expected_facts": [
+          {
+            "id": "fact:markov-ho-tilenode-factory-path-1",
+            "text": "TileNode.Load calls base.Load, statically resolved to WFCNode.Load."
+          },
+          {
+            "id": "fact:markov-ho-tilenode-factory-path-2",
+            "text": "WFCNode.Load calls base.Load, statically resolved to Branch.Load."
+          },
+          {
+            "id": "fact:markov-ho-tilenode-factory-path-3",
+            "text": "Branch.Load calls the inherited static Factory method for each child, resolved to Node.Factory."
+          }
+        ],
+        "dependency_depth": 3,
+        "category": "path",
+        "expected_action": "answer",
+        "acceptable_citations": [
+          "source/TileModel.cs:287-287",
+          "source/WaveFunctionCollapse.cs:57-57",
+          "source/Node.cs:71-71"
+        ],
+        "review_notes": "Static calls only. Added by Rosa Cortes on 2026-11-14; drafted with Claude and manually verified against the source. Held out: frozen and never run during development."
+      },
+      {
+        "schema_version": "archie.benchmark-question.v1",
+        "schema_revision": 2,
+        "id": "question:markov-ho-branch-subclasses",
+        "question": "Which classes inherit directly from Branch?",
+        "expected_facts": [
+          {
+            "id": "fact:markov-ho-branch-subclasses-1",
+            "text": "SequenceNode inherits Branch."
+          },
+          {
+            "id": "fact:markov-ho-branch-subclasses-2",
+            "text": "MarkovNode inherits Branch."
+          },
+          {
+            "id": "fact:markov-ho-branch-subclasses-3",
+            "text": "MapNode inherits Branch."
+          },
+          {
+            "id": "fact:markov-ho-branch-subclasses-4",
+            "text": "WFCNode inherits Branch."
+          }
+        ],
+        "dependency_depth": 1,
+        "category": "reverse_dependency",
+        "expected_action": "answer",
+        "acceptable_citations": [
+          "source/Node.cs:99-100",
+          "source/Map.cs:6-6",
+          "source/WaveFunctionCollapse.cs:7-7"
+        ],
+        "review_notes": "Direct subclasses only; OverlapNode and TileNode inherit WFCNode, not Branch directly. Added by Rosa Cortes on 2026-11-14; drafted with Claude and manually verified against the source. Held out: frozen and never run during development."
+      }
+    ]
+  },
+  "answers": [
+    {
+      "schema_version": "archie.answer-record.v1",
+      "schema_revision": 2,
+      "question_id": "question:markov-ho-onenode-field-path",
+      "question": "What static call path connects OneNode.Go to Field.Compute?",
+      "index_id": "index:f94177a2190a49e6bbce4b015daef73b",
+      "mode": "source",
+      "answer": "Insufficient evidence in the supplied source excerpts.",
+      "claims": [],
+      "evidence": [
+        {
+          "id": "evidence:1",
+          "kind": "source_span",
+          "source": {
+            "path": "source/Observation.cs",
+            "start_line": 54,
+            "start_column": 54,
+            "end_line": 65,
+            "end_column": 42
+          }
+        },
+        {
+          "id": "evidence:2",
+          "kind": "source_span",
+          "source": {
+            "path": "source/Observation.cs",
+            "start_line": 45,
+            "start_column": 20,
+            "end_line": 54,
+            "end_column": 53
+          }
+        },
+        {
+          "id": "evidence:3",
+          "kind": "source_span",
+          "source": {
+            "path": "source/AllNode.cs",
+            "start_line": 36,
+            "start_column": 2,
+            "end_line": 60,
+            "end_column": 36
+          }
+        },
+        {
+          "id": "evidence:4",
+          "kind": "source_span",
+          "source": {
+            "path": "source/Search.cs",
+            "start_line": 13,
+            "start_column": 37,
+            "end_line": 21,
+            "end_column": 57
+          }
+        },
+        {
+          "id": "evidence:5",
+          "kind": "source_span",
+          "source": {
+            "path": "source/Convolution.cs",
+            "start_line": 1,
+            "start_column": 1,
+            "end_line": 16,
+            "end_column": 60
+          }
+        },
+        {
+          "id": "evidence:6",
+          "kind": "source_span",
+          "source": {
+            "path": "source/RuleNode.cs",
+            "start_line": 194,
+            "start_column": 54,
+            "end_line": 219,
+            "end_column": 1
+          }
+        },
+        {
+          "id": "evidence:7",
+          "kind": "source_span",
+          "source": {
+            "path": "source/Observation.cs",
+            "start_line": 22,
+            "start_column": 11,
+            "end_line": 45,
+            "end_column": 19
+          }
+        },
+        {
+          "id": "evidence:8",
+          "kind": "source_span",
+          "source": {
+            "path": "source/GUI.cs",
+            "start_line": 234,
+            "start_column": 108,
+            "end_line": 255,
+            "end_column": 14
+          }
+        }
+      ],
+      "context_chunk_ids": [
+        "chunk:ff8f7bd7b7b35979f10dad59ba2229f37a771e2271c0570f6d4173970e070140",
+        "chunk:41e01e63c3e5804b52d86d54df72ae5fc821bf4b3459e0ddd50f061c66914938",
+        "chunk:9470a9e62bc2498e11b18b08ae7cfb5caab6c423a3719cbf5b85d3db0e632bbd",
+        "chunk:98b29a6fd8c74827b829840396a9fc576775efa5628391565a6ba3045a1e185f",
+        "chunk:5a7f171e03cff1ea09ea91a8906b6da0f7d5171df02466aafdbe09d014ab58a0",
+        "chunk:a7229e232bf1e6cb722b9074adc4e5ede34ac92d196b6c7b42367193cd8fcf13",
+        "chunk:19e582821304b79b8fb5dd6988f6e11b566b10aed81e94bbb49a2477d1a828b1",
+        "chunk:0b5f1a5a284f6d5195616cb12e8482337146c4266efb8dad4a4452ae67a18783"
+      ],
+      "status": "succeeded",
+      "extraction_status": "partial",
+      "source_diagnostics": [
+        {
+          "code": "WORKSPACE_WARNING",
+          "component": "roslyn",
+          "message": "Msbuild failed when processing the file '/mnt/backup_drive/Documents/IT_Project/archie-graphs/ignore/MarkovJunior/MarkovJunior.csproj' with message: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-j3p4-wp97-rph4",
+          "recoverable": true,
+          "severity": "warning"
+        },
+        {
+          "code": "WORKSPACE_WARNING",
+          "component": "roslyn",
+          "message": "Msbuild failed when processing the file '/mnt/backup_drive/Documents/IT_Project/archie-graphs/ignore/MarkovJunior/MarkovJunior.csproj' with message: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-j9gm-c75j-xc9q",
+          "recoverable": true,
+          "severity": "warning"
+        },
+        {
+          "code": "WORKSPACE_WARNING",
+          "component": "roslyn",
+          "message": "Msbuild failed when processing the file '/mnt/backup_drive/Documents/IT_Project/archie-graphs/ignore/MarkovJunior/MarkovJunior.csproj' with message: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-jjfr-hcj7-qf5w",
+          "recoverable": true,
+          "severity": "warning"
+        },
+        {
+          "code": "WORKSPACE_WARNING",
+          "component": "roslyn",
+          "message": "Msbuild failed when processing the file '/mnt/backup_drive/Documents/IT_Project/archie-graphs/ignore/MarkovJunior/MarkovJunior.csproj' with message: Package 'SixLabors.ImageSharp' 3.1.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-gwg2-r3hj-4w44",
+          "recoverable": true,
+          "severity": "warning"
+        },
+        {
+          "code": "WORKSPACE_WARNING",
+          "component": "roslyn",
+          "message": "Msbuild failed when processing the file '/mnt/backup_drive/Documents/IT_Project/archie-graphs/ignore/MarkovJunior/MarkovJunior.csproj' with message: Package 'SixLabors.ImageSharp' 3.1.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-wmxv-xphr-5c9g",
+          "recoverable": true,
+          "severity": "warning"
+        }
+      ],
+      "run": {
+        "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+        "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "runtime_version": "transformers:5.22.1 torch:2.11.0+cu128 lm-format-enforcer:0.11.3",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "embedding_model_id": "sentence-transformers/all-MiniLM-L6-v2",
+        "context_tokens": 1876,
+        "context_budget": 4096,
+        "max_new_tokens": 1024,
+        "timeout_seconds": 180,
+        "output_tokens": 11,
+        "latency_ms": 11843.001872000003,
+        "truncated": false,
+        "finish_reason": "stop",
+        "pipeline_latency_ms": 12503.336055000005
+      },
+      "raw_response": "{\"abstain\":true,\"claims\":[]}"
+    },
+    {
+      "schema_version": "archie.answer-record.v1",
+      "schema_revision": 3,
+      "question_id": "question:markov-ho-onenode-field-path",
+      "question": "What static call path connects OneNode.Go to Field.Compute?",
+      "index_id": "index:f94177a2190a49e6bbce4b015daef73b",
+      "mode": "graph",
+      "answer": "- The static call path from OneNode.Go to Field.Compute involves a call chain where AllNode.Go calls Field.DeltaPointwise, and within RuleNode.Go, Observation.ComputeFutureSetPresent is called, which indirectly leads to Field.Compute through the fields array and recompute logic in RuleNode.Go, as evidenced by the graph path from RuleNode.Go to Observation.ComputeFutureSetPresent and the field computation logic in RuleNode.cs [evidence:14, evidence:15, evidence:6]",
+      "claims": [
+        {
+          "id": "claim:1",
+          "text": "The static call path from OneNode.Go to Field.Compute involves a call chain where AllNode.Go calls Field.DeltaPointwise, and within RuleNode.Go, Observation.ComputeFutureSetPresent is called, which indirectly leads to Field.Compute through the fields array and recompute logic in RuleNode.Go, as evidenced by the graph path from RuleNode.Go to Observation.ComputeFutureSetPresent and the field computation logic in RuleNode.cs",
+          "evidence_ids": [
+            "evidence:14",
+            "evidence:15",
+            "evidence:6"
+          ],
+          "support_status": "uncertain"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "evidence:1",
+          "kind": "source_span",
+          "source": {
+            "path": "source/Observation.cs",
+            "start_line": 54,
+            "start_column": 54,
+            "end_line": 65,
+            "end_column": 42
+          }
+        },
+        {
+          "id": "evidence:2",
+          "kind": "source_span",
+          "source": {
+            "path": "source/Observation.cs",
+            "start_line": 45,
+            "start_column": 20,
+            "end_line": 54,
+            "end_column": 53
+          }
+        },
+        {
+          "id": "evidence:3",
+          "kind": "source_span",
+          "source": {
+            "path": "source/AllNode.cs",
+            "start_line": 36,
+            "start_column": 2,
+            "end_line": 60,
+            "end_column": 36
+          }
+        },
+        {
+          "id": "evidence:4",
+          "kind": "source_span",
+          "source": {
+            "path": "source/Search.cs",
+            "start_line": 13,
+            "start_column": 37,
+            "end_line": 21,
+            "end_column": 57
+          }
+        },
+        {
+          "id": "evidence:5",
+          "kind": "source_span",
+          "source": {
+            "path": "source/Convolution.cs",
+            "start_line": 1,
+            "start_column": 1,
+            "end_line": 16,
+            "end_column": 60
+          }
+        },
+        {
+          "id": "evidence:6",
+          "kind": "source_span",
+          "source": {
+            "path": "source/RuleNode.cs",
+            "start_line": 194,
+            "start_column": 54,
+            "end_line": 219,
+            "end_column": 1
+          }
+        },
+        {
+          "id": "evidence:7",
+          "kind": "source_span",
+          "source": {
+            "path": "source/Observation.cs",
+            "start_line": 22,
+            "start_column": 11,
+            "end_line": 45,
+            "end_column": 19
+          }
+        },
+        {
+          "id": "evidence:8",
+          "kind": "source_span",
+          "source": {
+            "path": "source/GUI.cs",
+            "start_line": 234,
+            "start_column": 108,
+            "end_line": 255,
+            "end_column": 14
+          }
+        },
+        {
+          "id": "evidence:9",
+          "kind": "graph_path",
+          "node_ids": [
+            "method:MarkovJunior.csproj:M%3AAllNode.Go",
+            "method:MarkovJunior.csproj:M%3AAllNode.Fit%28System.Int32%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%2CSystem.Boolean%5B%5D%2CSystem.Int32%2CSystem.Int32%29"
+          ],
+          "edge_ids": [
+            "edge:63eca1167f9ce7a22f6c431974874928defa4b5c9d6475d0f3f628583fa2067a"
+          ]
+        },
+        {
+          "id": "evidence:10",
+          "kind": "graph_path",
+          "node_ids": [
+            "method:MarkovJunior.csproj:M%3ARuleNode.Go",
+            "method:MarkovJunior.csproj:M%3ARuleNode.Add%28System.Int32%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%2CSystem.Boolean%5B%5D%29"
+          ],
+          "edge_ids": [
+            "edge:18f6202f31281ed84dcd2427c85fdb1058af5e76d14e985298188bf1b1c0e445"
+          ]
+        },
+        {
+          "id": "evidence:11",
+          "kind": "graph_path",
+          "node_ids": [
+            "type:MarkovJunior.csproj:T%3AObservation",
+            "type:MarkovJunior.csproj:T%3AGrid"
+          ],
+          "edge_ids": [
+            "edge:1261b47fe12eadef258140342866dcd6d2c24f007070dd1c5de7663970c6c928"
+          ]
+        },
+        {
+          "id": "evidence:12",
+          "kind": "graph_path",
+          "node_ids": [
+            "method:MarkovJunior.csproj:M%3AObservation.ComputeBackwardPotentials%28System.Int32%5B%5D%5B%5D%2CSystem.Int32%5B%5D%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%2CRule%5B%5D%29",
+            "method:MarkovJunior.csproj:M%3AObservation.ComputePotentials%28System.Int32%5B%5D%5B%5D%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%2CRule%5B%5D%2CSystem.Boolean%29"
+          ],
+          "edge_ids": [
+            "edge:0381859e79efdc73a5ba79e393312da8450606d84ea5a71e25e7459069ac8b79"
+          ]
+        },
+        {
+          "id": "evidence:13",
+          "kind": "graph_path",
+          "node_ids": [
+            "method:MarkovJunior.csproj:M%3AObservation.ComputePotentials%28System.Int32%5B%5D%5B%5D%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%2CRule%5B%5D%2CSystem.Boolean%29",
+            "method:MarkovJunior.csproj:M%3AObservation.ApplyForward%28Rule%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%5B%5D%5B%5D%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%2CSystem.Collections.Generic.Queue%7BSystem.ValueTuple%7BSystem.Byte%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%7D%7D%2CSystem.Boolean%29"
+          ],
+          "edge_ids": [
+            "edge:650f9d4c874d7f7d4f432bbe3fcc0950c2592d051a2bc7cb9ba5fe5335becfb1"
+          ]
+        },
+        {
+          "id": "evidence:14",
+          "kind": "graph_path",
+          "node_ids": [
+            "method:MarkovJunior.csproj:M%3AAllNode.Go",
+            "method:MarkovJunior.csproj:M%3AField.DeltaPointwise%28System.Byte%5B%5D%2CRule%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%2CField%5B%5D%2CSystem.Int32%5B%5D%5B%5D%2CSystem.Int32%2CSystem.Int32%29"
+          ],
+          "edge_ids": [
+            "edge:6555e586b86ef0ccc0d7787223c6534c43be0294c0ed3e931646c783a6063e9a"
+          ]
+        },
+        {
+          "id": "evidence:15",
+          "kind": "graph_path",
+          "node_ids": [
+            "method:MarkovJunior.csproj:M%3ARuleNode.Go",
+            "method:MarkovJunior.csproj:M%3AObservation.ComputeFutureSetPresent%28System.Int32%5B%5D%2CSystem.Byte%5B%5D%2CObservation%5B%5D%29"
+          ],
+          "edge_ids": [
+            "edge:1e450edb87a35be8309c80ae6a631d4c78eddd6c9841f12ddb2db72eed5195a2"
+          ]
+        }
+      ],
+      "context_chunk_ids": [
+        "chunk:ff8f7bd7b7b35979f10dad59ba2229f37a771e2271c0570f6d4173970e070140",
+        "chunk:41e01e63c3e5804b52d86d54df72ae5fc821bf4b3459e0ddd50f061c66914938",
+        "chunk:9470a9e62bc2498e11b18b08ae7cfb5caab6c423a3719cbf5b85d3db0e632bbd",
+        "chunk:98b29a6fd8c74827b829840396a9fc576775efa5628391565a6ba3045a1e185f",
+        "chunk:5a7f171e03cff1ea09ea91a8906b6da0f7d5171df02466aafdbe09d014ab58a0",
+        "chunk:a7229e232bf1e6cb722b9074adc4e5ede34ac92d196b6c7b42367193cd8fcf13",
+        "chunk:19e582821304b79b8fb5dd6988f6e11b566b10aed81e94bbb49a2477d1a828b1",
+        "chunk:0b5f1a5a284f6d5195616cb12e8482337146c4266efb8dad4a4452ae67a18783",
+        "chunk:03870110758595f2de5d8e9b1814d63abae2abcc32827aa925b2730106622f0f",
+        "chunk:fb72fd102a3e7dcb45e7cc8d32fbd417e6830863ec2b06daf0d3effd55d99480",
+        "chunk:b0efc514d39006600f5592d6b417942944e6038e37f4b7badb0d60b4b6acc6b3",
+        "chunk:fa2609e52ceb30e543fa0d01efaad55f948993c2520d27b823bbe55f744c8d2c",
+        "chunk:2896e2ff04c0c5234debc8b88e074903d354cb829fb30076482c5eaf6b87dbc7",
+        "chunk:a8a77bb73a9539468312a57a56e44bd2f33a56abb40e84246b4b8faba6ee2cae"
+      ],
+      "status": "succeeded",
+      "extraction_status": "partial",
+      "source_diagnostics": [
+        {
+          "code": "WORKSPACE_WARNING",
+          "component": "roslyn",
+          "message": "Msbuild failed when processing the file '/mnt/backup_drive/Documents/IT_Project/archie-graphs/ignore/MarkovJunior/MarkovJunior.csproj' with message: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-j3p4-wp97-rph4",
+          "recoverable": true,
+          "severity": "warning"
+        },
+        {
+          "code": "WORKSPACE_WARNING",
+          "component": "roslyn",
+          "message": "Msbuild failed when processing the file '/mnt/backup_drive/Documents/IT_Project/archie-graphs/ignore/MarkovJunior/MarkovJunior.csproj' with message: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-j9gm-c75j-xc9q",
+          "recoverable": true,
+          "severity": "warning"
+        },
+        {
+          "code": "WORKSPACE_WARNING",
+          "component": "roslyn",
+          "message": "Msbuild failed when processing the file '/mnt/backup_drive/Documents/IT_Project/archie-graphs/ignore/MarkovJunior/MarkovJunior.csproj' with message: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-jjfr-hcj7-qf5w",
+          "recoverable": true,
+          "severity": "warning"
+        },
+        {
+          "code": "WORKSPACE_WARNING",
+          "component": "roslyn",
+          "message": "Msbuild failed when processing the file '/mnt/backup_drive/Documents/IT_Project/archie-graphs/ignore/MarkovJunior/MarkovJunior.csproj' with message: Package 'SixLabors.ImageSharp' 3.1.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-gwg2-r3hj-4w44",
+          "recoverable": true,
+          "severity": "warning"
+        },
+        {
+          "code": "WORKSPACE_WARNING",
+          "component": "roslyn",
+          "message": "Msbuild failed when processing the file '/mnt/backup_drive/Documents/IT_Project/archie-graphs/ignore/MarkovJunior/MarkovJunior.csproj' with message: Package 'SixLabors.ImageSharp' 3.1.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-wmxv-xphr-5c9g",
+          "recoverable": true,
+          "severity": "warning"
+        }
+      ],
+      "run": {
+        "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+        "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "runtime_version": "transformers:5.22.1 torch:2.11.0+cu128 lm-format-enforcer:0.11.3",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "embedding_model_id": "sentence-transformers/all-MiniLM-L6-v2",
+        "context_tokens": 3732,
+        "context_budget": 4096,
+        "max_new_tokens": 1024,
+        "timeout_seconds": 180,
+        "output_tokens": 120,
+        "latency_ms": 14530.84505999999,
+        "truncated": true,
+        "finish_reason": "stop",
+        "pipeline_latency_ms": 15458.206053000027
+      },
+      "graph_context": {
+        "index_id": "index:f94177a2190a49e6bbce4b015daef73b",
+        "extractor": {
+          "capabilities": [
+            "types",
+            "methods",
+            "inherits",
+            "implements",
+            "calls",
+            "field_use",
+            "constructor_use"
+          ],
+          "id": "roslyn",
+          "interface_version": "archie.extractor-interface.v1",
+          "version": "0.1.0"
+        },
+        "paths": [
+          {
+            "nodes": [
+              {
+                "id": "method:MarkovJunior.csproj:M%3AAllNode.Go",
+                "kind": "method",
+                "name": "Go",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "AllNode.Go()",
+                "source": {
+                  "end_column": 5,
+                  "end_line": 107,
+                  "path": "source/AllNode.cs",
+                  "start_column": 5,
+                  "start_line": 41
+                }
+              },
+              {
+                "id": "method:MarkovJunior.csproj:M%3AAllNode.Fit%28System.Int32%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%2CSystem.Boolean%5B%5D%2CSystem.Int32%2CSystem.Int32%29",
+                "kind": "method",
+                "name": "Fit",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "AllNode.Fit(int, int, int, int, bool[], int, int)",
+                "source": {
+                  "end_column": 5,
+                  "end_line": 39,
+                  "path": "source/AllNode.cs",
+                  "start_column": 5,
+                  "start_line": 18
+                }
+              }
+            ],
+            "edges": [
+              {
+                "confidence": 1,
+                "from": "method:MarkovJunior.csproj:M%3AAllNode.Go",
+                "id": "edge:63eca1167f9ce7a22f6c431974874928defa4b5c9d6475d0f3f628583fa2067a",
+                "kind": "calls",
+                "source": {
+                  "end_column": 50,
+                  "end_line": 95,
+                  "path": "source/AllNode.cs",
+                  "start_column": 17,
+                  "start_line": 95
+                },
+                "status": "extracted",
+                "to": "method:MarkovJunior.csproj:M%3AAllNode.Fit%28System.Int32%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%2CSystem.Boolean%5B%5D%2CSystem.Int32%2CSystem.Int32%29"
+              }
+            ],
+            "source_chunks": [
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:03870110758595f2de5d8e9b1814d63abae2abcc32827aa925b2730106622f0f",
+                "path": "source/AllNode.cs",
+                "start_line": 91,
+                "start_column": 31,
+                "end_line": 108,
+                "end_column": 1,
+                "text": "< shuffle.Length; k++)\n            {\n                var (r, x, y, z) = matches[shuffle[k]];\n                matchMask[r][x + y * MX + z * MX * MY] = false;\n                Fit(r, x, y, z, grid.mask, MX, MY);\n            }\n        }\n\n        for (int n = ip.first[lastMatchedTurn]; n < ip.changes.Count; n++)\n        {\n            var (x, y, z) = ip.changes[n];\n            grid.mask[x + y * MX + z * MX * MY] = false;\n        }\n        counter++;\n        matchCount = 0;\n        return true;\n    }\n}",
+                "content_hash": "sha256:55967bd5e9bf7357872c25777edb7d47816a2671537c447689d604f4f0874c5e",
+                "token_estimate": 153
+              }
+            ],
+            "evidence_id": "evidence:9"
+          },
+          {
+            "nodes": [
+              {
+                "id": "method:MarkovJunior.csproj:M%3ARuleNode.Go",
+                "kind": "method",
+                "name": "Go",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "RuleNode.Go()",
+                "source": {
+                  "end_column": 5,
+                  "end_line": 218,
+                  "path": "source/RuleNode.cs",
+                  "start_column": 5,
+                  "start_line": 124
+                }
+              },
+              {
+                "id": "method:MarkovJunior.csproj:M%3ARuleNode.Add%28System.Int32%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%2CSystem.Boolean%5B%5D%29",
+                "kind": "method",
+                "name": "Add",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "RuleNode.Add(int, int, int, int, bool[])",
+                "source": {
+                  "end_column": 5,
+                  "end_line": 122,
+                  "path": "source/RuleNode.cs",
+                  "start_column": 5,
+                  "start_line": 114
+                }
+              }
+            ],
+            "edges": [
+              {
+                "confidence": 1,
+                "from": "method:MarkovJunior.csproj:M%3ARuleNode.Go",
+                "id": "edge:18f6202f31281ed84dcd2427c85fdb1058af5e76d14e985298188bf1b1c0e445",
+                "kind": "calls",
+                "source": {
+                  "end_column": 99,
+                  "end_line": 169,
+                  "path": "source/RuleNode.cs",
+                  "start_column": 75,
+                  "start_line": 169
+                },
+                "status": "extracted",
+                "to": "method:MarkovJunior.csproj:M%3ARuleNode.Add%28System.Int32%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%2CSystem.Boolean%5B%5D%29"
+              }
+            ],
+            "source_chunks": [
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:fb72fd102a3e7dcb45e7cc8d32fbd417e6830863ec2b06daf0d3effd55d99480",
+                "path": "source/RuleNode.cs",
+                "start_line": 159,
+                "start_column": 28,
+                "end_line": 182,
+                "end_column": 13,
+                "text": "t l = 0; l < shifts.Length; l++)\n                    {\n                        var (shiftx, shifty, shiftz) = shifts[l];\n                        int sx = x - shiftx;\n                        int sy = y - shifty;\n                        int sz = z - shiftz;\n\n                        if (sx < 0 || sy < 0 || sz < 0 || sx + rule.IMX > MX || sy + rule.IMY > MY || sz + rule.IMZ > MZ) continue;\n                        int si = sx + sy * MX + sz * MX * MY;\n\n                        if (!maskr[si] && grid.Matches(rule, sx, sy, sz)) Add(r, sx, sy, sz, maskr);\n                    }\n                }\n            }\n        }\n        else\n        {\n            matchCount = 0;\n            for (int r = 0; r < rules.Length; r++)\n            {\n                Rule rule = rules[r];\n                bool[] maskr = matchMask?[r];\n                for (int z = rule.IMZ - 1; z < MZ; z += rule.IMZ)\n             ",
+                "content_hash": "sha256:43a8ef8213e264fe63d25ea84712cf34f8f95b835f1b987a5c25219c18d21948",
+                "token_estimate": 250
+              }
+            ],
+            "evidence_id": "evidence:10"
+          },
+          {
+            "nodes": [
+              {
+                "id": "type:MarkovJunior.csproj:T%3AObservation",
+                "kind": "type",
+                "name": "Observation",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "Observation",
+                "source": {
+                  "end_column": 1,
+                  "end_line": 184,
+                  "path": "source/Observation.cs",
+                  "start_column": 1,
+                  "start_line": 6
+                }
+              },
+              {
+                "id": "type:MarkovJunior.csproj:T%3AGrid",
+                "kind": "type",
+                "name": "Grid",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "Grid",
+                "source": {
+                  "end_column": 1,
+                  "end_line": 139,
+                  "path": "source/Grid.cs",
+                  "start_column": 1,
+                  "start_line": 8
+                }
+              }
+            ],
+            "edges": [
+              {
+                "confidence": 1,
+                "from": "type:MarkovJunior.csproj:T%3AObservation",
+                "id": "edge:1261b47fe12eadef258140342866dcd6d2c24f007070dd1c5de7663970c6c928",
+                "kind": "constructor_use",
+                "source": {
+                  "end_column": 49,
+                  "end_line": 11,
+                  "path": "source/Observation.cs",
+                  "start_column": 46,
+                  "start_line": 11
+                },
+                "status": "extracted",
+                "to": "type:MarkovJunior.csproj:T%3AGrid"
+              }
+            ],
+            "source_chunks": [
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:b0efc514d39006600f5592d6b417942944e6038e37f4b7badb0d60b4b6acc6b3",
+                "path": "source/Observation.cs",
+                "start_line": 1,
+                "start_column": 1,
+                "end_line": 22,
+                "end_column": 10,
+                "text": "// Copyright (C) 2022 Maxim Gumin, The MIT License (MIT)\n\nusing System.Linq;\nusing System.Collections.Generic;\n\nclass Observation\n{\n    readonly byte from;\n    readonly int to;\n\n    public Observation(char from, string to, Grid grid)\n    {\n        this.from = grid.values[from];\n        this.to = grid.Wave(to);\n    }\n\n    public static bool ComputeFutureSetPresent(int[] future, byte[] state, Observation[] observations)\n    {\n        bool[] mask = new bool[observations.Length];\n        for (int k = 0; k < observations.Length; k++) if (observations[k] == null) mask[k] = true;\n        \n        fo",
+                "content_hash": "sha256:a7336b6c11cbbf83e5e2326ceaf3e110b9c34f95c834a19663f3671a25b2bc41",
+                "token_estimate": 162
+              }
+            ],
+            "evidence_id": "evidence:11"
+          },
+          {
+            "nodes": [
+              {
+                "id": "method:MarkovJunior.csproj:M%3AObservation.ComputeBackwardPotentials%28System.Int32%5B%5D%5B%5D%2CSystem.Int32%5B%5D%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%2CRule%5B%5D%29",
+                "kind": "method",
+                "name": "ComputeBackwardPotentials",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "Observation.ComputeBackwardPotentials(int[][], int[], int, int, int, Rule[])",
+                "source": {
+                  "end_column": 5,
+                  "end_line": 57,
+                  "path": "source/Observation.cs",
+                  "start_column": 5,
+                  "start_line": 49
+                }
+              },
+              {
+                "id": "method:MarkovJunior.csproj:M%3AObservation.ComputePotentials%28System.Int32%5B%5D%5B%5D%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%2CRule%5B%5D%2CSystem.Boolean%29",
+                "kind": "method",
+                "name": "ComputePotentials",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "Observation.ComputePotentials(int[][], int, int, int, Rule[], bool)",
+                "source": {
+                  "end_column": 5,
+                  "end_line": 96,
+                  "path": "source/Observation.cs",
+                  "start_column": 5,
+                  "start_line": 59
+                }
+              }
+            ],
+            "edges": [
+              {
+                "confidence": 1,
+                "from": "method:MarkovJunior.csproj:M%3AObservation.ComputeBackwardPotentials%28System.Int32%5B%5D%5B%5D%2CSystem.Int32%5B%5D%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%2CRule%5B%5D%29",
+                "id": "edge:0381859e79efdc73a5ba79e393312da8450606d84ea5a71e25e7459069ac8b79",
+                "kind": "calls",
+                "source": {
+                  "end_column": 62,
+                  "end_line": 56,
+                  "path": "source/Observation.cs",
+                  "start_column": 9,
+                  "start_line": 56
+                },
+                "status": "extracted",
+                "to": "method:MarkovJunior.csproj:M%3AObservation.ComputePotentials%28System.Int32%5B%5D%5B%5D%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%2CRule%5B%5D%2CSystem.Boolean%29"
+              }
+            ],
+            "source_chunks": [
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:ff8f7bd7b7b35979f10dad59ba2229f37a771e2271c0570f6d4173970e070140",
+                "path": "source/Observation.cs",
+                "start_line": 54,
+                "start_column": 54,
+                "end_line": 65,
+                "end_column": 42,
+                "text": "otential[i] = (future[i] & (1 << c)) != 0 ? 0 : -1;\n        }\n        ComputePotentials(potentials, MX, MY, MZ, rules, true);\n    }\n\n    static void ComputePotentials(int[][] potentials, int MX, int MY, int MZ, Rule[] rules, bool backwards)\n    {\n        Queue<(byte c, int x, int y, int z)> queue = new();\n        for (byte c = 0; c < potentials.Length; c++)\n        {\n            int[] potential = potentials[c];\n            for (int i = 0; i < potential.",
+                "content_hash": "sha256:8cb076dc7272c2983907b97f20d05c2d02856143d3e1e88e152b9a70b9bb2d01",
+                "token_estimate": 150
+              }
+            ],
+            "evidence_id": "evidence:12"
+          },
+          {
+            "nodes": [
+              {
+                "id": "method:MarkovJunior.csproj:M%3AObservation.ComputePotentials%28System.Int32%5B%5D%5B%5D%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%2CRule%5B%5D%2CSystem.Boolean%29",
+                "kind": "method",
+                "name": "ComputePotentials",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "Observation.ComputePotentials(int[][], int, int, int, Rule[], bool)",
+                "source": {
+                  "end_column": 5,
+                  "end_line": 96,
+                  "path": "source/Observation.cs",
+                  "start_column": 5,
+                  "start_line": 59
+                }
+              },
+              {
+                "id": "method:MarkovJunior.csproj:M%3AObservation.ApplyForward%28Rule%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%5B%5D%5B%5D%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%2CSystem.Collections.Generic.Queue%7BSystem.ValueTuple%7BSystem.Byte%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%7D%7D%2CSystem.Boolean%29",
+                "kind": "method",
+                "name": "ApplyForward",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "Observation.ApplyForward(Rule, int, int, int, int[][], int, int, int, System.Collections.Generic.Queue<(byte, int, int, int)>, bool)",
+                "source": {
+                  "end_column": 5,
+                  "end_line": 143,
+                  "path": "source/Observation.cs",
+                  "start_column": 5,
+                  "start_line": 120
+                }
+              }
+            ],
+            "edges": [
+              {
+                "confidence": 1,
+                "from": "method:MarkovJunior.csproj:M%3AObservation.ComputePotentials%28System.Int32%5B%5D%5B%5D%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%2CRule%5B%5D%2CSystem.Boolean%29",
+                "id": "edge:650f9d4c874d7f7d4f432bbe3fcc0950c2592d051a2bc7cb9ba5fe5335becfb1",
+                "kind": "calls",
+                "source": {
+                  "end_column": 95,
+                  "end_line": 91,
+                  "path": "source/Observation.cs",
+                  "start_column": 25,
+                  "start_line": 91
+                },
+                "status": "extracted",
+                "to": "method:MarkovJunior.csproj:M%3AObservation.ApplyForward%28Rule%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%5B%5D%5B%5D%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%2CSystem.Collections.Generic.Queue%7BSystem.ValueTuple%7BSystem.Byte%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%7D%7D%2CSystem.Boolean%29"
+              }
+            ],
+            "source_chunks": [
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:fa2609e52ceb30e543fa0d01efaad55f948993c2520d27b823bbe55f744c8d2c",
+                "path": "source/Observation.cs",
+                "start_line": 90,
+                "start_column": 34,
+                "end_line": 108,
+                "end_column": 53,
+                "text": " = true;\n                        ApplyForward(rule, sx, sy, sz, potentials, t, MX, MY, queue, backwards);\n                    }\n                }\n            }\n        }\n    }\n\n    static bool ForwardMatches(Rule rule, int x, int y, int z, int[][] potentials, int t, int MX, int MY, bool backwards)\n    {\n        int dz = 0, dy = 0, dx = 0;\n        byte[] a = backwards ? rule.output : rule.binput;\n        for (int di = 0; di < a.Length; di++)\n        {\n            byte value = a[di];\n            if (value != 0xff)\n            {\n                int current = potentials[value][x + dx + (y + dy) * MX + (z + dz) * MX * MY];\n                if (current > t || current == -1) ret",
+                "content_hash": "sha256:4391a7b2c9cc626f8469312749c476c3efb27222a21c1f54ba3301a202642e53",
+                "token_estimate": 197
+              }
+            ],
+            "evidence_id": "evidence:13"
+          },
+          {
+            "nodes": [
+              {
+                "id": "method:MarkovJunior.csproj:M%3AAllNode.Go",
+                "kind": "method",
+                "name": "Go",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "AllNode.Go()",
+                "source": {
+                  "end_column": 5,
+                  "end_line": 107,
+                  "path": "source/AllNode.cs",
+                  "start_column": 5,
+                  "start_line": 41
+                }
+              },
+              {
+                "id": "method:MarkovJunior.csproj:M%3AField.DeltaPointwise%28System.Byte%5B%5D%2CRule%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%2CField%5B%5D%2CSystem.Int32%5B%5D%5B%5D%2CSystem.Int32%2CSystem.Int32%29",
+                "kind": "method",
+                "name": "DeltaPointwise",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "Field.DeltaPointwise(byte[], Rule, int, int, int, Field[], int[][], int, int)",
+                "source": {
+                  "end_column": 5,
+                  "end_line": 118,
+                  "path": "source/Field.cs",
+                  "start_column": 5,
+                  "start_line": 84
+                }
+              }
+            ],
+            "edges": [
+              {
+                "confidence": 1,
+                "from": "method:MarkovJunior.csproj:M%3AAllNode.Go",
+                "id": "edge:6555e586b86ef0ccc0d7787223c6534c43be0294c0ed3e931646c783a6063e9a",
+                "kind": "calls",
+                "source": {
+                  "end_column": 125,
+                  "end_line": 66,
+                  "path": "source/AllNode.cs",
+                  "start_column": 37,
+                  "start_line": 66
+                },
+                "status": "extracted",
+                "to": "method:MarkovJunior.csproj:M%3AField.DeltaPointwise%28System.Byte%5B%5D%2CRule%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%2CField%5B%5D%2CSystem.Int32%5B%5D%5B%5D%2CSystem.Int32%2CSystem.Int32%29"
+              }
+            ],
+            "source_chunks": [
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:2896e2ff04c0c5234debc8b88e074903d354cb829fb30076482c5eaf6b87dbc7",
+                "path": "source/AllNode.cs",
+                "start_line": 60,
+                "start_column": 37,
+                "end_line": 78,
+                "end_column": 9,
+                "text": "ted = false;\n\n            List<(int, double)> list = new();\n            for (int m = 0; m < matchCount; m++)\n            {\n                var (r, x, y, z) = matches[m];\n                double? heuristic = Field.DeltaPointwise(grid.state, rules[r], x, y, z, fields, potentials, grid.MX, grid.MY);\n                if (heuristic != null)\n                {\n                    double h = (double)heuristic;\n                    if (!firstHeuristicComputed)\n                    {\n                        firstHeuristic = h;\n                        firstHeuristicComputed = true;\n                    }\n                    double u = ip.random.NextDouble();\n                    list.Add((m, temperature > 0 ? Math.Pow(u, Math.Exp((h - firstHeuristic) / temperature)) : -h + 0.001 * u));\n                }\n         ",
+                "content_hash": "sha256:4b70b7057e7677944b75cc801126a748daad8e0c54bcd9491f17ff232c7342a9",
+                "token_estimate": 203
+              }
+            ],
+            "evidence_id": "evidence:14"
+          },
+          {
+            "nodes": [
+              {
+                "id": "method:MarkovJunior.csproj:M%3ARuleNode.Go",
+                "kind": "method",
+                "name": "Go",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "RuleNode.Go()",
+                "source": {
+                  "end_column": 5,
+                  "end_line": 218,
+                  "path": "source/RuleNode.cs",
+                  "start_column": 5,
+                  "start_line": 124
+                }
+              },
+              {
+                "id": "method:MarkovJunior.csproj:M%3AObservation.ComputeFutureSetPresent%28System.Int32%5B%5D%2CSystem.Byte%5B%5D%2CObservation%5B%5D%29",
+                "kind": "method",
+                "name": "ComputeFutureSetPresent",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "Observation.ComputeFutureSetPresent(int[], byte[], Observation[])",
+                "source": {
+                  "end_column": 5,
+                  "end_line": 41,
+                  "path": "source/Observation.cs",
+                  "start_column": 5,
+                  "start_line": 17
+                }
+              }
+            ],
+            "edges": [
+              {
+                "confidence": 1,
+                "from": "method:MarkovJunior.csproj:M%3ARuleNode.Go",
+                "id": "edge:1e450edb87a35be8309c80ae6a631d4c78eddd6c9841f12ddb2db72eed5195a2",
+                "kind": "calls",
+                "source": {
+                  "end_column": 86,
+                  "end_line": 133,
+                  "path": "source/RuleNode.cs",
+                  "start_column": 18,
+                  "start_line": 133
+                },
+                "status": "extracted",
+                "to": "method:MarkovJunior.csproj:M%3AObservation.ComputeFutureSetPresent%28System.Int32%5B%5D%2CSystem.Byte%5B%5D%2CObservation%5B%5D%29"
+              }
+            ],
+            "source_chunks": [
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:a8a77bb73a9539468312a57a56e44bd2f33a56abb40e84246b4b8faba6ee2cae",
+                "path": "source/RuleNode.cs",
+                "start_line": 120,
+                "start_column": 23,
+                "end_line": 141,
+                "end_column": 149,
+                "text": "dd(match);\n        matchCount++;\n    }\n\n    public override bool Go()\n    {\n        for (int r = 0; r < last.Length; r++) last[r] = false;\n\n        if (steps > 0 && counter >= steps) return false; //\u0435\u0441\u0442\u044c \u0432\u0430\u0440\u0438\u0430\u043d\u0442 \u0432\u0435\u0440\u043d\u0443\u0442\u044c false \u043d\u0430 \u0442\u043e\u043c \u0436\u0435 \u0445\u043e\u0434\u0443, \u043d\u0430 \u043a\u043e\u0442\u043e\u0440\u043e\u043c \u043c\u044b \u0434\u043e\u0441\u0442\u0438\u0433\u043b\u0438 \u043f\u0440\u0435\u0434\u0435\u043b\u0430\n\n        int MX = grid.MX, MY = grid.MY, MZ = grid.MZ;\n        if (observations != null && !futureComputed)\n        {\n            if (!Observation.ComputeFutureSetPresent(future, grid.state, observations)) return false;\n            else\n            {\n                futureComputed = true;\n                if (search)\n                {\n                    trajectory = null;\n                    int TRIES = limit < 0 ? 1 : 20;\n                    for (int k = 0; k < TRIES && trajectory == null; k++) trajectory = Search.Run(grid.state, future, rules, grid.MX, grid.MY, grid.M",
+                "content_hash": "sha256:b70f93e9a2b0a8e9eed6d9974188d40852ceb15a51a477c994e1b4f894fb6cc5",
+                "token_estimate": 253
+              }
+            ],
+            "evidence_id": "evidence:15"
+          }
+        ],
+        "diagnostics": {
+          "seed_node_ids": [
+            "method:MarkovJunior.csproj:M%3AAllNode.Go",
+            "method:MarkovJunior.csproj:M%3ARuleNode.Go",
+            "type:MarkovJunior.csproj:T%3AObservation",
+            "method:MarkovJunior.csproj:M%3AObservation.ComputeBackwardPotentials%28System.Int32%5B%5D%5B%5D%2CSystem.Int32%5B%5D%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%2CRule%5B%5D%29",
+            "method:MarkovJunior.csproj:M%3AObservation.ComputePotentials%28System.Int32%5B%5D%5B%5D%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%2CRule%5B%5D%2CSystem.Boolean%29"
+          ],
+          "limits": {
+            "max_seeds": 5,
+            "max_depth": 2,
+            "max_nodes_per_seed": 100,
+            "max_edges_per_seed": 30,
+            "max_paths": 20,
+            "max_paths_per_pair": 2,
+            "max_steps_per_pair": 1000
+          },
+          "truncated": true,
+          "truncation_reasons": [
+            "context_budget",
+            "max_paths",
+            "max_seeds"
+          ],
+          "skipped_unbacked_edges": 0
+        }
+      },
+      "raw_response": "{\"abstain\":false,\"claims\":[{\"text\":\"The static call path from OneNode.Go to Field.Compute involves a call chain where AllNode.Go calls Field.DeltaPointwise, and within RuleNode.Go, Observation.ComputeFutureSetPresent is called, which indirectly leads to Field.Compute through the fields array and recompute logic in RuleNode.Go, as evidenced by the graph path from RuleNode.Go to Observation.ComputeFutureSetPresent and the field computation logic in RuleNode.cs\",\"evidence_ids\":[\"evidence:14\",\"evidence:15\",\"evidence:6\"]}]}"
+    },
+    {
+      "schema_version": "archie.answer-record.v1",
+      "schema_revision": 3,
+      "question_id": "question:markov-ho-branch-subclasses",
+      "question": "Which classes inherit directly from Branch?",
+      "index_id": "index:f94177a2190a49e6bbce4b015daef73b",
+      "mode": "graph",
+      "answer": "- SequenceNode inherits directly from Branch [evidence:10]\n- MarkovNode inherits directly from Branch [evidence:14]",
+      "claims": [
+        {
+          "id": "claim:1",
+          "text": "SequenceNode inherits directly from Branch",
+          "evidence_ids": [
+            "evidence:10"
+          ],
+          "support_status": "uncertain"
+        },
+        {
+          "id": "claim:2",
+          "text": "MarkovNode inherits directly from Branch",
+          "evidence_ids": [
+            "evidence:14"
+          ],
+          "support_status": "uncertain"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "evidence:1",
+          "kind": "source_span",
+          "source": {
+            "path": "source/GUI.cs",
+            "start_line": 293,
+            "start_column": 83,
+            "end_line": 309,
+            "end_column": 32
+          }
+        },
+        {
+          "id": "evidence:2",
+          "kind": "source_span",
+          "source": {
+            "path": "source/GUI.cs",
+            "start_line": 104,
+            "start_column": 29,
+            "end_line": 113,
+            "end_column": 16
+          }
+        },
+        {
+          "id": "evidence:3",
+          "kind": "source_span",
+          "source": {
+            "path": "source/Node.cs",
+            "start_line": 75,
+            "start_column": 7,
+            "end_line": 110,
+            "end_column": 1
+          }
+        },
+        {
+          "id": "evidence:4",
+          "kind": "source_span",
+          "source": {
+            "path": "source/GUI.cs",
+            "start_line": 150,
+            "start_column": 41,
+            "end_line": 161,
+            "end_column": 7
+          }
+        },
+        {
+          "id": "evidence:5",
+          "kind": "source_span",
+          "source": {
+            "path": "source/WaveFunctionCollapse.cs",
+            "start_line": 1,
+            "start_column": 1,
+            "end_line": 24,
+            "end_column": 22
+          }
+        },
+        {
+          "id": "evidence:6",
+          "kind": "source_span",
+          "source": {
+            "path": "source/GUI.cs",
+            "start_line": 52,
+            "start_column": 79,
+            "end_line": 62,
+            "end_column": 13
+          }
+        },
+        {
+          "id": "evidence:7",
+          "kind": "source_span",
+          "source": {
+            "path": "source/Node.cs",
+            "start_line": 42,
+            "start_column": 54,
+            "end_line": 63,
+            "end_column": 23
+          }
+        },
+        {
+          "id": "evidence:8",
+          "kind": "source_span",
+          "source": {
+            "path": "source/GUI.cs",
+            "start_line": 169,
+            "start_column": 20,
+            "end_line": 191,
+            "end_column": 51
+          }
+        },
+        {
+          "id": "evidence:9",
+          "kind": "graph_path",
+          "node_ids": [
+            "type:MarkovJunior.csproj:T%3ABranch",
+            "type:MarkovJunior.csproj:T%3ABranch"
+          ],
+          "edge_ids": [
+            "edge:57ebf29aaaf3ba92bd169eac0829eb4ca141a0dc0db2862bd397e491f69c5dab"
+          ]
+        },
+        {
+          "id": "evidence:10",
+          "kind": "graph_path",
+          "node_ids": [
+            "type:MarkovJunior.csproj:T%3ASequenceNode",
+            "type:MarkovJunior.csproj:T%3ABranch"
+          ],
+          "edge_ids": [
+            "edge:900763a6cef947d88994d03d43cf706800d8091a96b506b35357b8a58d119157"
+          ]
+        },
+        {
+          "id": "evidence:11",
+          "kind": "graph_path",
+          "node_ids": [
+            "type:MarkovJunior.csproj:T%3AMarkovNode",
+            "type:MarkovJunior.csproj:T%3AInterpreter"
+          ],
+          "edge_ids": [
+            "edge:54295e05601b23899197e6abb8f1f072c8fd985d9d7e1696a56fa455092cda96"
+          ]
+        },
+        {
+          "id": "evidence:12",
+          "kind": "graph_path",
+          "node_ids": [
+            "type:MarkovJunior.csproj:T%3ABranch",
+            "type:MarkovJunior.csproj:T%3ANode"
+          ],
+          "edge_ids": [
+            "edge:c29c47dc0c42c2137c8c2cb2e2da1aa9c5be375588a965adc1e483fcce171e02"
+          ]
+        },
+        {
+          "id": "evidence:13",
+          "kind": "graph_path",
+          "node_ids": [
+            "type:MarkovJunior.csproj:T%3ASequenceNode",
+            "type:MarkovJunior.csproj:T%3ABranch",
+            "type:MarkovJunior.csproj:T%3ABranch"
+          ],
+          "edge_ids": [
+            "edge:900763a6cef947d88994d03d43cf706800d8091a96b506b35357b8a58d119157",
+            "edge:57ebf29aaaf3ba92bd169eac0829eb4ca141a0dc0db2862bd397e491f69c5dab"
+          ]
+        },
+        {
+          "id": "evidence:14",
+          "kind": "graph_path",
+          "node_ids": [
+            "type:MarkovJunior.csproj:T%3AMarkovNode",
+            "type:MarkovJunior.csproj:T%3ANode"
+          ],
+          "edge_ids": [
+            "edge:774d66ed93517e1a7cc9b5d2fe0a5b14df993a7162ee67132b95afb9b0220512"
+          ]
+        },
+        {
+          "id": "evidence:15",
+          "kind": "graph_path",
+          "node_ids": [
+            "type:MarkovJunior.csproj:T%3ABranch",
+            "type:MarkovJunior.csproj:T%3ANode",
+            "type:MarkovJunior.csproj:T%3ATileNode"
+          ],
+          "edge_ids": [
+            "edge:c29c47dc0c42c2137c8c2cb2e2da1aa9c5be375588a965adc1e483fcce171e02",
+            "edge:05a4af6c91e807dcb069cae436f90c8a1b527fd243519a9e22cdb1ef8020e2b4"
+          ]
+        }
+      ],
+      "context_chunk_ids": [
+        "chunk:e952257bbd60d2f44935d3d9afc2af3b663ccbd66172a660bc7071fea934f2a2",
+        "chunk:ce40c7f453dfba1c5beb1ab1577a76c07b930cbb66b0f5ca5b7832b0cb73939e",
+        "chunk:382495ac2fc0c93a868069bc226bf548f31ef8a234c3f65247453f73684391f7",
+        "chunk:860f228463cc0411a7d587db249adadf30d712d5524fd64ce1a45f6f88fc138f",
+        "chunk:e3e1fe0fa1b268457d92deb9b68f5b54905d831de23f82fb7e12d7f98c312534",
+        "chunk:b8cf42f2bcec4510b57359ebd15fd4b169958c3c982dc0f6a55e8ca5b2664989",
+        "chunk:090a79dc5dc636cba79b806932815f5cb987a95cb8e705706b228f79ca8d3342",
+        "chunk:18cc580d471659b5acca6c3c45955206203bbd3cb8b3a4020359580eace7bed9",
+        "chunk:72d54cf9d8d6cbb7600c8980471231297f5e954ce8ac84772cabdcbcadb2ac69"
+      ],
+      "status": "succeeded",
+      "extraction_status": "partial",
+      "source_diagnostics": [
+        {
+          "code": "WORKSPACE_WARNING",
+          "component": "roslyn",
+          "message": "Msbuild failed when processing the file '/mnt/backup_drive/Documents/IT_Project/archie-graphs/ignore/MarkovJunior/MarkovJunior.csproj' with message: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-j3p4-wp97-rph4",
+          "recoverable": true,
+          "severity": "warning"
+        },
+        {
+          "code": "WORKSPACE_WARNING",
+          "component": "roslyn",
+          "message": "Msbuild failed when processing the file '/mnt/backup_drive/Documents/IT_Project/archie-graphs/ignore/MarkovJunior/MarkovJunior.csproj' with message: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-j9gm-c75j-xc9q",
+          "recoverable": true,
+          "severity": "warning"
+        },
+        {
+          "code": "WORKSPACE_WARNING",
+          "component": "roslyn",
+          "message": "Msbuild failed when processing the file '/mnt/backup_drive/Documents/IT_Project/archie-graphs/ignore/MarkovJunior/MarkovJunior.csproj' with message: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-jjfr-hcj7-qf5w",
+          "recoverable": true,
+          "severity": "warning"
+        },
+        {
+          "code": "WORKSPACE_WARNING",
+          "component": "roslyn",
+          "message": "Msbuild failed when processing the file '/mnt/backup_drive/Documents/IT_Project/archie-graphs/ignore/MarkovJunior/MarkovJunior.csproj' with message: Package 'SixLabors.ImageSharp' 3.1.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-gwg2-r3hj-4w44",
+          "recoverable": true,
+          "severity": "warning"
+        },
+        {
+          "code": "WORKSPACE_WARNING",
+          "component": "roslyn",
+          "message": "Msbuild failed when processing the file '/mnt/backup_drive/Documents/IT_Project/archie-graphs/ignore/MarkovJunior/MarkovJunior.csproj' with message: Package 'SixLabors.ImageSharp' 3.1.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-wmxv-xphr-5c9g",
+          "recoverable": true,
+          "severity": "warning"
+        }
+      ],
+      "run": {
+        "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+        "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "runtime_version": "transformers:5.22.1 torch:2.11.0+cu128 lm-format-enforcer:0.11.3",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "embedding_model_id": "sentence-transformers/all-MiniLM-L6-v2",
+        "context_tokens": 3651,
+        "context_budget": 4096,
+        "max_new_tokens": 1024,
+        "timeout_seconds": 180,
+        "output_tokens": 51,
+        "latency_ms": 11157.631979999991,
+        "truncated": true,
+        "finish_reason": "stop",
+        "pipeline_latency_ms": 12085.014979000021
+      },
+      "graph_context": {
+        "index_id": "index:f94177a2190a49e6bbce4b015daef73b",
+        "extractor": {
+          "capabilities": [
+            "types",
+            "methods",
+            "inherits",
+            "implements",
+            "calls",
+            "field_use",
+            "constructor_use"
+          ],
+          "id": "roslyn",
+          "interface_version": "archie.extractor-interface.v1",
+          "version": "0.1.0"
+        },
+        "paths": [
+          {
+            "nodes": [
+              {
+                "id": "type:MarkovJunior.csproj:T%3ABranch",
+                "kind": "type",
+                "name": "Branch",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "Branch",
+                "source": {
+                  "end_column": 1,
+                  "end_line": 97,
+                  "path": "source/Node.cs",
+                  "start_column": 1,
+                  "start_line": 51
+                }
+              },
+              {
+                "id": "type:MarkovJunior.csproj:T%3ABranch",
+                "kind": "type",
+                "name": "Branch",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "Branch",
+                "source": {
+                  "end_column": 1,
+                  "end_line": 97,
+                  "path": "source/Node.cs",
+                  "start_column": 1,
+                  "start_line": 51
+                }
+              }
+            ],
+            "edges": [
+              {
+                "confidence": 1,
+                "from": "type:MarkovJunior.csproj:T%3ABranch",
+                "id": "edge:57ebf29aaaf3ba92bd169eac0829eb4ca141a0dc0db2862bd397e491f69c5dab",
+                "kind": "field_use",
+                "source": {
+                  "end_column": 17,
+                  "end_line": 53,
+                  "path": "source/Node.cs",
+                  "start_column": 12,
+                  "start_line": 53
+                },
+                "status": "extracted",
+                "to": "type:MarkovJunior.csproj:T%3ABranch"
+              }
+            ],
+            "source_chunks": [
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:090a79dc5dc636cba79b806932815f5cb987a95cb8e705706b228f79ca8d3342",
+                "path": "source/Node.cs",
+                "start_line": 42,
+                "start_column": 54,
+                "end_line": 63,
+                "end_column": 23,
+                "text": "rid);\n\n        if (!success) return null;\n        return result;\n    }\n\n    protected static string[] nodenames = new string[] { \"one\", \"all\", \"prl\", \"markov\", \"sequence\", \"path\", \"map\", \"convolution\", \"convchain\", \"wfc\" };\n}\n\nabstract class Branch : Node\n{\n    public Branch parent;\n    public Node[] nodes;\n    public int n;\n\n    override protected bool Load(XElement xelem, bool[] parentSymmetry, Grid grid)\n    {\n        string symmetryString = xelem.Get<string>(\"symmetry\", null);\n        bool[] symmetry = SymmetryHelper.GetSymmetry(ip.grid.MZ == 1, symmetryString, parentSymmetry);\n        if (symmetry == null)\n        {\n            Interpreter",
+                "content_hash": "sha256:b2664af5a48c9ea3a45bd5ad0dd45b6ed2813abd8882f9da604cb16bf458b908",
+                "token_estimate": 191
+              }
+            ],
+            "evidence_id": "evidence:9"
+          },
+          {
+            "nodes": [
+              {
+                "id": "type:MarkovJunior.csproj:T%3ASequenceNode",
+                "kind": "type",
+                "name": "SequenceNode",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "SequenceNode",
+                "source": {
+                  "end_column": 31,
+                  "end_line": 99,
+                  "path": "source/Node.cs",
+                  "start_column": 1,
+                  "start_line": 99
+                }
+              },
+              {
+                "id": "type:MarkovJunior.csproj:T%3ABranch",
+                "kind": "type",
+                "name": "Branch",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "Branch",
+                "source": {
+                  "end_column": 1,
+                  "end_line": 97,
+                  "path": "source/Node.cs",
+                  "start_column": 1,
+                  "start_line": 51
+                }
+              }
+            ],
+            "edges": [
+              {
+                "confidence": 1,
+                "from": "type:MarkovJunior.csproj:T%3ASequenceNode",
+                "id": "edge:900763a6cef947d88994d03d43cf706800d8091a96b506b35357b8a58d119157",
+                "kind": "inherits",
+                "source": {
+                  "end_column": 27,
+                  "end_line": 99,
+                  "path": "source/Node.cs",
+                  "start_column": 22,
+                  "start_line": 99
+                },
+                "status": "extracted",
+                "to": "type:MarkovJunior.csproj:T%3ABranch"
+              }
+            ],
+            "source_chunks": [
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:382495ac2fc0c93a868069bc226bf548f31ef8a234c3f65247453f73684391f7",
+                "path": "source/Node.cs",
+                "start_line": 75,
+                "start_column": 7,
+                "end_line": 110,
+                "end_column": 1,
+                "text": "  }\n        return true;\n    }\n\n    override public bool Go()\n    {\n        for (; n < nodes.Length; n++)\n        {\n            Node node = nodes[n];\n            if (node is Branch branch) ip.current = branch;\n            if (node.Go()) return true;\n        }\n        ip.current = ip.current.parent;\n        Reset();\n        return false;\n    }\n\n    override public void Reset()\n    {\n        foreach (var node in nodes) node.Reset();\n        n = 0;\n    }\n}\n\nclass SequenceNode : Branch { }\nclass MarkovNode : Branch\n{\n    public MarkovNode() { }\n    public MarkovNode(Node child, Interpreter ip) { nodes = new Node[] { child }; this.ip = ip; grid = ip.grid; }\n\n    public override bool Go()\n    {\n        n = 0;\n        return base.Go();\n    }\n}",
+                "content_hash": "sha256:b8c2264e0d10d5b1ab6626491043518e63d25dcdd8590358d730ad09fb4aa727",
+                "token_estimate": 189
+              }
+            ],
+            "evidence_id": "evidence:10"
+          },
+          {
+            "nodes": [
+              {
+                "id": "type:MarkovJunior.csproj:T%3AMarkovNode",
+                "kind": "type",
+                "name": "MarkovNode",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "MarkovNode",
+                "source": {
+                  "end_column": 1,
+                  "end_line": 110,
+                  "path": "source/Node.cs",
+                  "start_column": 1,
+                  "start_line": 100
+                }
+              },
+              {
+                "id": "type:MarkovJunior.csproj:T%3AInterpreter",
+                "kind": "type",
+                "name": "Interpreter",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "Interpreter",
+                "source": {
+                  "end_column": 1,
+                  "end_line": 86,
+                  "path": "source/Interpreter.cs",
+                  "start_column": 1,
+                  "start_line": 7
+                }
+              }
+            ],
+            "edges": [
+              {
+                "confidence": 1,
+                "from": "type:MarkovJunior.csproj:T%3AMarkovNode",
+                "id": "edge:54295e05601b23899197e6abb8f1f072c8fd985d9d7e1696a56fa455092cda96",
+                "kind": "constructor_use",
+                "source": {
+                  "end_column": 45,
+                  "end_line": 103,
+                  "path": "source/Node.cs",
+                  "start_column": 35,
+                  "start_line": 103
+                },
+                "status": "extracted",
+                "to": "type:MarkovJunior.csproj:T%3AInterpreter"
+              }
+            ],
+            "source_chunks": [
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:382495ac2fc0c93a868069bc226bf548f31ef8a234c3f65247453f73684391f7",
+                "path": "source/Node.cs",
+                "start_line": 75,
+                "start_column": 7,
+                "end_line": 110,
+                "end_column": 1,
+                "text": "  }\n        return true;\n    }\n\n    override public bool Go()\n    {\n        for (; n < nodes.Length; n++)\n        {\n            Node node = nodes[n];\n            if (node is Branch branch) ip.current = branch;\n            if (node.Go()) return true;\n        }\n        ip.current = ip.current.parent;\n        Reset();\n        return false;\n    }\n\n    override public void Reset()\n    {\n        foreach (var node in nodes) node.Reset();\n        n = 0;\n    }\n}\n\nclass SequenceNode : Branch { }\nclass MarkovNode : Branch\n{\n    public MarkovNode() { }\n    public MarkovNode(Node child, Interpreter ip) { nodes = new Node[] { child }; this.ip = ip; grid = ip.grid; }\n\n    public override bool Go()\n    {\n        n = 0;\n        return base.Go();\n    }\n}",
+                "content_hash": "sha256:b8c2264e0d10d5b1ab6626491043518e63d25dcdd8590358d730ad09fb4aa727",
+                "token_estimate": 189
+              }
+            ],
+            "evidence_id": "evidence:11"
+          },
+          {
+            "nodes": [
+              {
+                "id": "type:MarkovJunior.csproj:T%3ABranch",
+                "kind": "type",
+                "name": "Branch",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "Branch",
+                "source": {
+                  "end_column": 1,
+                  "end_line": 97,
+                  "path": "source/Node.cs",
+                  "start_column": 1,
+                  "start_line": 51
+                }
+              },
+              {
+                "id": "type:MarkovJunior.csproj:T%3ANode",
+                "kind": "type",
+                "name": "Node",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "Node",
+                "source": {
+                  "end_column": 1,
+                  "end_line": 49,
+                  "path": "source/Node.cs",
+                  "start_column": 1,
+                  "start_line": 7
+                }
+              }
+            ],
+            "edges": [
+              {
+                "confidence": 1,
+                "from": "type:MarkovJunior.csproj:T%3ABranch",
+                "id": "edge:c29c47dc0c42c2137c8c2cb2e2da1aa9c5be375588a965adc1e483fcce171e02",
+                "kind": "inherits",
+                "source": {
+                  "end_column": 28,
+                  "end_line": 51,
+                  "path": "source/Node.cs",
+                  "start_column": 25,
+                  "start_line": 51
+                },
+                "status": "extracted",
+                "to": "type:MarkovJunior.csproj:T%3ANode"
+              }
+            ],
+            "source_chunks": [
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:090a79dc5dc636cba79b806932815f5cb987a95cb8e705706b228f79ca8d3342",
+                "path": "source/Node.cs",
+                "start_line": 42,
+                "start_column": 54,
+                "end_line": 63,
+                "end_column": 23,
+                "text": "rid);\n\n        if (!success) return null;\n        return result;\n    }\n\n    protected static string[] nodenames = new string[] { \"one\", \"all\", \"prl\", \"markov\", \"sequence\", \"path\", \"map\", \"convolution\", \"convchain\", \"wfc\" };\n}\n\nabstract class Branch : Node\n{\n    public Branch parent;\n    public Node[] nodes;\n    public int n;\n\n    override protected bool Load(XElement xelem, bool[] parentSymmetry, Grid grid)\n    {\n        string symmetryString = xelem.Get<string>(\"symmetry\", null);\n        bool[] symmetry = SymmetryHelper.GetSymmetry(ip.grid.MZ == 1, symmetryString, parentSymmetry);\n        if (symmetry == null)\n        {\n            Interpreter",
+                "content_hash": "sha256:b2664af5a48c9ea3a45bd5ad0dd45b6ed2813abd8882f9da604cb16bf458b908",
+                "token_estimate": 191
+              }
+            ],
+            "evidence_id": "evidence:12"
+          },
+          {
+            "nodes": [
+              {
+                "id": "type:MarkovJunior.csproj:T%3ASequenceNode",
+                "kind": "type",
+                "name": "SequenceNode",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "SequenceNode",
+                "source": {
+                  "end_column": 31,
+                  "end_line": 99,
+                  "path": "source/Node.cs",
+                  "start_column": 1,
+                  "start_line": 99
+                }
+              },
+              {
+                "id": "type:MarkovJunior.csproj:T%3ABranch",
+                "kind": "type",
+                "name": "Branch",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "Branch",
+                "source": {
+                  "end_column": 1,
+                  "end_line": 97,
+                  "path": "source/Node.cs",
+                  "start_column": 1,
+                  "start_line": 51
+                }
+              },
+              {
+                "id": "type:MarkovJunior.csproj:T%3ABranch",
+                "kind": "type",
+                "name": "Branch",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "Branch",
+                "source": {
+                  "end_column": 1,
+                  "end_line": 97,
+                  "path": "source/Node.cs",
+                  "start_column": 1,
+                  "start_line": 51
+                }
+              }
+            ],
+            "edges": [
+              {
+                "confidence": 1,
+                "from": "type:MarkovJunior.csproj:T%3ASequenceNode",
+                "id": "edge:900763a6cef947d88994d03d43cf706800d8091a96b506b35357b8a58d119157",
+                "kind": "inherits",
+                "source": {
+                  "end_column": 27,
+                  "end_line": 99,
+                  "path": "source/Node.cs",
+                  "start_column": 22,
+                  "start_line": 99
+                },
+                "status": "extracted",
+                "to": "type:MarkovJunior.csproj:T%3ABranch"
+              },
+              {
+                "confidence": 1,
+                "from": "type:MarkovJunior.csproj:T%3ABranch",
+                "id": "edge:57ebf29aaaf3ba92bd169eac0829eb4ca141a0dc0db2862bd397e491f69c5dab",
+                "kind": "field_use",
+                "source": {
+                  "end_column": 17,
+                  "end_line": 53,
+                  "path": "source/Node.cs",
+                  "start_column": 12,
+                  "start_line": 53
+                },
+                "status": "extracted",
+                "to": "type:MarkovJunior.csproj:T%3ABranch"
+              }
+            ],
+            "source_chunks": [
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:090a79dc5dc636cba79b806932815f5cb987a95cb8e705706b228f79ca8d3342",
+                "path": "source/Node.cs",
+                "start_line": 42,
+                "start_column": 54,
+                "end_line": 63,
+                "end_column": 23,
+                "text": "rid);\n\n        if (!success) return null;\n        return result;\n    }\n\n    protected static string[] nodenames = new string[] { \"one\", \"all\", \"prl\", \"markov\", \"sequence\", \"path\", \"map\", \"convolution\", \"convchain\", \"wfc\" };\n}\n\nabstract class Branch : Node\n{\n    public Branch parent;\n    public Node[] nodes;\n    public int n;\n\n    override protected bool Load(XElement xelem, bool[] parentSymmetry, Grid grid)\n    {\n        string symmetryString = xelem.Get<string>(\"symmetry\", null);\n        bool[] symmetry = SymmetryHelper.GetSymmetry(ip.grid.MZ == 1, symmetryString, parentSymmetry);\n        if (symmetry == null)\n        {\n            Interpreter",
+                "content_hash": "sha256:b2664af5a48c9ea3a45bd5ad0dd45b6ed2813abd8882f9da604cb16bf458b908",
+                "token_estimate": 191
+              },
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:382495ac2fc0c93a868069bc226bf548f31ef8a234c3f65247453f73684391f7",
+                "path": "source/Node.cs",
+                "start_line": 75,
+                "start_column": 7,
+                "end_line": 110,
+                "end_column": 1,
+                "text": "  }\n        return true;\n    }\n\n    override public bool Go()\n    {\n        for (; n < nodes.Length; n++)\n        {\n            Node node = nodes[n];\n            if (node is Branch branch) ip.current = branch;\n            if (node.Go()) return true;\n        }\n        ip.current = ip.current.parent;\n        Reset();\n        return false;\n    }\n\n    override public void Reset()\n    {\n        foreach (var node in nodes) node.Reset();\n        n = 0;\n    }\n}\n\nclass SequenceNode : Branch { }\nclass MarkovNode : Branch\n{\n    public MarkovNode() { }\n    public MarkovNode(Node child, Interpreter ip) { nodes = new Node[] { child }; this.ip = ip; grid = ip.grid; }\n\n    public override bool Go()\n    {\n        n = 0;\n        return base.Go();\n    }\n}",
+                "content_hash": "sha256:b8c2264e0d10d5b1ab6626491043518e63d25dcdd8590358d730ad09fb4aa727",
+                "token_estimate": 189
+              }
+            ],
+            "evidence_id": "evidence:13"
+          },
+          {
+            "nodes": [
+              {
+                "id": "type:MarkovJunior.csproj:T%3AMarkovNode",
+                "kind": "type",
+                "name": "MarkovNode",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "MarkovNode",
+                "source": {
+                  "end_column": 1,
+                  "end_line": 110,
+                  "path": "source/Node.cs",
+                  "start_column": 1,
+                  "start_line": 100
+                }
+              },
+              {
+                "id": "type:MarkovJunior.csproj:T%3ANode",
+                "kind": "type",
+                "name": "Node",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "Node",
+                "source": {
+                  "end_column": 1,
+                  "end_line": 49,
+                  "path": "source/Node.cs",
+                  "start_column": 1,
+                  "start_line": 7
+                }
+              }
+            ],
+            "edges": [
+              {
+                "confidence": 1,
+                "from": "type:MarkovJunior.csproj:T%3AMarkovNode",
+                "id": "edge:774d66ed93517e1a7cc9b5d2fe0a5b14df993a7162ee67132b95afb9b0220512",
+                "kind": "constructor_use",
+                "source": {
+                  "end_column": 26,
+                  "end_line": 103,
+                  "path": "source/Node.cs",
+                  "start_column": 23,
+                  "start_line": 103
+                },
+                "status": "extracted",
+                "to": "type:MarkovJunior.csproj:T%3ANode"
+              }
+            ],
+            "source_chunks": [
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:382495ac2fc0c93a868069bc226bf548f31ef8a234c3f65247453f73684391f7",
+                "path": "source/Node.cs",
+                "start_line": 75,
+                "start_column": 7,
+                "end_line": 110,
+                "end_column": 1,
+                "text": "  }\n        return true;\n    }\n\n    override public bool Go()\n    {\n        for (; n < nodes.Length; n++)\n        {\n            Node node = nodes[n];\n            if (node is Branch branch) ip.current = branch;\n            if (node.Go()) return true;\n        }\n        ip.current = ip.current.parent;\n        Reset();\n        return false;\n    }\n\n    override public void Reset()\n    {\n        foreach (var node in nodes) node.Reset();\n        n = 0;\n    }\n}\n\nclass SequenceNode : Branch { }\nclass MarkovNode : Branch\n{\n    public MarkovNode() { }\n    public MarkovNode(Node child, Interpreter ip) { nodes = new Node[] { child }; this.ip = ip; grid = ip.grid; }\n\n    public override bool Go()\n    {\n        n = 0;\n        return base.Go();\n    }\n}",
+                "content_hash": "sha256:b8c2264e0d10d5b1ab6626491043518e63d25dcdd8590358d730ad09fb4aa727",
+                "token_estimate": 189
+              }
+            ],
+            "evidence_id": "evidence:14"
+          },
+          {
+            "nodes": [
+              {
+                "id": "type:MarkovJunior.csproj:T%3ABranch",
+                "kind": "type",
+                "name": "Branch",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "Branch",
+                "source": {
+                  "end_column": 1,
+                  "end_line": 97,
+                  "path": "source/Node.cs",
+                  "start_column": 1,
+                  "start_line": 51
+                }
+              },
+              {
+                "id": "type:MarkovJunior.csproj:T%3ANode",
+                "kind": "type",
+                "name": "Node",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "Node",
+                "source": {
+                  "end_column": 1,
+                  "end_line": 49,
+                  "path": "source/Node.cs",
+                  "start_column": 1,
+                  "start_line": 7
+                }
+              },
+              {
+                "id": "type:MarkovJunior.csproj:T%3ATileNode",
+                "kind": "type",
+                "name": "TileNode",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "TileNode",
+                "source": {
+                  "end_column": 1,
+                  "end_line": 331,
+                  "path": "source/TileModel.cs",
+                  "start_column": 1,
+                  "start_line": 8
+                }
+              }
+            ],
+            "edges": [
+              {
+                "confidence": 1,
+                "from": "type:MarkovJunior.csproj:T%3ABranch",
+                "id": "edge:c29c47dc0c42c2137c8c2cb2e2da1aa9c5be375588a965adc1e483fcce171e02",
+                "kind": "inherits",
+                "source": {
+                  "end_column": 28,
+                  "end_line": 51,
+                  "path": "source/Node.cs",
+                  "start_column": 25,
+                  "start_line": 51
+                },
+                "status": "extracted",
+                "to": "type:MarkovJunior.csproj:T%3ANode"
+              },
+              {
+                "confidence": 1,
+                "from": "type:MarkovJunior.csproj:T%3ANode",
+                "id": "edge:05a4af6c91e807dcb069cae436f90c8a1b527fd243519a9e22cdb1ef8020e2b4",
+                "kind": "constructor_use",
+                "source": {
+                  "end_column": 83,
+                  "end_line": 36,
+                  "path": "source/Node.cs",
+                  "start_column": 70,
+                  "start_line": 36
+                },
+                "status": "extracted",
+                "to": "type:MarkovJunior.csproj:T%3ATileNode"
+              }
+            ],
+            "source_chunks": [
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:090a79dc5dc636cba79b806932815f5cb987a95cb8e705706b228f79ca8d3342",
+                "path": "source/Node.cs",
+                "start_line": 42,
+                "start_column": 54,
+                "end_line": 63,
+                "end_column": 23,
+                "text": "rid);\n\n        if (!success) return null;\n        return result;\n    }\n\n    protected static string[] nodenames = new string[] { \"one\", \"all\", \"prl\", \"markov\", \"sequence\", \"path\", \"map\", \"convolution\", \"convchain\", \"wfc\" };\n}\n\nabstract class Branch : Node\n{\n    public Branch parent;\n    public Node[] nodes;\n    public int n;\n\n    override protected bool Load(XElement xelem, bool[] parentSymmetry, Grid grid)\n    {\n        string symmetryString = xelem.Get<string>(\"symmetry\", null);\n        bool[] symmetry = SymmetryHelper.GetSymmetry(ip.grid.MZ == 1, symmetryString, parentSymmetry);\n        if (symmetry == null)\n        {\n            Interpreter",
+                "content_hash": "sha256:b2664af5a48c9ea3a45bd5ad0dd45b6ed2813abd8882f9da604cb16bf458b908",
+                "token_estimate": 191
+              },
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:72d54cf9d8d6cbb7600c8980471231297f5e954ce8ac84772cabdcbcadb2ac69",
+                "path": "source/Node.cs",
+                "start_line": 24,
+                "start_column": 16,
+                "end_line": 42,
+                "end_column": 53,
+                "text": "sult = xelem.Name.LocalName switch\n        {\n            \"one\" => new OneNode(),\n            \"all\" => new AllNode(),\n            \"prl\" => new ParallelNode(),\n            \"markov\" => new MarkovNode(),\n            \"sequence\" => new SequenceNode(),\n            \"path\" => new PathNode(),\n            \"map\" => new MapNode(),\n            \"convolution\" => new ConvolutionNode(),\n            \"convchain\" => new ConvChainNode(),\n            \"wfc\" when xelem.Get<string>(\"sample\", null) != null => new OverlapNode(),\n            \"wfc\" when xelem.Get<string>(\"tileset\", null) != null => new TileNode(),\n            _ => null\n        };\n\n        result.ip = ip;\n        result.grid = grid;\n        bool success = result.Load(xelem, symmetry, g",
+                "content_hash": "sha256:200710b0daff48039b26250691c6e6eb5247d1f93628bd43cf2f78376786c3a1",
+                "token_estimate": 234
+              }
+            ],
+            "evidence_id": "evidence:15"
+          }
+        ],
+        "diagnostics": {
+          "seed_node_ids": [
+            "type:MarkovJunior.csproj:T%3ABranch",
+            "type:MarkovJunior.csproj:T%3AGUI",
+            "method:MarkovJunior.csproj:M%3AGUI.Draw%28System.String%2CBranch%2CBranch%2CSystem.Int32%5B%5D%2CSystem.Int32%2CSystem.Int32%2CSystem.Collections.Generic.Dictionary%7BSystem.Char%2CSystem.Int32%7D%29",
+            "type:MarkovJunior.csproj:T%3ASequenceNode",
+            "type:MarkovJunior.csproj:T%3AMarkovNode"
+          ],
+          "limits": {
+            "max_seeds": 5,
+            "max_depth": 2,
+            "max_nodes_per_seed": 100,
+            "max_edges_per_seed": 30,
+            "max_paths": 20,
+            "max_paths_per_pair": 2,
+            "max_steps_per_pair": 1000
+          },
+          "truncated": true,
+          "truncation_reasons": [
+            "context_budget",
+            "max_paths",
+            "max_seeds"
+          ],
+          "skipped_unbacked_edges": 0
+        }
+      },
+      "raw_response": "{\"abstain\":false,\"claims\":[{\"text\":\"SequenceNode inherits directly from Branch\",\"evidence_ids\":[\"evidence:10\"]},{\"text\":\"MarkovNode inherits directly from Branch\",\"evidence_ids\":[\"evidence:14\"]}]}"
+    },
+    {
+      "schema_version": "archie.answer-record.v1",
+      "schema_revision": 2,
+      "question_id": "question:markov-ho-branch-subclasses",
+      "question": "Which classes inherit directly from Branch?",
+      "index_id": "index:f94177a2190a49e6bbce4b015daef73b",
+      "mode": "source",
+      "answer": "- SequenceNode and MarkovNode inherit directly from Branch [evidence:3]",
+      "claims": [
+        {
+          "id": "claim:1",
+          "text": "SequenceNode and MarkovNode inherit directly from Branch",
+          "evidence_ids": [
+            "evidence:3"
+          ],
+          "support_status": "uncertain"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "evidence:1",
+          "kind": "source_span",
+          "source": {
+            "path": "source/GUI.cs",
+            "start_line": 293,
+            "start_column": 83,
+            "end_line": 309,
+            "end_column": 32
+          }
+        },
+        {
+          "id": "evidence:2",
+          "kind": "source_span",
+          "source": {
+            "path": "source/GUI.cs",
+            "start_line": 104,
+            "start_column": 29,
+            "end_line": 113,
+            "end_column": 16
+          }
+        },
+        {
+          "id": "evidence:3",
+          "kind": "source_span",
+          "source": {
+            "path": "source/Node.cs",
+            "start_line": 75,
+            "start_column": 7,
+            "end_line": 110,
+            "end_column": 1
+          }
+        },
+        {
+          "id": "evidence:4",
+          "kind": "source_span",
+          "source": {
+            "path": "source/GUI.cs",
+            "start_line": 150,
+            "start_column": 41,
+            "end_line": 161,
+            "end_column": 7
+          }
+        },
+        {
+          "id": "evidence:5",
+          "kind": "source_span",
+          "source": {
+            "path": "source/WaveFunctionCollapse.cs",
+            "start_line": 1,
+            "start_column": 1,
+            "end_line": 24,
+            "end_column": 22
+          }
+        },
+        {
+          "id": "evidence:6",
+          "kind": "source_span",
+          "source": {
+            "path": "source/GUI.cs",
+            "start_line": 52,
+            "start_column": 79,
+            "end_line": 62,
+            "end_column": 13
+          }
+        },
+        {
+          "id": "evidence:7",
+          "kind": "source_span",
+          "source": {
+            "path": "source/Node.cs",
+            "start_line": 42,
+            "start_column": 54,
+            "end_line": 63,
+            "end_column": 23
+          }
+        },
+        {
+          "id": "evidence:8",
+          "kind": "source_span",
+          "source": {
+            "path": "source/GUI.cs",
+            "start_line": 169,
+            "start_column": 20,
+            "end_line": 191,
+            "end_column": 51
+          }
+        }
+      ],
+      "context_chunk_ids": [
+        "chunk:e952257bbd60d2f44935d3d9afc2af3b663ccbd66172a660bc7071fea934f2a2",
+        "chunk:ce40c7f453dfba1c5beb1ab1577a76c07b930cbb66b0f5ca5b7832b0cb73939e",
+        "chunk:382495ac2fc0c93a868069bc226bf548f31ef8a234c3f65247453f73684391f7",
+        "chunk:860f228463cc0411a7d587db249adadf30d712d5524fd64ce1a45f6f88fc138f",
+        "chunk:e3e1fe0fa1b268457d92deb9b68f5b54905d831de23f82fb7e12d7f98c312534",
+        "chunk:b8cf42f2bcec4510b57359ebd15fd4b169958c3c982dc0f6a55e8ca5b2664989",
+        "chunk:090a79dc5dc636cba79b806932815f5cb987a95cb8e705706b228f79ca8d3342",
+        "chunk:18cc580d471659b5acca6c3c45955206203bbd3cb8b3a4020359580eace7bed9"
+      ],
+      "status": "succeeded",
+      "extraction_status": "partial",
+      "source_diagnostics": [
+        {
+          "code": "WORKSPACE_WARNING",
+          "component": "roslyn",
+          "message": "Msbuild failed when processing the file '/mnt/backup_drive/Documents/IT_Project/archie-graphs/ignore/MarkovJunior/MarkovJunior.csproj' with message: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-j3p4-wp97-rph4",
+          "recoverable": true,
+          "severity": "warning"
+        },
+        {
+          "code": "WORKSPACE_WARNING",
+          "component": "roslyn",
+          "message": "Msbuild failed when processing the file '/mnt/backup_drive/Documents/IT_Project/archie-graphs/ignore/MarkovJunior/MarkovJunior.csproj' with message: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-j9gm-c75j-xc9q",
+          "recoverable": true,
+          "severity": "warning"
+        },
+        {
+          "code": "WORKSPACE_WARNING",
+          "component": "roslyn",
+          "message": "Msbuild failed when processing the file '/mnt/backup_drive/Documents/IT_Project/archie-graphs/ignore/MarkovJunior/MarkovJunior.csproj' with message: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-jjfr-hcj7-qf5w",
+          "recoverable": true,
+          "severity": "warning"
+        },
+        {
+          "code": "WORKSPACE_WARNING",
+          "component": "roslyn",
+          "message": "Msbuild failed when processing the file '/mnt/backup_drive/Documents/IT_Project/archie-graphs/ignore/MarkovJunior/MarkovJunior.csproj' with message: Package 'SixLabors.ImageSharp' 3.1.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-gwg2-r3hj-4w44",
+          "recoverable": true,
+          "severity": "warning"
+        },
+        {
+          "code": "WORKSPACE_WARNING",
+          "component": "roslyn",
+          "message": "Msbuild failed when processing the file '/mnt/backup_drive/Documents/IT_Project/archie-graphs/ignore/MarkovJunior/MarkovJunior.csproj' with message: Package 'SixLabors.ImageSharp' 3.1.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-wmxv-xphr-5c9g",
+          "recoverable": true,
+          "severity": "warning"
+        }
+      ],
+      "run": {
+        "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+        "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "runtime_version": "transformers:5.22.1 torch:2.11.0+cu128 lm-format-enforcer:0.11.3",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "embedding_model_id": "sentence-transformers/all-MiniLM-L6-v2",
+        "context_tokens": 1913,
+        "context_budget": 4096,
+        "max_new_tokens": 1024,
+        "timeout_seconds": 180,
+        "output_tokens": 33,
+        "latency_ms": 10145.817227999998,
+        "truncated": false,
+        "finish_reason": "stop",
+        "pipeline_latency_ms": 10761.31344700002
+      },
+      "raw_response": "{\"abstain\":false,\"claims\":[{\"text\":\"SequenceNode and MarkovNode inherit directly from Branch\",\"evidence_ids\":[\"evidence:3\"]}]}"
+    },
+    {
+      "schema_version": "archie.answer-record.v1",
+      "schema_revision": 2,
+      "question_id": "question:markov-ho-tilenode-factory-path",
+      "question": "What static call path connects TileNode.Load to Node.Factory?",
+      "index_id": "index:f94177a2190a49e6bbce4b015daef73b",
+      "mode": "source",
+      "answer": "- The static call path from TileNode.Load to Node.Factory goes through TileNode's override of Load, which invokes Node.Factory on child elements via the Factory method in Node.cs, as seen in evidence:3 and evidence:4 where TileNode.Load calls Node.Factory on child elements with symmetry and grid parameters [evidence:3, evidence:4]",
+      "claims": [
+        {
+          "id": "claim:1",
+          "text": "The static call path from TileNode.Load to Node.Factory goes through TileNode's override of Load, which invokes Node.Factory on child elements via the Factory method in Node.cs, as seen in evidence:3 and evidence:4 where TileNode.Load calls Node.Factory on child elements with symmetry and grid parameters",
+          "evidence_ids": [
+            "evidence:3",
+            "evidence:4"
+          ],
+          "support_status": "uncertain"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "evidence:1",
+          "kind": "source_span",
+          "source": {
+            "path": "source/Node.cs",
+            "start_line": 1,
+            "start_column": 1,
+            "end_line": 24,
+            "end_column": 15
+          }
+        },
+        {
+          "id": "evidence:2",
+          "kind": "source_span",
+          "source": {
+            "path": "source/Interpreter.cs",
+            "start_line": 26,
+            "start_column": 44,
+            "end_line": 44,
+            "end_column": 2
+          }
+        },
+        {
+          "id": "evidence:3",
+          "kind": "source_span",
+          "source": {
+            "path": "source/TileModel.cs",
+            "start_line": 1,
+            "start_column": 1,
+            "end_line": 24,
+            "end_column": 48
+          }
+        },
+        {
+          "id": "evidence:4",
+          "kind": "source_span",
+          "source": {
+            "path": "source/Node.cs",
+            "start_line": 63,
+            "start_column": 24,
+            "end_line": 75,
+            "end_column": 6
+          }
+        },
+        {
+          "id": "evidence:5",
+          "kind": "source_span",
+          "source": {
+            "path": "source/Node.cs",
+            "start_line": 75,
+            "start_column": 7,
+            "end_line": 110,
+            "end_column": 1
+          }
+        },
+        {
+          "id": "evidence:6",
+          "kind": "source_span",
+          "source": {
+            "path": "source/TileModel.cs",
+            "start_line": 240,
+            "start_column": 26,
+            "end_line": 249,
+            "end_column": 31
+          }
+        },
+        {
+          "id": "evidence:7",
+          "kind": "source_span",
+          "source": {
+            "path": "source/ConvChain.cs",
+            "start_line": 1,
+            "start_column": 1,
+            "end_line": 25,
+            "end_column": 6
+          }
+        },
+        {
+          "id": "evidence:8",
+          "kind": "source_span",
+          "source": {
+            "path": "source/Node.cs",
+            "start_line": 24,
+            "start_column": 16,
+            "end_line": 42,
+            "end_column": 53
+          }
+        }
+      ],
+      "context_chunk_ids": [
+        "chunk:930c12371c1e4e544a85c9b67366b2cbdfb59d854b8a30e6a8de12c7aaac2ff3",
+        "chunk:f9a1eb40e5eb6736c7e4b22f315ce6e0e8fa2534dcca89247da8a25b83141672",
+        "chunk:cc7ca0ddb2acc7a3b0111c84484fb5a4b8aea8efef87ca13f05e2036e4f86e79",
+        "chunk:370a38150c7f20e8e1946624c17fad7027caae0bf265c396b3e8ee4d9666662d",
+        "chunk:382495ac2fc0c93a868069bc226bf548f31ef8a234c3f65247453f73684391f7",
+        "chunk:3afdbcf72ec7d3c50ff88757a5418c73762e46e32b52d015efcc217d9457ff01",
+        "chunk:4e1f60e896bda88c8d2df2307759d71ba84ee8d1e729bb50520db079cf0128c7",
+        "chunk:72d54cf9d8d6cbb7600c8980471231297f5e954ce8ac84772cabdcbcadb2ac69"
+      ],
+      "status": "succeeded",
+      "extraction_status": "partial",
+      "source_diagnostics": [
+        {
+          "code": "WORKSPACE_WARNING",
+          "component": "roslyn",
+          "message": "Msbuild failed when processing the file '/mnt/backup_drive/Documents/IT_Project/archie-graphs/ignore/MarkovJunior/MarkovJunior.csproj' with message: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-j3p4-wp97-rph4",
+          "recoverable": true,
+          "severity": "warning"
+        },
+        {
+          "code": "WORKSPACE_WARNING",
+          "component": "roslyn",
+          "message": "Msbuild failed when processing the file '/mnt/backup_drive/Documents/IT_Project/archie-graphs/ignore/MarkovJunior/MarkovJunior.csproj' with message: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-j9gm-c75j-xc9q",
+          "recoverable": true,
+          "severity": "warning"
+        },
+        {
+          "code": "WORKSPACE_WARNING",
+          "component": "roslyn",
+          "message": "Msbuild failed when processing the file '/mnt/backup_drive/Documents/IT_Project/archie-graphs/ignore/MarkovJunior/MarkovJunior.csproj' with message: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-jjfr-hcj7-qf5w",
+          "recoverable": true,
+          "severity": "warning"
+        },
+        {
+          "code": "WORKSPACE_WARNING",
+          "component": "roslyn",
+          "message": "Msbuild failed when processing the file '/mnt/backup_drive/Documents/IT_Project/archie-graphs/ignore/MarkovJunior/MarkovJunior.csproj' with message: Package 'SixLabors.ImageSharp' 3.1.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-gwg2-r3hj-4w44",
+          "recoverable": true,
+          "severity": "warning"
+        },
+        {
+          "code": "WORKSPACE_WARNING",
+          "component": "roslyn",
+          "message": "Msbuild failed when processing the file '/mnt/backup_drive/Documents/IT_Project/archie-graphs/ignore/MarkovJunior/MarkovJunior.csproj' with message: Package 'SixLabors.ImageSharp' 3.1.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-wmxv-xphr-5c9g",
+          "recoverable": true,
+          "severity": "warning"
+        }
+      ],
+      "run": {
+        "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+        "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "runtime_version": "transformers:5.22.1 torch:2.11.0+cu128 lm-format-enforcer:0.11.3",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "embedding_model_id": "sentence-transformers/all-MiniLM-L6-v2",
+        "context_tokens": 1963,
+        "context_budget": 4096,
+        "max_new_tokens": 1024,
+        "timeout_seconds": 180,
+        "output_tokens": 89,
+        "latency_ms": 12518.071146000011,
+        "truncated": false,
+        "finish_reason": "stop",
+        "pipeline_latency_ms": 13132.365956000001
+      },
+      "raw_response": "{\"abstain\":false,\"claims\":[{\"text\":\"The static call path from TileNode.Load to Node.Factory goes through TileNode's override of Load, which invokes Node.Factory on child elements via the Factory method in Node.cs, as seen in evidence:3 and evidence:4 where TileNode.Load calls Node.Factory on child elements with symmetry and grid parameters\",\"evidence_ids\":[\"evidence:3\",\"evidence:4\"]}]}"
+    },
+    {
+      "schema_version": "archie.answer-record.v1",
+      "schema_revision": 3,
+      "question_id": "question:markov-ho-tilenode-factory-path",
+      "question": "What static call path connects TileNode.Load to Node.Factory?",
+      "index_id": "index:f94177a2190a49e6bbce4b015daef73b",
+      "mode": "graph",
+      "answer": "- The static call path from TileNode.Load to Node.Factory involves TileNode.Load calling Node.Factory through the abstract method chain in Node.cs, where Node.Factory is invoked during the instantiation of a TileNode via the switch expression in Node.cs that matches 'wfc' with a tileset attribute, and subsequently calls result.Load(xelem, symmetry, grid). [evidence:13, evidence:8, evidence:3]",
+      "claims": [
+        {
+          "id": "claim:1",
+          "text": "The static call path from TileNode.Load to Node.Factory involves TileNode.Load calling Node.Factory through the abstract method chain in Node.cs, where Node.Factory is invoked during the instantiation of a TileNode via the switch expression in Node.cs that matches 'wfc' with a tileset attribute, and subsequently calls result.Load(xelem, symmetry, grid).",
+          "evidence_ids": [
+            "evidence:13",
+            "evidence:8",
+            "evidence:3"
+          ],
+          "support_status": "uncertain"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "evidence:1",
+          "kind": "source_span",
+          "source": {
+            "path": "source/Node.cs",
+            "start_line": 1,
+            "start_column": 1,
+            "end_line": 24,
+            "end_column": 15
+          }
+        },
+        {
+          "id": "evidence:2",
+          "kind": "source_span",
+          "source": {
+            "path": "source/Interpreter.cs",
+            "start_line": 26,
+            "start_column": 44,
+            "end_line": 44,
+            "end_column": 2
+          }
+        },
+        {
+          "id": "evidence:3",
+          "kind": "source_span",
+          "source": {
+            "path": "source/TileModel.cs",
+            "start_line": 1,
+            "start_column": 1,
+            "end_line": 24,
+            "end_column": 48
+          }
+        },
+        {
+          "id": "evidence:4",
+          "kind": "source_span",
+          "source": {
+            "path": "source/Node.cs",
+            "start_line": 63,
+            "start_column": 24,
+            "end_line": 75,
+            "end_column": 6
+          }
+        },
+        {
+          "id": "evidence:5",
+          "kind": "source_span",
+          "source": {
+            "path": "source/Node.cs",
+            "start_line": 75,
+            "start_column": 7,
+            "end_line": 110,
+            "end_column": 1
+          }
+        },
+        {
+          "id": "evidence:6",
+          "kind": "source_span",
+          "source": {
+            "path": "source/TileModel.cs",
+            "start_line": 240,
+            "start_column": 26,
+            "end_line": 249,
+            "end_column": 31
+          }
+        },
+        {
+          "id": "evidence:7",
+          "kind": "source_span",
+          "source": {
+            "path": "source/ConvChain.cs",
+            "start_line": 1,
+            "start_column": 1,
+            "end_line": 25,
+            "end_column": 6
+          }
+        },
+        {
+          "id": "evidence:8",
+          "kind": "source_span",
+          "source": {
+            "path": "source/Node.cs",
+            "start_line": 24,
+            "start_column": 16,
+            "end_line": 42,
+            "end_column": 53
+          }
+        },
+        {
+          "id": "evidence:9",
+          "kind": "graph_path",
+          "node_ids": [
+            "method:MarkovJunior.csproj:M%3ANode.Factory%28System.Xml.Linq.XElement%2CSystem.Boolean%5B%5D%2CInterpreter%2CGrid%29",
+            "method:MarkovJunior.csproj:M%3AXMLHelper.Get%60%601%28System.Xml.Linq.XElement%2CSystem.String%2C%60%600%29"
+          ],
+          "edge_ids": [
+            "edge:00fe65fe3ad7ad38538dc6c15181d158c1a783694f746a192e6364337c297622"
+          ]
+        },
+        {
+          "id": "evidence:10",
+          "kind": "graph_path",
+          "node_ids": [
+            "method:MarkovJunior.csproj:M%3ATileNode.Load%28System.Xml.Linq.XElement%2CSystem.Boolean%5B%5D%2CGrid%29",
+            "method:MarkovJunior.csproj:M%3AAH.Array1D%60%601%28System.Int32%2C%60%600%29"
+          ],
+          "edge_ids": [
+            "edge:072130555bc387ea6c81b1f0540480bc7dbd579d48045327a2389443e37a0f1f"
+          ]
+        },
+        {
+          "id": "evidence:11",
+          "kind": "graph_path",
+          "node_ids": [
+            "type:MarkovJunior.csproj:T%3ANode",
+            "type:MarkovJunior.csproj:T%3ATileNode"
+          ],
+          "edge_ids": [
+            "edge:05a4af6c91e807dcb069cae436f90c8a1b527fd243519a9e22cdb1ef8020e2b4"
+          ]
+        },
+        {
+          "id": "evidence:12",
+          "kind": "graph_path",
+          "node_ids": [
+            "method:MarkovJunior.csproj:M%3AInterpreter.Load%28System.Xml.Linq.XElement%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%29",
+            "method:MarkovJunior.csproj:M%3AXMLHelper.Get%60%601%28System.Xml.Linq.XElement%2CSystem.String%2C%60%600%29"
+          ],
+          "edge_ids": [
+            "edge:322cefc229db636c244127039a3a0a977fbd62e5c006d121e219eb511f6ee650"
+          ]
+        },
+        {
+          "id": "evidence:13",
+          "kind": "graph_path",
+          "node_ids": [
+            "method:MarkovJunior.csproj:M%3ANode.Factory%28System.Xml.Linq.XElement%2CSystem.Boolean%5B%5D%2CInterpreter%2CGrid%29",
+            "method:MarkovJunior.csproj:M%3ANode.Load%28System.Xml.Linq.XElement%2CSystem.Boolean%5B%5D%2CGrid%29"
+          ],
+          "edge_ids": [
+            "edge:41877a37af96709edf1e6f195482b467b3b05be1812a1ac8f0d900f59481a673"
+          ]
+        },
+        {
+          "id": "evidence:14",
+          "kind": "graph_path",
+          "node_ids": [
+            "method:MarkovJunior.csproj:M%3ATileNode.Load%28System.Xml.Linq.XElement%2CSystem.Boolean%5B%5D%2CGrid%29",
+            "method:MarkovJunior.csproj:M%3AHelper.Ords%28System.Int32%5B%5D%2CSystem.Collections.Generic.List%7BSystem.Int32%7D%29"
+          ],
+          "edge_ids": [
+            "edge:16adc766bafffb6df7f08191cc8cf6448cc56cf7a9564851d3d12c18be28d91f"
+          ]
+        },
+        {
+          "id": "evidence:15",
+          "kind": "graph_path",
+          "node_ids": [
+            "type:MarkovJunior.csproj:T%3ANode",
+            "type:MarkovJunior.csproj:T%3AOverlapNode"
+          ],
+          "edge_ids": [
+            "edge:1d4349a53d8c1dfcde0f87b20341a02eaa84d52c614d1f0387d5b88fdb8a45a7"
+          ]
+        }
+      ],
+      "context_chunk_ids": [
+        "chunk:930c12371c1e4e544a85c9b67366b2cbdfb59d854b8a30e6a8de12c7aaac2ff3",
+        "chunk:f9a1eb40e5eb6736c7e4b22f315ce6e0e8fa2534dcca89247da8a25b83141672",
+        "chunk:cc7ca0ddb2acc7a3b0111c84484fb5a4b8aea8efef87ca13f05e2036e4f86e79",
+        "chunk:370a38150c7f20e8e1946624c17fad7027caae0bf265c396b3e8ee4d9666662d",
+        "chunk:382495ac2fc0c93a868069bc226bf548f31ef8a234c3f65247453f73684391f7",
+        "chunk:3afdbcf72ec7d3c50ff88757a5418c73762e46e32b52d015efcc217d9457ff01",
+        "chunk:4e1f60e896bda88c8d2df2307759d71ba84ee8d1e729bb50520db079cf0128c7",
+        "chunk:72d54cf9d8d6cbb7600c8980471231297f5e954ce8ac84772cabdcbcadb2ac69",
+        "chunk:a3c2eb04dcbe506548dc8e9ca0fe3117f37c30669c8316a519db99ae3cf1426f",
+        "chunk:1619e3b16fd2b0084e7f2991b2744a8c79768e5510b911e0dad0de36fb014a64",
+        "chunk:090a79dc5dc636cba79b806932815f5cb987a95cb8e705706b228f79ca8d3342",
+        "chunk:c1712535788515b441b5d0daeefb68b05d11c1400fa7693cda017f6f6e8c1aa5"
+      ],
+      "status": "succeeded",
+      "extraction_status": "partial",
+      "source_diagnostics": [
+        {
+          "code": "WORKSPACE_WARNING",
+          "component": "roslyn",
+          "message": "Msbuild failed when processing the file '/mnt/backup_drive/Documents/IT_Project/archie-graphs/ignore/MarkovJunior/MarkovJunior.csproj' with message: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-j3p4-wp97-rph4",
+          "recoverable": true,
+          "severity": "warning"
+        },
+        {
+          "code": "WORKSPACE_WARNING",
+          "component": "roslyn",
+          "message": "Msbuild failed when processing the file '/mnt/backup_drive/Documents/IT_Project/archie-graphs/ignore/MarkovJunior/MarkovJunior.csproj' with message: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-j9gm-c75j-xc9q",
+          "recoverable": true,
+          "severity": "warning"
+        },
+        {
+          "code": "WORKSPACE_WARNING",
+          "component": "roslyn",
+          "message": "Msbuild failed when processing the file '/mnt/backup_drive/Documents/IT_Project/archie-graphs/ignore/MarkovJunior/MarkovJunior.csproj' with message: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-jjfr-hcj7-qf5w",
+          "recoverable": true,
+          "severity": "warning"
+        },
+        {
+          "code": "WORKSPACE_WARNING",
+          "component": "roslyn",
+          "message": "Msbuild failed when processing the file '/mnt/backup_drive/Documents/IT_Project/archie-graphs/ignore/MarkovJunior/MarkovJunior.csproj' with message: Package 'SixLabors.ImageSharp' 3.1.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-gwg2-r3hj-4w44",
+          "recoverable": true,
+          "severity": "warning"
+        },
+        {
+          "code": "WORKSPACE_WARNING",
+          "component": "roslyn",
+          "message": "Msbuild failed when processing the file '/mnt/backup_drive/Documents/IT_Project/archie-graphs/ignore/MarkovJunior/MarkovJunior.csproj' with message: Package 'SixLabors.ImageSharp' 3.1.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-wmxv-xphr-5c9g",
+          "recoverable": true,
+          "severity": "warning"
+        }
+      ],
+      "run": {
+        "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+        "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "runtime_version": "transformers:5.22.1 torch:2.11.0+cu128 lm-format-enforcer:0.11.3",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "embedding_model_id": "sentence-transformers/all-MiniLM-L6-v2",
+        "context_tokens": 3753,
+        "context_budget": 4096,
+        "max_new_tokens": 1024,
+        "timeout_seconds": 180,
+        "output_tokens": 104,
+        "latency_ms": 13655.993740000042,
+        "truncated": true,
+        "finish_reason": "stop",
+        "pipeline_latency_ms": 14574.20369099998
+      },
+      "graph_context": {
+        "index_id": "index:f94177a2190a49e6bbce4b015daef73b",
+        "extractor": {
+          "capabilities": [
+            "types",
+            "methods",
+            "inherits",
+            "implements",
+            "calls",
+            "field_use",
+            "constructor_use"
+          ],
+          "id": "roslyn",
+          "interface_version": "archie.extractor-interface.v1",
+          "version": "0.1.0"
+        },
+        "paths": [
+          {
+            "nodes": [
+              {
+                "id": "method:MarkovJunior.csproj:M%3ANode.Factory%28System.Xml.Linq.XElement%2CSystem.Boolean%5B%5D%2CInterpreter%2CGrid%29",
+                "kind": "method",
+                "name": "Factory",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "Node.Factory(System.Xml.Linq.XElement, bool[], Interpreter, Grid)",
+                "source": {
+                  "end_column": 5,
+                  "end_line": 46,
+                  "path": "source/Node.cs",
+                  "start_column": 5,
+                  "start_line": 16
+                }
+              },
+              {
+                "id": "method:MarkovJunior.csproj:M%3AXMLHelper.Get%60%601%28System.Xml.Linq.XElement%2CSystem.String%2C%60%600%29",
+                "kind": "method",
+                "name": "Get",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "XMLHelper.Get<T>(System.Xml.Linq.XElement, string, T)",
+                "source": {
+                  "end_column": 5,
+                  "end_line": 22,
+                  "path": "source/XMLHelper.cs",
+                  "start_column": 5,
+                  "start_line": 18
+                }
+              }
+            ],
+            "edges": [
+              {
+                "confidence": 1,
+                "from": "method:MarkovJunior.csproj:M%3ANode.Factory%28System.Xml.Linq.XElement%2CSystem.Boolean%5B%5D%2CInterpreter%2CGrid%29",
+                "id": "edge:00fe65fe3ad7ad38538dc6c15181d158c1a783694f746a192e6364337c297622",
+                "kind": "calls",
+                "source": {
+                  "end_column": 57,
+                  "end_line": 36,
+                  "path": "source/Node.cs",
+                  "start_column": 24,
+                  "start_line": 36
+                },
+                "status": "extracted",
+                "to": "method:MarkovJunior.csproj:M%3AXMLHelper.Get%60%601%28System.Xml.Linq.XElement%2CSystem.String%2C%60%600%29"
+              }
+            ],
+            "source_chunks": [
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:72d54cf9d8d6cbb7600c8980471231297f5e954ce8ac84772cabdcbcadb2ac69",
+                "path": "source/Node.cs",
+                "start_line": 24,
+                "start_column": 16,
+                "end_line": 42,
+                "end_column": 53,
+                "text": "sult = xelem.Name.LocalName switch\n        {\n            \"one\" => new OneNode(),\n            \"all\" => new AllNode(),\n            \"prl\" => new ParallelNode(),\n            \"markov\" => new MarkovNode(),\n            \"sequence\" => new SequenceNode(),\n            \"path\" => new PathNode(),\n            \"map\" => new MapNode(),\n            \"convolution\" => new ConvolutionNode(),\n            \"convchain\" => new ConvChainNode(),\n            \"wfc\" when xelem.Get<string>(\"sample\", null) != null => new OverlapNode(),\n            \"wfc\" when xelem.Get<string>(\"tileset\", null) != null => new TileNode(),\n            _ => null\n        };\n\n        result.ip = ip;\n        result.grid = grid;\n        bool success = result.Load(xelem, symmetry, g",
+                "content_hash": "sha256:200710b0daff48039b26250691c6e6eb5247d1f93628bd43cf2f78376786c3a1",
+                "token_estimate": 234
+              }
+            ],
+            "evidence_id": "evidence:9"
+          },
+          {
+            "nodes": [
+              {
+                "id": "method:MarkovJunior.csproj:M%3ATileNode.Load%28System.Xml.Linq.XElement%2CSystem.Boolean%5B%5D%2CGrid%29",
+                "kind": "method",
+                "name": "Load",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "TileNode.Load(System.Xml.Linq.XElement, bool[], Grid)",
+                "source": {
+                  "end_column": 5,
+                  "end_line": 288,
+                  "path": "source/TileModel.cs",
+                  "start_column": 5,
+                  "start_line": 15
+                }
+              },
+              {
+                "id": "method:MarkovJunior.csproj:M%3AAH.Array1D%60%601%28System.Int32%2C%60%600%29",
+                "kind": "method",
+                "name": "Array1D",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "AH.Array1D<T>(int, T)",
+                "source": {
+                  "end_column": 5,
+                  "end_line": 45,
+                  "path": "source/ArrayHelper.cs",
+                  "start_column": 5,
+                  "start_line": 40
+                }
+              }
+            ],
+            "edges": [
+              {
+                "confidence": 1,
+                "from": "method:MarkovJunior.csproj:M%3ATileNode.Load%28System.Xml.Linq.XElement%2CSystem.Boolean%5B%5D%2CGrid%29",
+                "id": "edge:072130555bc387ea6c81b1f0540480bc7dbd579d48045327a2389443e37a0f1f",
+                "kind": "calls",
+                "source": {
+                  "end_column": 63,
+                  "end_line": 131,
+                  "path": "source/TileModel.cs",
+                  "start_column": 45,
+                  "start_line": 131
+                },
+                "status": "extracted",
+                "to": "method:MarkovJunior.csproj:M%3AAH.Array1D%60%601%28System.Int32%2C%60%600%29"
+              }
+            ],
+            "source_chunks": [
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:a3c2eb04dcbe506548dc8e9ca0fe3117f37c30669c8316a519db99ae3cf1426f",
+                "path": "source/TileModel.cs",
+                "start_line": 113,
+                "start_column": 10,
+                "end_line": 133,
+                "end_column": 15,
+                "text": "ap = new Dictionary<byte, bool[]>();\n        foreach (XElement xrule in xelem.Elements(\"rule\"))\n        {\n            char input = xrule.Get<char>(\"in\");\n            string[] outputs = xrule.Get<string>(\"out\").Split('|');\n            bool[] position = new bool[P];\n            foreach (string s in outputs)\n            {\n                bool success = positions.TryGetValue(s, out bool[] array);\n                if (!success)\n                {\n                    Interpreter.WriteLine($\"unknown tilename {s} at line {xrule.LineNumber()}\");\n                    return false;\n                }\n                for (int p = 0; p < P; p++) if (array[p]) position[p] = true;\n            }\n            map.Add(grid.values[input], position);\n        }\n        if (!map.ContainsKey(0)) map.Add(0, AH.Array1D(P, true));\n\n        bool[][",
+                "content_hash": "sha256:378b6a2a06bda074917d70dd56bc556d33f2bf46eda53ae454774fe4416d1e9a",
+                "token_estimate": 242
+              }
+            ],
+            "evidence_id": "evidence:10"
+          },
+          {
+            "nodes": [
+              {
+                "id": "type:MarkovJunior.csproj:T%3ANode",
+                "kind": "type",
+                "name": "Node",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "Node",
+                "source": {
+                  "end_column": 1,
+                  "end_line": 49,
+                  "path": "source/Node.cs",
+                  "start_column": 1,
+                  "start_line": 7
+                }
+              },
+              {
+                "id": "type:MarkovJunior.csproj:T%3ATileNode",
+                "kind": "type",
+                "name": "TileNode",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "TileNode",
+                "source": {
+                  "end_column": 1,
+                  "end_line": 331,
+                  "path": "source/TileModel.cs",
+                  "start_column": 1,
+                  "start_line": 8
+                }
+              }
+            ],
+            "edges": [
+              {
+                "confidence": 1,
+                "from": "type:MarkovJunior.csproj:T%3ANode",
+                "id": "edge:05a4af6c91e807dcb069cae436f90c8a1b527fd243519a9e22cdb1ef8020e2b4",
+                "kind": "constructor_use",
+                "source": {
+                  "end_column": 83,
+                  "end_line": 36,
+                  "path": "source/Node.cs",
+                  "start_column": 70,
+                  "start_line": 36
+                },
+                "status": "extracted",
+                "to": "type:MarkovJunior.csproj:T%3ATileNode"
+              }
+            ],
+            "source_chunks": [
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:72d54cf9d8d6cbb7600c8980471231297f5e954ce8ac84772cabdcbcadb2ac69",
+                "path": "source/Node.cs",
+                "start_line": 24,
+                "start_column": 16,
+                "end_line": 42,
+                "end_column": 53,
+                "text": "sult = xelem.Name.LocalName switch\n        {\n            \"one\" => new OneNode(),\n            \"all\" => new AllNode(),\n            \"prl\" => new ParallelNode(),\n            \"markov\" => new MarkovNode(),\n            \"sequence\" => new SequenceNode(),\n            \"path\" => new PathNode(),\n            \"map\" => new MapNode(),\n            \"convolution\" => new ConvolutionNode(),\n            \"convchain\" => new ConvChainNode(),\n            \"wfc\" when xelem.Get<string>(\"sample\", null) != null => new OverlapNode(),\n            \"wfc\" when xelem.Get<string>(\"tileset\", null) != null => new TileNode(),\n            _ => null\n        };\n\n        result.ip = ip;\n        result.grid = grid;\n        bool success = result.Load(xelem, symmetry, g",
+                "content_hash": "sha256:200710b0daff48039b26250691c6e6eb5247d1f93628bd43cf2f78376786c3a1",
+                "token_estimate": 234
+              }
+            ],
+            "evidence_id": "evidence:11"
+          },
+          {
+            "nodes": [
+              {
+                "id": "method:MarkovJunior.csproj:M%3AInterpreter.Load%28System.Xml.Linq.XElement%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%29",
+                "kind": "method",
+                "name": "Load",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "Interpreter.Load(System.Xml.Linq.XElement, int, int, int)",
+                "source": {
+                  "end_column": 5,
+                  "end_line": 50,
+                  "path": "source/Interpreter.cs",
+                  "start_column": 5,
+                  "start_line": 23
+                }
+              },
+              {
+                "id": "method:MarkovJunior.csproj:M%3AXMLHelper.Get%60%601%28System.Xml.Linq.XElement%2CSystem.String%2C%60%600%29",
+                "kind": "method",
+                "name": "Get",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "XMLHelper.Get<T>(System.Xml.Linq.XElement, string, T)",
+                "source": {
+                  "end_column": 5,
+                  "end_line": 22,
+                  "path": "source/XMLHelper.cs",
+                  "start_column": 5,
+                  "start_line": 18
+                }
+              }
+            ],
+            "edges": [
+              {
+                "confidence": 1,
+                "from": "method:MarkovJunior.csproj:M%3AInterpreter.Load%28System.Xml.Linq.XElement%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%29",
+                "id": "edge:322cefc229db636c244127039a3a0a977fbd62e5c006d121e219eb511f6ee650",
+                "kind": "calls",
+                "source": {
+                  "end_column": 46,
+                  "end_line": 26,
+                  "path": "source/Interpreter.cs",
+                  "start_column": 21,
+                  "start_line": 26
+                },
+                "status": "extracted",
+                "to": "method:MarkovJunior.csproj:M%3AXMLHelper.Get%60%601%28System.Xml.Linq.XElement%2CSystem.String%2C%60%600%29"
+              }
+            ],
+            "source_chunks": [
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:1619e3b16fd2b0084e7f2991b2744a8c79768e5510b911e0dad0de36fb014a64",
+                "path": "source/Interpreter.cs",
+                "start_line": 1,
+                "start_column": 1,
+                "end_line": 26,
+                "end_column": 43,
+                "text": "// Copyright (C) 2022 Maxim Gumin, The MIT License (MIT)\n\nusing System;\nusing System.Xml.Linq;\nusing System.Collections.Generic;\n\nclass Interpreter\n{\n    public Branch root, current;\n    public Grid grid;\n    Grid startgrid;\n\n    bool origin;\n    public Random random;\n\n    public List<(int, int, int)> changes;\n    public List<int> first;\n    public int counter;\n    \n    public bool gif;\n\n    Interpreter() { }\n    public static Interpreter Load(XElement xelem, int MX, int MY, int MZ)\n    {\n        Interpreter ip = new();\n        ip.origin = xelem.Get(\"origin\", fal",
+                "content_hash": "sha256:6f81c9edcd8bb56c78e6a14ea26c09c19ccac372df57ae8dc18ff2bcecd4a2cd",
+                "token_estimate": 145
+              },
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:f9a1eb40e5eb6736c7e4b22f315ce6e0e8fa2534dcca89247da8a25b83141672",
+                "path": "source/Interpreter.cs",
+                "start_line": 26,
+                "start_column": 44,
+                "end_line": 44,
+                "end_column": 2,
+                "text": "se);\n        ip.grid = Grid.Load(xelem, MX, MY, MZ);\n        if (ip.grid == null)\n        {\n            Console.WriteLine(\"failed to load grid\");\n            return null;\n        }\n        ip.startgrid = ip.grid;\n\n        string symmetryString = xelem.Get<string>(\"symmetry\", null);\n        bool[] symmetry = SymmetryHelper.GetSymmetry(ip.grid.MZ == 1, symmetryString, AH.Array1D(ip.grid.MZ == 1 ? 8 : 48, true));\n        if (symmetry == null)\n        {\n            WriteLine($\"unknown symmetry {symmetryString} at line {xelem.LineNumber()}\");\n            return null;\n        }\n\n        Node topnode = Node.Factory(xelem, symmetry, ip, ip.grid);\n  ",
+                "content_hash": "sha256:971e8edbe6707836db3859315c953f80182a7c7390e7efe872b70e203e8e0240",
+                "token_estimate": 196
+              }
+            ],
+            "evidence_id": "evidence:12"
+          },
+          {
+            "nodes": [
+              {
+                "id": "method:MarkovJunior.csproj:M%3ANode.Factory%28System.Xml.Linq.XElement%2CSystem.Boolean%5B%5D%2CInterpreter%2CGrid%29",
+                "kind": "method",
+                "name": "Factory",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "Node.Factory(System.Xml.Linq.XElement, bool[], Interpreter, Grid)",
+                "source": {
+                  "end_column": 5,
+                  "end_line": 46,
+                  "path": "source/Node.cs",
+                  "start_column": 5,
+                  "start_line": 16
+                }
+              },
+              {
+                "id": "method:MarkovJunior.csproj:M%3ANode.Load%28System.Xml.Linq.XElement%2CSystem.Boolean%5B%5D%2CGrid%29",
+                "kind": "method",
+                "name": "Load",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "Node.Load(System.Xml.Linq.XElement, bool[], Grid)",
+                "source": {
+                  "end_column": 77,
+                  "end_line": 9,
+                  "path": "source/Node.cs",
+                  "start_column": 5,
+                  "start_line": 9
+                }
+              }
+            ],
+            "edges": [
+              {
+                "confidence": 1,
+                "from": "method:MarkovJunior.csproj:M%3ANode.Factory%28System.Xml.Linq.XElement%2CSystem.Boolean%5B%5D%2CInterpreter%2CGrid%29",
+                "id": "edge:41877a37af96709edf1e6f195482b467b3b05be1812a1ac8f0d900f59481a673",
+                "kind": "calls",
+                "source": {
+                  "end_column": 57,
+                  "end_line": 42,
+                  "path": "source/Node.cs",
+                  "start_column": 24,
+                  "start_line": 42
+                },
+                "status": "extracted",
+                "to": "method:MarkovJunior.csproj:M%3ANode.Load%28System.Xml.Linq.XElement%2CSystem.Boolean%5B%5D%2CGrid%29"
+              }
+            ],
+            "source_chunks": [
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:090a79dc5dc636cba79b806932815f5cb987a95cb8e705706b228f79ca8d3342",
+                "path": "source/Node.cs",
+                "start_line": 42,
+                "start_column": 54,
+                "end_line": 63,
+                "end_column": 23,
+                "text": "rid);\n\n        if (!success) return null;\n        return result;\n    }\n\n    protected static string[] nodenames = new string[] { \"one\", \"all\", \"prl\", \"markov\", \"sequence\", \"path\", \"map\", \"convolution\", \"convchain\", \"wfc\" };\n}\n\nabstract class Branch : Node\n{\n    public Branch parent;\n    public Node[] nodes;\n    public int n;\n\n    override protected bool Load(XElement xelem, bool[] parentSymmetry, Grid grid)\n    {\n        string symmetryString = xelem.Get<string>(\"symmetry\", null);\n        bool[] symmetry = SymmetryHelper.GetSymmetry(ip.grid.MZ == 1, symmetryString, parentSymmetry);\n        if (symmetry == null)\n        {\n            Interpreter",
+                "content_hash": "sha256:b2664af5a48c9ea3a45bd5ad0dd45b6ed2813abd8882f9da604cb16bf458b908",
+                "token_estimate": 191
+              },
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:72d54cf9d8d6cbb7600c8980471231297f5e954ce8ac84772cabdcbcadb2ac69",
+                "path": "source/Node.cs",
+                "start_line": 24,
+                "start_column": 16,
+                "end_line": 42,
+                "end_column": 53,
+                "text": "sult = xelem.Name.LocalName switch\n        {\n            \"one\" => new OneNode(),\n            \"all\" => new AllNode(),\n            \"prl\" => new ParallelNode(),\n            \"markov\" => new MarkovNode(),\n            \"sequence\" => new SequenceNode(),\n            \"path\" => new PathNode(),\n            \"map\" => new MapNode(),\n            \"convolution\" => new ConvolutionNode(),\n            \"convchain\" => new ConvChainNode(),\n            \"wfc\" when xelem.Get<string>(\"sample\", null) != null => new OverlapNode(),\n            \"wfc\" when xelem.Get<string>(\"tileset\", null) != null => new TileNode(),\n            _ => null\n        };\n\n        result.ip = ip;\n        result.grid = grid;\n        bool success = result.Load(xelem, symmetry, g",
+                "content_hash": "sha256:200710b0daff48039b26250691c6e6eb5247d1f93628bd43cf2f78376786c3a1",
+                "token_estimate": 234
+              }
+            ],
+            "evidence_id": "evidence:13"
+          },
+          {
+            "nodes": [
+              {
+                "id": "method:MarkovJunior.csproj:M%3ATileNode.Load%28System.Xml.Linq.XElement%2CSystem.Boolean%5B%5D%2CGrid%29",
+                "kind": "method",
+                "name": "Load",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "TileNode.Load(System.Xml.Linq.XElement, bool[], Grid)",
+                "source": {
+                  "end_column": 5,
+                  "end_line": 288,
+                  "path": "source/TileModel.cs",
+                  "start_column": 5,
+                  "start_line": 15
+                }
+              },
+              {
+                "id": "method:MarkovJunior.csproj:M%3AHelper.Ords%28System.Int32%5B%5D%2CSystem.Collections.Generic.List%7BSystem.Int32%7D%29",
+                "kind": "method",
+                "name": "Ords",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "Helper.Ords(int[], System.Collections.Generic.List<int>)",
+                "source": {
+                  "end_column": 5,
+                  "end_line": 24,
+                  "path": "source/Helper.cs",
+                  "start_column": 5,
+                  "start_line": 8
+                }
+              }
+            ],
+            "edges": [
+              {
+                "confidence": 1,
+                "from": "method:MarkovJunior.csproj:M%3ATileNode.Load%28System.Xml.Linq.XElement%2CSystem.Boolean%5B%5D%2CGrid%29",
+                "id": "edge:16adc766bafffb6df7f08191cc8cf6448cc56cf7a9564851d3d12c18be28d91f",
+                "kind": "calls",
+                "source": {
+                  "end_column": 56,
+                  "end_line": 87,
+                  "path": "source/TileModel.cs",
+                  "start_column": 40,
+                  "start_line": 87
+                },
+                "status": "extracted",
+                "to": "method:MarkovJunior.csproj:M%3AHelper.Ords%28System.Int32%5B%5D%2CSystem.Collections.Generic.List%7BSystem.Int32%7D%29"
+              }
+            ],
+            "source_chunks": [
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:c1712535788515b441b5d0daeefb68b05d11c1400fa7693cda017f6f6e8c1aa5",
+                "path": "source/TileModel.cs",
+                "start_line": 73,
+                "start_column": 32,
+                "end_line": 91,
+                "end_column": 22,
+                "text": "ent(\"tiles\").Elements(\"tile\");\n        int ind = 0;\n        foreach (XElement xtile in xtiles)\n        {\n            string tilename = xtile.Get<string>(\"name\");\n            double weight = xtile.Get(\"weight\", 1.0);\n\n            string filename = $\"resources/tilesets/{tilesname}/{tilename}.vox\";\n            int[] vox = VoxHelper.LoadVox(filename).Item1;\n            if (vox == null)\n            {\n                Interpreter.WriteLine($\"couldn't read tile {filename}\");\n                return false;\n            }\n            (byte[] flatTile, int C) = vox.Ords(uniques);\n            if (C > newgrid.C)\n            {\n                Interpreter.WriteLine($\"there were more than {newgrid.C} colors in vox files\");\n                return",
+                "content_hash": "sha256:6efa0cb48ea4d95e90e62a8c7795c817199f88e3d17f0a5886e5f45e720233a7",
+                "token_estimate": 202
+              }
+            ],
+            "evidence_id": "evidence:14"
+          },
+          {
+            "nodes": [
+              {
+                "id": "type:MarkovJunior.csproj:T%3ANode",
+                "kind": "type",
+                "name": "Node",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "Node",
+                "source": {
+                  "end_column": 1,
+                  "end_line": 49,
+                  "path": "source/Node.cs",
+                  "start_column": 1,
+                  "start_line": 7
+                }
+              },
+              {
+                "id": "type:MarkovJunior.csproj:T%3AOverlapNode",
+                "kind": "type",
+                "name": "OverlapNode",
+                "project_id": "project:MarkovJunior.csproj",
+                "qualified_name": "OverlapNode",
+                "source": {
+                  "end_column": 1,
+                  "end_line": 180,
+                  "path": "source/OverlapModel.cs",
+                  "start_column": 1,
+                  "start_line": 8
+                }
+              }
+            ],
+            "edges": [
+              {
+                "confidence": 1,
+                "from": "type:MarkovJunior.csproj:T%3ANode",
+                "id": "edge:1d4349a53d8c1dfcde0f87b20341a02eaa84d52c614d1f0387d5b88fdb8a45a7",
+                "kind": "constructor_use",
+                "source": {
+                  "end_column": 85,
+                  "end_line": 35,
+                  "path": "source/Node.cs",
+                  "start_column": 69,
+                  "start_line": 35
+                },
+                "status": "extracted",
+                "to": "type:MarkovJunior.csproj:T%3AOverlapNode"
+              }
+            ],
+            "source_chunks": [
+              {
+                "schema_version": "archie.source-chunk.v1",
+                "id": "chunk:72d54cf9d8d6cbb7600c8980471231297f5e954ce8ac84772cabdcbcadb2ac69",
+                "path": "source/Node.cs",
+                "start_line": 24,
+                "start_column": 16,
+                "end_line": 42,
+                "end_column": 53,
+                "text": "sult = xelem.Name.LocalName switch\n        {\n            \"one\" => new OneNode(),\n            \"all\" => new AllNode(),\n            \"prl\" => new ParallelNode(),\n            \"markov\" => new MarkovNode(),\n            \"sequence\" => new SequenceNode(),\n            \"path\" => new PathNode(),\n            \"map\" => new MapNode(),\n            \"convolution\" => new ConvolutionNode(),\n            \"convchain\" => new ConvChainNode(),\n            \"wfc\" when xelem.Get<string>(\"sample\", null) != null => new OverlapNode(),\n            \"wfc\" when xelem.Get<string>(\"tileset\", null) != null => new TileNode(),\n            _ => null\n        };\n\n        result.ip = ip;\n        result.grid = grid;\n        bool success = result.Load(xelem, symmetry, g",
+                "content_hash": "sha256:200710b0daff48039b26250691c6e6eb5247d1f93628bd43cf2f78376786c3a1",
+                "token_estimate": 234
+              }
+            ],
+            "evidence_id": "evidence:15"
+          }
+        ],
+        "diagnostics": {
+          "seed_node_ids": [
+            "method:MarkovJunior.csproj:M%3ANode.Factory%28System.Xml.Linq.XElement%2CSystem.Boolean%5B%5D%2CInterpreter%2CGrid%29",
+            "method:MarkovJunior.csproj:M%3ATileNode.Load%28System.Xml.Linq.XElement%2CSystem.Boolean%5B%5D%2CGrid%29",
+            "type:MarkovJunior.csproj:T%3ANode",
+            "method:MarkovJunior.csproj:M%3ANode.Load%28System.Xml.Linq.XElement%2CSystem.Boolean%5B%5D%2CGrid%29",
+            "method:MarkovJunior.csproj:M%3AInterpreter.Load%28System.Xml.Linq.XElement%2CSystem.Int32%2CSystem.Int32%2CSystem.Int32%29"
+          ],
+          "limits": {
+            "max_seeds": 5,
+            "max_depth": 2,
+            "max_nodes_per_seed": 100,
+            "max_edges_per_seed": 30,
+            "max_paths": 20,
+            "max_paths_per_pair": 2,
+            "max_steps_per_pair": 1000
+          },
+          "truncated": true,
+          "truncation_reasons": [
+            "context_budget",
+            "max_edges_per_seed",
+            "max_paths",
+            "max_seeds"
+          ],
+          "skipped_unbacked_edges": 0
+        }
+      },
+      "raw_response": "{\"abstain\":false,\"claims\":[{\"text\":\"The static call path from TileNode.Load to Node.Factory involves TileNode.Load calling Node.Factory through the abstract method chain in Node.cs, where Node.Factory is invoked during the instantiation of a TileNode via the switch expression in Node.cs that matches 'wfc' with a tileset attribute, and subsequently calls result.Load(xelem, symmetry, grid).\",\"evidence_ids\":[\"evidence:13\",\"evidence:8\",\"evidence:3\"]}]}"
+    }
+  ],
+  "status": "complete",
+  "started_at": "2026-11-30T01:17:09.498786+00:00",
+  "benchmark_hash": "sha256:6d64fa6a85810fab92512ffac6efe117bd049ab672f0f521a2cbdc4650b8402c",
+  "index_id": "index:f94177a2190a49e6bbce4b015daef73b",
+  "source_content_hash": "sha256:b2534eee221ce2ad219b05235864e77cda3fff0d04e42e9b94dd70b3c9e03db1",
+  "extraction_status": "partial",
+  "seed": 42,
+  "configuration": {
+    "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "runtime_version": "transformers:5.22.1 torch:2.11.0+cu128 lm-format-enforcer:0.11.3",
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "embedding_model_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_identity": {
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "runtime": "sentence-transformers",
+      "runtime_version": "sentence-transformers:5.7.0 transformers:5.22.1 torch:2.11.0",
+      "dimensions": 384,
+      "max_tokens": 256,
+      "normalized": true
+    },
+    "context_budget_tokens": 4096,
+    "max_new_tokens": 1024,
+    "timeout_seconds": 180,
+    "top_k": 8,
+    "hardware": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "python_version": "3.12.3",
+    "graph_limits": {
+      "max_seeds": 5,
+      "max_depth": 2,
+      "max_nodes_per_seed": 100,
+      "max_edges_per_seed": 30,
+      "max_paths": 20,
+      "max_paths_per_pair": 2,
+      "max_steps_per_pair": 1000
+    },
+    "software_hash": "sha256:24692e3a709b92d2138db62d2f35558dee95b72bdb26a30aca372344e61eed17",
+    "modes": [
+      "source",
+      "graph"
+    ]
+  },
+  "execution_order": [
+    {
+      "question_id": "question:markov-ho-onenode-field-path",
+      "mode": "source"
+    },
+    {
+      "question_id": "question:markov-ho-onenode-field-path",
+      "mode": "graph"
+    },
+    {
+      "question_id": "question:markov-ho-branch-subclasses",
+      "mode": "graph"
+    },
+    {
+      "question_id": "question:markov-ho-branch-subclasses",
+      "mode": "source"
+    },
+    {
+      "question_id": "question:markov-ho-tilenode-factory-path",
+      "mode": "source"
+    },
+    {
+      "question_id": "question:markov-ho-tilenode-factory-path",
+      "mode": "graph"
+    }
+  ],
+  "finished_at": "2026-11-30T01:18:28.767703+00:00"
+}
