@@ -1,0 +1,55 @@
+{
+  "run_id": "run:9cee087c797649298665eadfb8cd871c",
+  "benchmark": "fixture-heldout-v1",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "reviewer": "Rosa Cortes",
+  "reviewed_at": "2026-11-30T08:50:24Z",
+  "blind_review": true,
+  "status": "reviewed",
+  "items": [
+    {
+      "answer_index": 0,
+      "question_id": "question:fixture-ho-create-interface-path",
+      "mode": "source",
+      "status": "reviewed",
+      "assessment": {
+        "claim_labels": {
+          "claim:1": "incorrect"
+        },
+        "fact_matches": {
+          "fact:fixture-ho-create-interface-path-1": false,
+          "fact:fixture-ho-create-interface-path-2": false
+        },
+        "correct_abstention": null,
+        "notes": "",
+        "unsupported_claim_ids": [],
+        "incorrect_claim_ids": [
+          "claim:1"
+        ],
+        "extra_correct_claim_ids": []
+      }
+    },
+    {
+      "answer_index": 1,
+      "question_id": "question:fixture-ho-create-interface-path",
+      "mode": "graph",
+      "status": "reviewed",
+      "assessment": {
+        "claim_labels": {
+          "claim:1": "unsupported"
+        },
+        "fact_matches": {
+          "fact:fixture-ho-create-interface-path-1": true,
+          "fact:fixture-ho-create-interface-path-2": true
+        },
+        "correct_abstention": null,
+        "notes": "Contenido correcto, pero la cita del primer salto apunta a Controller.cs:11 (new() de CreateImplicit), no a la l\u00ednea 10.\"",
+        "unsupported_claim_ids": [
+          "claim:1"
+        ],
+        "incorrect_claim_ids": [],
+        "extra_correct_claim_ids": []
+      }
+    }
+  ]
+}

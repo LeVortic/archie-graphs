@@ -1,6 +1,6 @@
 # Held-out benchmark questions (frozen)
 
-These files are the frozen held-out set. They have not been run against any model or retrieval setting.
+These files are the frozen held-out set. They were run once, in the formal evaluation below, and are no longer unseen.
 
 | File | Version | Questions | SHA-256 |
 | --- | --- | ---: | --- |
@@ -18,4 +18,11 @@ Frozen on 14 November 2026 by Rosa Cortes. The questions were drafted with Claud
 
 ## Runs
 
-None yet.
+| Date | File | Run ID | Model | Answers | Run directory | Review |
+| --- | --- | --- | --- | ---: | --- | --- |
+| 30 Nov 2026 | `fixture-heldout-v1.json` | `run:9cee087c797649298665eadfb8cd871c` | Qwen3-4B-Instruct-2507 @ `cdbee75` | 2 | `artifacts/evaluations/fixture-heldout-v1/` | Blind, Rosa Cortes, 30 Nov 2026 |
+| 30 Nov 2026 | `markovjunior-heldout-v1.json` | `run:0077a88bd8404403afa6ce4323e19d43` | Qwen3-4B-Instruct-2507 @ `cdbee75` | 6 | `artifacts/evaluations/markov-heldout-v1/` | Blind, Rosa Cortes, 30 Nov 2026 |
+
+The MarkovJunior run records a partial extraction (NuGet vulnerability warnings only). Grades are in each run's `review.json`, and `archie analyze` output is in `analysis.json`.
+
+Result, preliminary (4 questions, one reviewer): graph mode answered 4 of 4 questions and source mode 3 of 4, but mean F1 with abstentions as 0 was 0.13 for graph mode and 0.17 for source mode. Source mode was better on one question; the three multi-hop questions were ties at F1 0. Graph mode had 2 unsupported claims out of 5, source mode 1 out of 3. Neither acceptance criterion on accuracy or unsupported claims was met.

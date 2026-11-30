@@ -1,0 +1,347 @@
+{
+  "schema_version": "archie.analysis.v1",
+  "run_id": "run:9cee087c797649298665eadfb8cd871c",
+  "benchmark_version": "fixture-heldout-v1",
+  "extraction_status": "succeeded",
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "reviewer": "Rosa Cortes",
+  "reviewed_at": "2026-11-30T08:50:24Z",
+  "inputs": {
+    "experiment": {
+      "path": "artifacts/evaluations/fixture-heldout-v1/experiment.json",
+      "sha256": "sha256:82a6db3239ddf567ac5911eba2e92326c811fd93e755ee90a18e5f471be7efd8"
+    },
+    "review": {
+      "path": "artifacts/evaluations/fixture-heldout-v1/review.json",
+      "sha256": "sha256:e7f0a223327d3a84bbcca97e57a173cbc7f7aaec494bae825358b07d59f8d5c6"
+    },
+    "benchmark": {
+      "path": "benchmarks/fixture-heldout-v1.json",
+      "sha256": "sha256:69560d38b55c56cdb2e8f8c138da01609ae3da850fed36d2d4f0c717087743eb"
+    }
+  },
+  "definitions": {
+    "precision": "correct claims (ok + extra) / all claims in an answer; whole claims as produced by the model",
+    "recall": "expected facts marked recovered / expected facts",
+    "macro_*_answered": "mean over answerable questions the mode answered (abstentions excluded)",
+    "macro_f1_abstain_as_zero": "mean over all answerable questions, an abstention scoring F1 = 0",
+    "paired_f1": "per-question graph minus source F1 on questions with a scored answer in both modes",
+    "graph_win_rate": "Beta-Bernoulli 95% credible interval, uniform prior, for the share of non-tied pairs where graph F1 is higher; an interval above 0.5 favours graph mode"
+  },
+  "groups": {
+    "all": {
+      "modes": {
+        "source": {
+          "attempts": 1,
+          "failed": 0,
+          "answerable_questions": 1,
+          "answered": 1,
+          "abstained_on_answerable": 0,
+          "macro_precision_answered": 0.0,
+          "macro_recall_answered": 0.0,
+          "macro_f1_answered": 0.0,
+          "macro_recall_all_answerable": 0.0,
+          "macro_f1_abstain_as_zero": 0.0,
+          "unanswerable_questions": 0,
+          "correct_abstentions": 0,
+          "claims": 1,
+          "claims_extra": 0,
+          "claims_incorrect": 1,
+          "claims_ok": 0,
+          "claims_unsupported": 0,
+          "mean_context_tokens": 515.0,
+          "mean_output_tokens": 76.0,
+          "mean_latency_ms": 12520.190358000036,
+          "mean_pipeline_latency_ms": 12571.012907999942,
+          "median_context_tokens": 515,
+          "median_latency_ms": 12520.190358000036
+        },
+        "graph": {
+          "attempts": 1,
+          "failed": 0,
+          "answerable_questions": 1,
+          "answered": 1,
+          "abstained_on_answerable": 0,
+          "macro_precision_answered": 0.0,
+          "macro_recall_answered": 1.0,
+          "macro_f1_answered": 0.0,
+          "macro_recall_all_answerable": 1.0,
+          "macro_f1_abstain_as_zero": 0.0,
+          "unanswerable_questions": 0,
+          "correct_abstentions": 0,
+          "claims": 1,
+          "claims_extra": 0,
+          "claims_incorrect": 0,
+          "claims_ok": 0,
+          "claims_unsupported": 1,
+          "mean_context_tokens": 2118.0,
+          "mean_output_tokens": 53.0,
+          "mean_latency_ms": 12255.235413000037,
+          "mean_pipeline_latency_ms": 12362.235543999986,
+          "median_context_tokens": 2118,
+          "median_latency_ms": 12255.235413000037
+        }
+      },
+      "paired_f1": {
+        "abstain_as_zero": {
+          "pairs": 1,
+          "mean_graph_minus_source": 0.0,
+          "graph_better": 0,
+          "source_better": 0,
+          "ties": 1,
+          "graph_win_rate": {
+            "level": 0.95,
+            "prior": "Beta(1, 1)",
+            "non_tied_pairs": 0,
+            "posterior_mean": 0.5,
+            "lower": 0.025000000000000022,
+            "upper": 0.9749999999999999,
+            "excludes_one_half": false
+          }
+        },
+        "both_answered": {
+          "pairs": 1,
+          "mean_graph_minus_source": 0.0,
+          "graph_better": 0,
+          "source_better": 0,
+          "ties": 1,
+          "graph_win_rate": {
+            "level": 0.95,
+            "prior": "Beta(1, 1)",
+            "non_tied_pairs": 0,
+            "posterior_mean": 0.5,
+            "lower": 0.025000000000000022,
+            "upper": 0.9749999999999999,
+            "excludes_one_half": false
+          }
+        }
+      }
+    },
+    "multi_hop (depth >= 2)": {
+      "modes": {
+        "source": {
+          "attempts": 1,
+          "failed": 0,
+          "answerable_questions": 1,
+          "answered": 1,
+          "abstained_on_answerable": 0,
+          "macro_precision_answered": 0.0,
+          "macro_recall_answered": 0.0,
+          "macro_f1_answered": 0.0,
+          "macro_recall_all_answerable": 0.0,
+          "macro_f1_abstain_as_zero": 0.0,
+          "unanswerable_questions": 0,
+          "correct_abstentions": 0,
+          "claims": 1,
+          "claims_extra": 0,
+          "claims_incorrect": 1,
+          "claims_ok": 0,
+          "claims_unsupported": 0,
+          "mean_context_tokens": 515.0,
+          "mean_output_tokens": 76.0,
+          "mean_latency_ms": 12520.190358000036,
+          "mean_pipeline_latency_ms": 12571.012907999942,
+          "median_context_tokens": 515,
+          "median_latency_ms": 12520.190358000036
+        },
+        "graph": {
+          "attempts": 1,
+          "failed": 0,
+          "answerable_questions": 1,
+          "answered": 1,
+          "abstained_on_answerable": 0,
+          "macro_precision_answered": 0.0,
+          "macro_recall_answered": 1.0,
+          "macro_f1_answered": 0.0,
+          "macro_recall_all_answerable": 1.0,
+          "macro_f1_abstain_as_zero": 0.0,
+          "unanswerable_questions": 0,
+          "correct_abstentions": 0,
+          "claims": 1,
+          "claims_extra": 0,
+          "claims_incorrect": 0,
+          "claims_ok": 0,
+          "claims_unsupported": 1,
+          "mean_context_tokens": 2118.0,
+          "mean_output_tokens": 53.0,
+          "mean_latency_ms": 12255.235413000037,
+          "mean_pipeline_latency_ms": 12362.235543999986,
+          "median_context_tokens": 2118,
+          "median_latency_ms": 12255.235413000037
+        }
+      },
+      "paired_f1": {
+        "abstain_as_zero": {
+          "pairs": 1,
+          "mean_graph_minus_source": 0.0,
+          "graph_better": 0,
+          "source_better": 0,
+          "ties": 1,
+          "graph_win_rate": {
+            "level": 0.95,
+            "prior": "Beta(1, 1)",
+            "non_tied_pairs": 0,
+            "posterior_mean": 0.5,
+            "lower": 0.025000000000000022,
+            "upper": 0.9749999999999999,
+            "excludes_one_half": false
+          }
+        },
+        "both_answered": {
+          "pairs": 1,
+          "mean_graph_minus_source": 0.0,
+          "graph_better": 0,
+          "source_better": 0,
+          "ties": 1,
+          "graph_win_rate": {
+            "level": 0.95,
+            "prior": "Beta(1, 1)",
+            "non_tied_pairs": 0,
+            "posterior_mean": 0.5,
+            "lower": 0.025000000000000022,
+            "upper": 0.9749999999999999,
+            "excludes_one_half": false
+          }
+        }
+      }
+    },
+    "depth 2": {
+      "modes": {
+        "source": {
+          "attempts": 1,
+          "failed": 0,
+          "answerable_questions": 1,
+          "answered": 1,
+          "abstained_on_answerable": 0,
+          "macro_precision_answered": 0.0,
+          "macro_recall_answered": 0.0,
+          "macro_f1_answered": 0.0,
+          "macro_recall_all_answerable": 0.0,
+          "macro_f1_abstain_as_zero": 0.0,
+          "unanswerable_questions": 0,
+          "correct_abstentions": 0,
+          "claims": 1,
+          "claims_extra": 0,
+          "claims_incorrect": 1,
+          "claims_ok": 0,
+          "claims_unsupported": 0,
+          "mean_context_tokens": 515.0,
+          "mean_output_tokens": 76.0,
+          "mean_latency_ms": 12520.190358000036,
+          "mean_pipeline_latency_ms": 12571.012907999942,
+          "median_context_tokens": 515,
+          "median_latency_ms": 12520.190358000036
+        },
+        "graph": {
+          "attempts": 1,
+          "failed": 0,
+          "answerable_questions": 1,
+          "answered": 1,
+          "abstained_on_answerable": 0,
+          "macro_precision_answered": 0.0,
+          "macro_recall_answered": 1.0,
+          "macro_f1_answered": 0.0,
+          "macro_recall_all_answerable": 1.0,
+          "macro_f1_abstain_as_zero": 0.0,
+          "unanswerable_questions": 0,
+          "correct_abstentions": 0,
+          "claims": 1,
+          "claims_extra": 0,
+          "claims_incorrect": 0,
+          "claims_ok": 0,
+          "claims_unsupported": 1,
+          "mean_context_tokens": 2118.0,
+          "mean_output_tokens": 53.0,
+          "mean_latency_ms": 12255.235413000037,
+          "mean_pipeline_latency_ms": 12362.235543999986,
+          "median_context_tokens": 2118,
+          "median_latency_ms": 12255.235413000037
+        }
+      },
+      "paired_f1": {
+        "abstain_as_zero": {
+          "pairs": 1,
+          "mean_graph_minus_source": 0.0,
+          "graph_better": 0,
+          "source_better": 0,
+          "ties": 1,
+          "graph_win_rate": {
+            "level": 0.95,
+            "prior": "Beta(1, 1)",
+            "non_tied_pairs": 0,
+            "posterior_mean": 0.5,
+            "lower": 0.025000000000000022,
+            "upper": 0.9749999999999999,
+            "excludes_one_half": false
+          }
+        },
+        "both_answered": {
+          "pairs": 1,
+          "mean_graph_minus_source": 0.0,
+          "graph_better": 0,
+          "source_better": 0,
+          "ties": 1,
+          "graph_win_rate": {
+            "level": 0.95,
+            "prior": "Beta(1, 1)",
+            "non_tied_pairs": 0,
+            "posterior_mean": 0.5,
+            "lower": 0.025000000000000022,
+            "upper": 0.9749999999999999,
+            "excludes_one_half": false
+          }
+        }
+      }
+    }
+  },
+  "per_answer": [
+    {
+      "question_id": "question:fixture-ho-create-interface-path",
+      "mode": "source",
+      "status": "succeeded",
+      "expected_action": "answer",
+      "dependency_depth": 2,
+      "category": "path",
+      "context_tokens": 515,
+      "output_tokens": 76,
+      "latency_ms": 12520.190358000036,
+      "pipeline_latency_ms": 12571.012907999942,
+      "claims": 1,
+      "incorrect": 1,
+      "unsupported": 0,
+      "extra": 0,
+      "ok": 0,
+      "facts_expected": 2,
+      "facts_recovered": 0,
+      "recall": 0.0,
+      "outcome": "answered",
+      "precision": 0.0,
+      "f1": 0.0,
+      "f1_abstain_as_zero": 0.0
+    },
+    {
+      "question_id": "question:fixture-ho-create-interface-path",
+      "mode": "graph",
+      "status": "succeeded",
+      "expected_action": "answer",
+      "dependency_depth": 2,
+      "category": "path",
+      "context_tokens": 2118,
+      "output_tokens": 53,
+      "latency_ms": 12255.235413000037,
+      "pipeline_latency_ms": 12362.235543999986,
+      "claims": 1,
+      "incorrect": 0,
+      "unsupported": 1,
+      "extra": 0,
+      "ok": 0,
+      "facts_expected": 2,
+      "facts_recovered": 2,
+      "recall": 1.0,
+      "outcome": "answered",
+      "precision": 0.0,
+      "f1": 0.0,
+      "f1_abstain_as_zero": 0.0
+    }
+  ]
+}
