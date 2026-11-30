@@ -11,7 +11,7 @@ The architecture separates deterministic analysis from probabilistic retrieval a
 ## System context
 
 ```mermaid
-flowchart LR
+flowchart TD
     User[Developer or researcher] --> CLI[archie CLI]
     CLI --> Index[Index workflow]
     CLI --> Ask[Ask workflow]
@@ -20,16 +20,21 @@ flowchart LR
     CLI --> Retrieve[Retrieve workflow]
     CLI --> Review[Review markdown workflow]
     CLI --> Analyze[Analyze workflow]
-    Index --> Repo[(Local C# repository)]
+    Repo[(Local C# repository)] --> Index
     Index --> Published[(Published index)]
     Published --> Ask & Inspect & Retrieve & Evaluate & Review
     Results --> Review & Analyze
-    Human[Human reviewer] --> Analyze
+    Benchmark[(Versioned benchmark)] --> Evaluate & Analyze
+    Evaluate --> Results[(Experiment results)]
+    Evaluate --> Template[(Review template JSON)]
+    Template --> Human[Human reviewer]
+    Human --> Grades[(Review JSON)]
+    Grades --> Review
+    Template -->|Fallback| Review
+    Grades -->|Completed review| Analyze
     Analyze --> Scores[(Factual analysis)]
     Ask --> LocalModels[(Local embedding and LLM runtimes)]
     Index & Retrieve & Evaluate --> LocalModels
-    Evaluate --> Benchmark[(Versioned benchmark)]
-    Evaluate --> Results[(Experiment results)]
 ```
 
 ## Runtime components
@@ -41,7 +46,8 @@ flowchart TB
         Index[Index orchestration]
         Ask[Shared ask orchestration in CLI]
         Evaluate[Paired evaluation]
-        Inspect[NetworkX graph queries]
+        Graph[NetworkX graph loading and queries]
+        GraphEvidence[Graph evidence assembly]
         Retrieval[Source retrieval]
         Answer[Prompt and citation validation]
         Validation[Contract validation]
@@ -53,16 +59,19 @@ flowchart TB
     LLM[Local generation subprocess]
     Runs[(Experiment and review records)]
 
-    CLI --> Index & Ask & Inspect & Evaluate & Retrieval
+    CLI --> Index & Ask & Evaluate & Retrieval
+    CLI -->|inspect| Graph
     Index --> Roslyn --> Repository
     Roslyn -->|Versioned JSON| Index
     Index --> Validation --> Files
     Index -->|Optional embeddings| Embeddings
-    Files --> Inspect & Retrieval
+    Files --> Graph & Retrieval
     Evaluate -->|Shared ask callback| Ask
     Evaluate --> Runs
     Ask --> Retrieval & Answer
-    Ask -->|Graph mode| Inspect
+    Ask -->|Load graph in graph mode| Graph
+    Ask -->|Graph mode| GraphEvidence
+    GraphEvidence -->|Bounded queries| Graph
     Retrieval --> Embeddings
     Answer --> LLM
 ```
@@ -79,20 +88,22 @@ sequenceDiagram
 
     C->>I: index(solution or project)
     I->>A: Create staging and building manifest
-    I->>V: Validate extractor request
-    I->>X: Send request on stdin
-    X-->>I: Return versioned result on stdout
-    I->>A: Save raw extractor JSON
-    I->>V: Validate result and capture source snapshots
-    alt Publishable extraction
-        I->>A: Write graph export, snapshots, chunks and diagnostics
+    alt Index build succeeds
+        I->>V: Validate extractor request
+        I->>X: Send request on stdin
+        X-->>I: Return versioned result on stdout
+        I->>A: Save extractor result JSON
+        I->>V: Validate result and capture source snapshots
+        Note over I: Succeeded or partial extraction can be published
+        I->>A: Write graph export, snapshots and chunks
         opt Embedding requested
             I->>A: Write validated embeddings
         end
+        I->>A: Write diagnostics
         I->>V: Validate complete manifest
-        I->>A: Write manifest and atomically rename directory
+        I->>A: Write complete manifest and atomically rename directory
         I-->>C: Published index path
-    else Extraction, validation or publication fails
+    else A build step fails after the initial manifest write
         I->>A: Preserve staging with failed manifest and error
         I-->>C: Failure with staging path
     end
@@ -103,23 +114,33 @@ sequenceDiagram
 ```mermaid
 flowchart LR
     Ask[Standalone ask] --> SR[Source retrieval]
-    Benchmark[Versioned benchmark] --> Gate[Check extraction coverage]
+    Index[Published index] --> Gate[Check extraction coverage]
     Gate -->|Partial without override| Reject[Warn and reject]
-    Gate -->|Complete extraction| Schedule[Paired schedule]
-    Gate -->|Warn and allow partial override| Schedule
-    Schedule --> SR
+    Gate -->|Complete extraction| Preflight[Validate benchmark and index compatibility]
+    Gate -->|Warn and allow partial override| Preflight
+    Benchmark[Versioned benchmark] --> Preflight
+    Preflight --> Schedule[Paired schedule]
+    Schedule --> InFlight[Checkpoint in-flight attempt]
+    InFlight --> SR
     SR --> Mode{Mode}
     SR -->|Source chunks in both modes| Context[Bounded evidence context]
     Mode -->|graph| GQ[Bounded graph query seeded from retrieved spans]
     GQ --> Context
-    Context --> Prompt[Prompt builder]
-    Prompt --> LLM[Local language model]
-    LLM --> Validate[Answer and citation validation]
-    Validate -->|ask| Output[Text or JSON answer]
-    Validate -->|evaluate| Record[Checkpoint attempt]
-    Record --> Summary[Operational and citation summary]
-    Record --> Review[Human factual review]
+    Context --> Prompt[Assemble prompt and select evidence]
+    Prompt -->|Evidence fits| LLM[Local language model]
+    Prompt -->|No evidence fits| Abstain[Insufficient-evidence response]
+    LLM --> Validate[Validate model response and citations]
+    Validate & Abstain --> Answer[Answer record]
+    Answer -->|ask| Output[Text or JSON answer]
+    Answer -->|evaluate| Attempt[Validate scheduled attempt]
+    Attempt --> Record[Checkpoint answer or failure record]
+    Record -->|More attempts| InFlight
+    Record -->|All attempts saved| Complete[Checkpoint completed run]
+    Complete --> Summary[Operational and citation summary]
+    Complete --> Materials[Review template and Markdown]
+    Materials --> Review[Human factual review]
     Review --> Analysis[Analyze factual scores]
+    Complete & Benchmark --> Analysis
 ```
 
 ## Module responsibilities
