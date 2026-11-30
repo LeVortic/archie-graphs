@@ -7,6 +7,9 @@ from .graph import query_neighborhood, query_paths
 
 LIMITS = {"max_seeds": 5, "max_depth": 2, "max_nodes_per_seed": 100,
           "max_edges_per_seed": 30, "max_paths": 20, "max_paths_per_pair": 2, "max_steps_per_pair": 1000}
+DIRECT_SUBCLASSES = re.compile(
+    r"(?:which|what) classes (?:inherit directly|directly inherit) from "
+    r"`?([\w]+(?:\.[\w]+)*)`?\s*\??", re.IGNORECASE)
 
 
 def _bounds(source):
@@ -47,6 +50,9 @@ def validate_graph_context(context):
         if key in seen or len(nodes) != len(edges) + 1:
             raise ValueError("Duplicate or disconnected graph evidence path")
         seen.add(key)
+        if context.get("selection") == "direct_inheritance" and (len(edges) != 1
+                or edges[0]["kind"] != "inherits" or [edges[0]["to"]] != context["diagnostics"]["seed_node_ids"]):
+            raise ValueError("Direct inheritance evidence must point to the requested base type")
         for number, edge in enumerate(edges):
             if (edge["from"] != nodes[number]["id"] or edge["to"] != nodes[number + 1]["id"]
                     or edge["status"] != "extracted" or not _backed(edge["source"], path["source_chunks"])):
@@ -92,6 +98,27 @@ def build_graph_context(graph, retrieved, chunks):
         sources = {chunk["id"]: chunk for edge in edges for chunk in edge_chunks[edge["id"]]}
         return {"nodes": [dict(graph.nodes[key]) for key in node_ids], "edges": edges,
                 "source_chunks": sorted(sources.values(), key=lambda chunk: chunk["id"])}
+
+    # shortcut: resolve explicit subclass-list wording, extend intent routing when other exact queries need it.
+    direct_query = DIRECT_SUBCLASSES.fullmatch(query.strip())
+    if direct_query:
+        target = direct_query[1].casefold()
+        bases = [key for key, node in graph.nodes(data=True) if node["kind"] == "type"
+                 and target in (node["qualified_name"].casefold(), node["name"].casefold())]
+        if len(bases) == 1:
+            base = bases[0]
+            edges = sorted((edge for _, _, edge in graph.in_edges(base, data=True)
+                            if edge["kind"] == "inherits" and edge["status"] == "extracted"),
+                           key=lambda edge: (graph.nodes[edge["from"]]["qualified_name"], edge["id"]))
+            paths = [make_path([edge]) for edge in edges]
+            if skipped:
+                raise ValueError("Cannot list all indexed subclasses: inheritance evidence is missing source chunks")
+            context = {"index_id": retrieved["index_id"], "extractor": graph.graph["extractor"],
+                       "selection": "direct_inheritance", "paths": paths,
+                       "diagnostics": {"seed_node_ids": bases, "limits": dict(LIMITS), "truncated": False,
+                                       "truncation_reasons": [], "skipped_unbacked_edges": 0}}
+            validate_graph_context(context)
+            return context
 
     def preferred_paths():
         anchors = [seed for seed in seeds if seed in named]

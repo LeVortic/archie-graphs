@@ -202,3 +202,27 @@ allows the run and records its extraction status. Factual analysis preserves the
 warning and status when reading such a run.
 
 Graph and storage ports and extractor probe and cancel remain proposed.
+
+## ADR-011: Answer direct subclass questions from indexed inheritance
+
+Status: Accepted
+
+### Context
+
+The outgoing graph search and prompt limits in ADR-008 can omit subclasses.
+Direct inheritance is stored as an incoming edge on the base type.
+
+### Decision
+
+When an explicit direct-subclass question resolves to one indexed base type,
+list every extracted incoming inheritance relationship with its source-backed
+citation. Build the list directly from the index without model generation or
+prompt limits. Record the selection as `direct_inheritance` in the answer.
+
+### Consequences
+
+- Completeness is limited to the indexed relationships. Partial extraction
+  remains visible, and missing source evidence fails the query.
+- ADR-004 and ADR-008 govern model-generated answers. A comparison involving
+  direct inheritance measures the deterministic lookup as part of graph mode,
+  so it cannot isolate the effect of supplying graph context to the model.

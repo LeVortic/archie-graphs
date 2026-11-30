@@ -9,6 +9,7 @@ from jsonschema import ValidationError
 from archie.answering import answer_graph, answer_source
 from archie.cli import main
 from archie.contracts import validate
+from archie.evaluation import check_citations
 from archie.graph_evidence import build_graph_context, clipped_excerpt, validate_graph_context, LIMITS
 from archie.retrieval import chunk_source
 
@@ -91,6 +92,33 @@ def test_context_is_deterministic_and_cycles_stop_at_depth(graph_data):
     result = build_graph_context(graph, retrieved, chunks)
     assert all(len(path["edges"]) <= 2 for path in result["paths"])
     assert any(path["nodes"][0]["id"] == path["nodes"][-1]["id"] for path in result["paths"])
+
+
+def test_direct_subclasses_include_every_indexed_match_without_generation(graph_data):
+    graph, retrieved, chunks = graph_data
+    base = "type:Core.Base"
+    edge = next(data for _, _, data in graph.in_edges(base, data=True))
+    child = graph.nodes[edge["from"]]
+    names = {child["qualified_name"]}
+    for number in range(25):
+        name = f"Derived{number}"
+        key = f"type:{name}"
+        graph.add_node(key, **{**child, "id": key, "name": name, "qualified_name": name})
+        graph.add_edge(key, base, **{**edge, "id": f"edge:{name}", "from": key})
+        names.add(name)
+    graph.add_edge(edge["from"], base, **{**edge, "id": "edge:other", "kind": "field_use"})
+    question = "Which classes inherit directly from Core.Base?"
+    retrieved = {**retrieved, "query": question, "matches": []}
+    context = build_graph_context(graph, retrieved, chunks)
+    model = RecordingModel()
+    result = answer_graph(retrieved, question, model, context, context_budget=1)
+    assert result["status"] == "succeeded"
+    assert not model.calls and not result["run"]["truncated"]
+    assert len(result["claims"]) == len(names)
+    assert {claim["text"] for claim in result["claims"]} == {
+        f"{name} inherits directly from Core.Base" for name in names}
+    assert check_citations(result, graph, chunks) == {
+        "checked": len(names), "valid": len(names), "invalid": 0, "errors": []}
 
 
 def test_graph_context_limits_empty_seeds_missing_snapshots_and_index_mismatch(graph_data):

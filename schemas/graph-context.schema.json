@@ -10,7 +10,10 @@
     "paths",
     "diagnostics"
   ],
+  "if": {"not": {"required": ["selection"]}},
+  "then": {"properties": {"paths": {"maxItems": 20}}},
   "properties": {
+    "selection": {"const": "direct_inheritance"},
     "index_id": {
       "$ref": "common.schema.json#/$defs/identifier"
     },
@@ -19,7 +22,6 @@
     },
     "paths": {
       "type": "array",
-      "maxItems": 20,
       "items": {
         "type": "object",
         "additionalProperties": false,

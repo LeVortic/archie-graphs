@@ -76,7 +76,8 @@ def _answer(retrieved, question, model: LanguageModel, *, context_budget=4096,
                       "timeout_seconds": timeout_seconds, "output_tokens": 0, "latency_ms": 0, "truncated": False}}
     try:
         selected, selected_graph = [], []
-        base_tokens = model.count_tokens(_messages(question, []))
+        direct = graph_context is not None and graph_context.get("selection") == "direct_inheritance"
+        base_tokens = 0 if direct else model.count_tokens(_messages(question, []))
         if base_tokens > context_budget:
             raise ValueError("Question and instructions exceed the context budget")
         if graph_context is not None:
@@ -85,7 +86,7 @@ def _answer(retrieved, question, model: LanguageModel, *, context_budget=4096,
                 raise ValueError("Graph and retrieval must use the same index")
             graph_budget = base_tokens + (context_budget - base_tokens) // 2
             for path in graph_context["paths"]:
-                if model.count_tokens(_messages(question, [], selected_graph + [path])) <= graph_budget:
+                if direct or model.count_tokens(_messages(question, [], selected_graph + [path])) <= graph_budget:
                     selected_graph.append(path)
             record["graph_context"] = deepcopy(graph_context)
             record["graph_context"]["paths"] = []
@@ -94,13 +95,14 @@ def _answer(retrieved, question, model: LanguageModel, *, context_budget=4096,
                 diagnostics["truncated"] = True
                 diagnostics["truncation_reasons"] = sorted(set(diagnostics["truncation_reasons"]) | {"context_budget"})
             record["run"]["truncated"] = record["graph_context"]["diagnostics"]["truncated"]
-        for chunk in retrieved["matches"]:
+        for chunk in ([] if direct else retrieved["matches"]):
             if model.count_tokens(_messages(question, selected + [chunk], selected_graph)) <= context_budget:
                 selected.append(chunk)
             else:
                 record["run"]["truncated"] = True
-        messages = _messages(question, selected, selected_graph)
-        record["run"]["context_tokens"] = model.count_tokens(messages)
+        if not direct:
+            messages = _messages(question, selected, selected_graph)
+            record["run"]["context_tokens"] = model.count_tokens(messages)
         record["context_chunk_ids"] = [chunk["id"] for chunk in selected]
         record["evidence"] = [{"id": f"evidence:{number}", "kind": "source_span",
                                "source": {key: chunk[key] for key in ("path", "start_line", "start_column", "end_line", "end_column")}}
@@ -113,9 +115,13 @@ def _answer(retrieved, question, model: LanguageModel, *, context_budget=4096,
             record["graph_context"]["paths"].append({**deepcopy(path), "evidence_id": evidence_id})
         record["context_chunk_ids"] = list(dict.fromkeys(record["context_chunk_ids"] + [chunk["id"]
             for path in selected_graph for chunk in path["source_chunks"]]))
-        if not selected and not selected_graph:
-            record.update(status="succeeded", answer="Insufficient evidence in the supplied source excerpts.")
-        else:
+        if direct:
+            record["claims"] = [
+                {"id": f"claim:{number}", "text": f"{child['qualified_name']} inherits directly from {base['qualified_name']}",
+                 "evidence_ids": [f"evidence:{number}"], "support_status": "supported"}
+                for number, (child, base) in enumerate((path["nodes"] for path in selected_graph), 1)
+            ]
+        elif selected or selected_graph:
             schema = deepcopy(RESPONSE_SCHEMA)
             schema["properties"]["claims"]["items"]["properties"]["evidence_ids"]["items"] = {
                 "type": "string", "enum": [evidence["id"] for evidence in record["evidence"]]}
@@ -138,9 +144,9 @@ def _answer(retrieved, question, model: LanguageModel, *, context_budget=4096,
             # Citations are checked mechanically; semantic support remains unverified.
             record["claims"] = [{"id": f"claim:{number}", **claim, "support_status": "uncertain"}
                                 for number, claim in enumerate(value["claims"], 1)]
-            record["answer"] = ("\n".join(f"- {claim['text']} [{', '.join(claim['evidence_ids'])}]" for claim in value["claims"])
-                                or "Insufficient evidence in the supplied source excerpts.")
-            record["status"] = "succeeded"
+        record["answer"] = ("\n".join(f"- {claim['text']} [{', '.join(claim['evidence_ids'])}]" for claim in record["claims"])
+                            or "Insufficient evidence in the supplied source excerpts.")
+        record["status"] = "succeeded"
     except (ValueError, OSError, ValidationError) as error:
         record["error"] = {"code": "ANSWER_FAILED", "severity": "error", "message": str(error),
                            "component": "answer", "recoverable": False}
