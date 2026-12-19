@@ -24,7 +24,7 @@ ASSEMBLY = PROJECT.parent / "bin/Debug/net10.0/ArchiE.Extractor.dll"
 
 
 class RoslynExtractor:
-    identity = {"id": "roslyn", "version": "0.1.0", "interface_version": "archie.extractor-interface.v1"}
+    identity = {"id": "roslyn", "version": "0.2.0", "interface_version": "archie.extractor-interface.v1"}
 
     def extract(self, request):
         if not ASSEMBLY.is_file():
@@ -92,6 +92,8 @@ def main(argv=None):
     analysis.add_argument("--review", required=True, help="Completed review JSON for the run")
     analysis.add_argument("--benchmark", required=True, help="Benchmark JSON used by the run")
     analysis.add_argument("--output", required=True, help="Analysis JSON to write (inputs are never modified)")
+    analysis.add_argument("--index", help="Index used by the run, for relationship coverage")
+    analysis.add_argument("--relationship-gold", help="JSON mapping question IDs to expected edge IDs")
     analysis.add_argument("--subset", action="append", default=[], metavar="NAME=REGEX",
                           help="Extra group of question IDs matching REGEX; repeatable")
     review = commands.add_parser("review-markdown", help="Refresh review.MD from a completed run")
@@ -192,7 +194,8 @@ def main(argv=None):
             return 1 if any(mode["failed"] or mode["citation_error_records"] for mode in summary["modes"].values()) else 0
         elif args.command == "analyze":
             subsets = dict(value.split("=", 1) for value in args.subset)
-            result = analyze_to_file(Path(args.run) / "experiment.json", args.review, args.benchmark, args.output, subsets)
+            result = analyze_to_file(Path(args.run) / "experiment.json", args.review, args.benchmark, args.output, subsets,
+                                     index=args.index, relationship_gold=args.relationship_gold)
             print(json.dumps({"status": "complete", "run_id": result["run_id"], "path": str(Path(args.output).resolve())}))
         elif args.command == "review-markdown":
             print(regenerate_review_markdown(args.run, args.index))

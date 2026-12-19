@@ -87,7 +87,7 @@
         "id": { "$ref": "#/$defs/identifier" },
         "from": { "$ref": "#/$defs/identifier" },
         "to": { "$ref": "#/$defs/identifier" },
-        "kind": { "type": "string", "enum": ["contains", "references", "inherits", "implements", "field_use", "constructor_use", "calls", "returns", "parameter_type"] },
+        "kind": { "type": "string", "enum": ["contains", "references", "inherits", "implements", "field_use", "constructor_use", "calls", "returns", "parameter_type", "creates", "overrides"] },
         "status": { "type": "string", "enum": ["extracted", "unresolved", "inferred"] },
         "source": { "$ref": "#/$defs/sourceSpan" },
         "confidence": { "type": "number", "minimum": 0, "maximum": 1 }

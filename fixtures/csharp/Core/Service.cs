@@ -6,3 +6,5 @@ public class Service : BaseService, IService
 {
     public override void Run() { }
 }
+
+public interface IDerived : IService { }

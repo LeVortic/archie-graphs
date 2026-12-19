@@ -6,6 +6,7 @@ using Microsoft.Build.Locator;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.MSBuild;
+using Microsoft.CodeAnalysis.Text;
 
 MSBuildLocator.RegisterDefaults();
 try
@@ -43,11 +44,12 @@ try
     var symbolIds = new Dictionary<string, string>(StringComparer.Ordinal);
     string Key(ISymbol symbol) => symbol.ContainingAssembly.Identity + "|" + symbol.OriginalDefinition.GetDocumentationCommentId();
     var documents = new List<(Document Document, SyntaxNode Syntax, SemanticModel Model, Project Project)>();
-    object Span(SyntaxNode syntax)
+    object Span(SyntaxNode syntax, TextSpan? evidence = null)
     {
         var text = syntax.SyntaxTree.GetText(token);
-        var start = text.Lines.GetLinePosition(syntax.SpanStart);
-        var end = text.Lines.GetLinePosition(Math.Max(syntax.SpanStart, syntax.Span.End - 1));
+        var span = evidence ?? syntax.Span;
+        var start = text.Lines.GetLinePosition(span.Start);
+        var end = text.Lines.GetLinePosition(Math.Max(span.Start, span.End - 1));
         return new { path = Relative(syntax.SyntaxTree.FilePath), start_line = start.Line + 1,
             start_column = start.Character + 1, end_line = end.Line + 1, end_column = end.Character + 1 };
     }
@@ -82,12 +84,12 @@ try
         symbol = symbol.OriginalDefinition;
         return symbols.TryGetValue(symbol, out var id) ? id : symbolIds.GetValueOrDefault(Key(symbol));
     }
-    void Edge(ISymbol? from, ISymbol? to, string kind, SyntaxNode syntax)
+    void Edge(ISymbol? from, ISymbol? to, string kind, SyntaxNode syntax, TextSpan? evidence = null)
     {
         var source = Find(from);
         var target = Find(to);
         if (source is null || target is null) return; // External framework symbols are outside this index.
-        var span = Span(syntax);
+        var span = Span(syntax, evidence);
         var identity = source + "|" + target + "|" + kind + "|" + JsonSerializer.Serialize(span);
         var id = "edge:" + Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(identity)));
         edges[id] = new { id, from = source, to = target, kind, status = "extracted", source = span, confidence = 1.0 };
@@ -96,25 +98,35 @@ try
     {
         foreach (var declaration in syntax.DescendantNodes().OfType<TypeDeclarationSyntax>())
         {
-            var symbol = model.GetDeclaredSymbol(declaration, token);
-            if (symbol is null || declaration.BaseList is null) continue;
+            if (model.GetDeclaredSymbol(declaration, token) is not INamedTypeSymbol symbol || declaration.BaseList is null)
+                continue;
             foreach (var parent in declaration.BaseList.Types)
             {
                 var target = model.GetTypeInfo(parent.Type, token).Type;
-                Edge(symbol, target, target?.TypeKind == TypeKind.Interface ? "implements" : "inherits", parent.Type);
+                var kind = target?.TypeKind == TypeKind.Interface && symbol.TypeKind != TypeKind.Interface
+                    ? "implements" : "inherits";
+                Edge(symbol, target, kind, parent.Type);
             }
         }
         foreach (var field in syntax.DescendantNodes().OfType<FieldDeclarationSyntax>())
         {
             var owner = (model.GetDeclaredSymbol(field.Declaration.Variables[0], token) as IFieldSymbol)?.ContainingType;
-            Edge(owner, model.GetTypeInfo(field.Declaration.Type, token).Type, "field_use", field.Declaration.Type);
+            Edge(owner, model.GetTypeInfo(field.Declaration.Type, token).Type, "field_use", field.Declaration);
         }
-        foreach (var constructor in syntax.DescendantNodes().OfType<ConstructorDeclarationSyntax>())
+        foreach (var declaration in syntax.DescendantNodes().OfType<BaseMethodDeclarationSyntax>())
         {
-            var owner = model.GetDeclaredSymbol(constructor, token)?.ContainingType;
-            foreach (var parameter in constructor.ParameterList.Parameters)
-                if (parameter.Type is not null)
-                    Edge(owner, model.GetTypeInfo(parameter.Type, token).Type, "constructor_use", parameter.Type);
+            if (model.GetDeclaredSymbol(declaration, token) is not IMethodSymbol method) continue;
+            foreach (var parameter in declaration.ParameterList.Parameters)
+            {
+                if (parameter.Type is null) continue;
+                var target = model.GetTypeInfo(parameter.Type, token).Type;
+                Edge(method, target, "parameter_type", parameter.Type);
+                if (method.MethodKind == MethodKind.Constructor)
+                    Edge(method.ContainingType, target, "parameter_type", parameter.Type);
+            }
+            if (method.OverriddenMethod is { } overridden && declaration is MethodDeclarationSyntax ordinaryMethod)
+                Edge(method, overridden, "overrides", ordinaryMethod,
+                    TextSpan.FromBounds(ordinaryMethod.SpanStart, ordinaryMethod.ParameterList.Span.End));
         }
         foreach (var creation in syntax.DescendantNodes().OfType<BaseObjectCreationExpressionSyntax>())
         {
@@ -124,8 +136,9 @@ try
                 Diagnostic("UNRESOLVED_CONSTRUCTOR", "Unresolved constructor in " + Relative(creation.SyntaxTree.FilePath));
                 continue;
             }
-            var owner = model.GetEnclosingSymbol(creation.SpanStart, token)?.ContainingType;
-            Edge(owner, constructor.ContainingType, "constructor_use", creation);
+            var owner = model.GetEnclosingSymbol(creation.SpanStart, token);
+            Edge(owner?.ContainingType, constructor.ContainingType, "constructor_use", creation);
+            Edge(owner, constructor.ContainingType, "creates", creation);
         }
         foreach (var call in syntax.DescendantNodes().OfType<InvocationExpressionSyntax>())
         {
@@ -148,8 +161,8 @@ try
     }
     var result = new {
         schema_version = "archie.extractor-result.v1", schema_revision = 1,
-        extractor = new { id = "roslyn", version = "0.1.0", interface_version = "archie.extractor-interface.v1",
-            capabilities = new[] { "types", "methods", "inherits", "implements", "calls", "field_use", "constructor_use" } },
+        extractor = new { id = "roslyn", version = "0.2.0", interface_version = "archie.extractor-interface.v1",
+            capabilities = new[] { "types", "methods", "inherits", "implements", "calls", "field_use", "constructor_use", "parameter_type", "creates", "overrides" } },
         input = new { path = input, content_hash = "sha256:" + Convert.ToHexStringLower(hash.GetHashAndReset()) },
         status = diagnostics.Count == 0 ? "succeeded" : "partial",
         projects = projects.Select(p => new { id = ProjectId(p), name = p.Name, path = Relative(p.FilePath!) }),

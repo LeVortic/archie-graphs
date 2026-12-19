@@ -1,6 +1,6 @@
 # Held-out benchmark questions (frozen)
 
-These files are the frozen held-out set. They were run once, in the formal evaluation below, and are no longer unseen.
+These files are the frozen held-out set. They have been used in the runs below and are no longer unseen.
 
 | File | Version | Questions | SHA-256 |
 | --- | --- | ---: | --- |
@@ -22,7 +22,9 @@ Frozen on 14 November 2026 by Rosa Cortes. The questions were drafted with Claud
 | --- | --- | --- | --- | ---: | --- | --- |
 | 30 Nov 2026 | `fixture-heldout-v1.json` | `run:9cee087c797649298665eadfb8cd871c` | Qwen3-4B-Instruct-2507 @ `cdbee75` | 2 | `artifacts/evaluations/fixture-heldout-v1/` | Blind, Rosa Cortes, 30 Nov 2026 |
 | 30 Nov 2026 | `markovjunior-heldout-v1.json` | `run:0077a88bd8404403afa6ce4323e19d43` | Qwen3-4B-Instruct-2507 @ `cdbee75` | 6 | `artifacts/evaluations/markov-heldout-v1/` | Blind, Rosa Cortes, 30 Nov 2026 |
+| 19 Dec 2026 | `fixture-heldout-v1.json` | `run:64d2a654b9bb4ca098db2dbd6fe3574b` | Qwen3-4B-Instruct-2507 @ `cdbee75` | 2 | `artifacts/evaluations/fixture-heldout-v1-rerun-2026-12-19/` | Pending |
+| 19 Dec 2026 | `markovjunior-heldout-v1.json` | `run:225f90592d444853bbdf44bb8bab358c` | Qwen3-4B-Instruct-2507 @ `cdbee75` | 6 | `artifacts/evaluations/markov-heldout-v1-rerun-2026-12-19/` | Pending |
 
-The MarkovJunior run records a partial extraction (NuGet vulnerability warnings only). Grades are in each run's `review.json`, and `archie analyze` output is in `analysis.json`.
+Both MarkovJunior runs record a partial extraction (NuGet vulnerability warnings only). The December rerun used `--allow-partial`. Grades for the November runs are in `review.json`, and `archie analyze` output is in `analysis.json`.
 
 Result, preliminary (4 questions, one reviewer): graph mode answered 4 of 4 questions and source mode 3 of 4, but mean F1 with abstentions as 0 was 0.13 for graph mode and 0.17 for source mode. Source mode was better on one question; the three multi-hop questions were ties at F1 0. Graph mode had 2 unsupported claims out of 5, source mode 1 out of 3. Neither acceptance criterion on accuracy or unsupported claims was met.

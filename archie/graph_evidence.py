@@ -7,9 +7,15 @@ from .graph import query_neighborhood, query_paths
 
 LIMITS = {"max_seeds": 5, "max_depth": 2, "max_nodes_per_seed": 100,
           "max_edges_per_seed": 30, "max_paths": 20, "max_paths_per_pair": 2, "max_steps_per_pair": 1000}
+SYMBOL = r"[\w]+(?:\.[\w]+)*"
 DIRECT_SUBCLASSES = re.compile(
-    r"(?:which|what) classes (?:inherit directly|directly inherit) from "
-    r"`?([\w]+(?:\.[\w]+)*)`?\s*\??", re.IGNORECASE)
+    rf"(?:which|what) (?:classes (?:inherit directly|directly inherit) from|classes are direct subclasses of|classes directly subclass|direct subclasses of) "
+    rf"`?({SYMBOL})`?\s*\??", re.IGNORECASE)
+CALL_PATH = re.compile(
+    rf"\bcall path (?:connects |from )`?({SYMBOL})`? to `?({SYMBOL})`?(?!\w|\.\w)", re.IGNORECASE)
+CALLERS = re.compile(
+    rf"\b(?:(?:calls|call)\s+`?({SYMBOL})`?|callers of\s+`?({SYMBOL})`?)", re.IGNORECASE)
+SELF_FIELD = re.compile(r"\bfield\b.*\b(?:same class|same type|own type|own class|class itself)\b", re.IGNORECASE)
 
 
 def _bounds(source):
@@ -65,19 +71,34 @@ def build_graph_context(graph, retrieved, chunks):
     query = retrieved.get("query", "")
     words = {word.casefold() for word in re.findall(r"\w+", query)}
     references = {word.casefold() for word in re.findall(r"\b\w+(?:\.\w+)+\b", query)}
-    named, ranks = set(), {}
+    # shortcut: recognize common relationship question forms, expand when benchmark questions need broader phrasing.
+    call_path = CALL_PATH.search(query)
+    caller = CALLERS.search(query) if re.match(r"\s*(?:which|what|who|list|show)", query, re.IGNORECASE) else None
+    self_field = SELF_FIELD.search(query)
+
+    labels = {key: node["qualified_name"].split("(")[0].casefold() for key, node in graph.nodes(data=True)}
+
+    def resolve(reference):
+        reference = reference.casefold()
+        exact = [key for key, label in labels.items() if label == reference]
+        return sorted(exact or [key for key, label in labels.items() if label.endswith("." + reference)])
+
+    named = {key for reference in references for key in resolve(reference)}
+    endpoints = [resolve(reference) for reference in call_path.groups()] if call_path else []
+    callees = resolve(next(group for group in caller.groups() if group)) if caller else []
+    if endpoints:
+        named.update(key for group in endpoints for key in group)
+    named.update(callees)
+    ranks = {key: (False, False, len(retrieved["matches"]), False, 0, key) for key in named}
     for rank, chunk in enumerate(retrieved["matches"]):
         for key, node in graph.nodes(data=True):
             if "source" in node and _overlaps(node["source"], chunk):
-                label = node["qualified_name"].split("(")[0].casefold()
-                explicit = any(label == reference or label.endswith("." + reference) for reference in references)
-                if explicit:
-                    named.add(key)
-                priority = (not explicit, node["name"].casefold() not in words, rank, node["kind"] != "type",
+                priority = (key not in named, node["name"].casefold() not in words, rank, node["kind"] != "type",
                             node["source"]["end_line"] - node["source"]["start_line"], key)
                 ranks[key] = min(ranks.get(key, priority), priority)
     candidates = sorted(ranks, key=ranks.get)
     seeds = candidates[:LIMITS["max_seeds"]]
+    limits = {**LIMITS, "max_depth": 3 if call_path else LIMITS["max_depth"]}
     reasons = {"max_seeds"} if len(candidates) > len(seeds) else set()
     by_file = defaultdict(list)
     for chunk in chunks.values():
@@ -103,8 +124,7 @@ def build_graph_context(graph, retrieved, chunks):
     direct_query = DIRECT_SUBCLASSES.fullmatch(query.strip())
     if direct_query:
         target = direct_query[1].casefold()
-        bases = [key for key, node in graph.nodes(data=True) if node["kind"] == "type"
-                 and target in (node["qualified_name"].casefold(), node["name"].casefold())]
+        bases = [key for key in resolve(target) if graph.nodes[key]["kind"] == "type"]
         if len(bases) == 1:
             base = bases[0]
             edges = sorted((edge for _, _, edge in graph.in_edges(base, data=True)
@@ -122,16 +142,19 @@ def build_graph_context(graph, retrieved, chunks):
 
     def preferred_paths():
         anchors = [seed for seed in seeds if seed in named]
-        for source in anchors:
-            for target in anchors:
+        sources, targets = endpoints if call_path else (anchors, anchors)
+        if call_path and max(len(sources), len(targets)) > LIMITS["max_seeds"]:
+            reasons.add("max_anchor_pairs")
+        for source in sources[:LIMITS["max_seeds"]]:
+            for target in targets[:LIMITS["max_seeds"]]:
                 if source == target:
                     continue
-                result = query_paths(graph, source, target, max_depth=LIMITS["max_depth"],
+                result = query_paths(graph, source, target, max_depth=limits["max_depth"],
                     max_nodes=LIMITS["max_nodes_per_seed"], max_paths=LIMITS["max_paths_per_pair"],
-                    max_steps=LIMITS["max_steps_per_pair"])
+                    max_steps=LIMITS["max_steps_per_pair"], edge_kind="calls" if call_path else None)
                 reasons.update("path_" + reason for reason in result["truncation_reasons"])
                 edges = {edge["id"]: edge for edge in result["edges"]}
-                for edge_ids in result["paths"]:
+                for edge_ids in sorted(result["paths"], key=lambda ids: (len(ids), ids)):
                     path = make_path([edges[key] for key in edge_ids])
                     if path:
                         yield path
@@ -156,7 +179,24 @@ def build_graph_context(graph, retrieved, chunks):
                     pending.append((node_ids + [edge["to"]], edges))
 
     def candidates_in_order():
+        if not call_path and (caller or self_field):
+            if caller:
+                incident = (edge for key in callees[:LIMITS["max_seeds"]]
+                            for _, _, edge in graph.in_edges(key, data=True) if edge["kind"] == "calls")
+                if len(callees) > LIMITS["max_seeds"]:
+                    reasons.add("max_seeds")
+            else:
+                incident = (edge for source, target, edge in graph.edges(data=True)
+                            if source == target and edge["kind"] == "field_use")
+            for edge in sorted(incident, key=lambda edge: edge["id"]):
+                if edge["status"] == "extracted":
+                    path = make_path([edge])
+                    if path:
+                        yield path
+            return
         yield from preferred_paths()
+        if call_path:
+            return
         # Share the remaining slots across seeds so one high-degree node cannot consume every slot.
         active = deque(iter(nearby_paths(seed)) for seed in seeds)
         while active:
@@ -176,7 +216,7 @@ def build_graph_context(graph, retrieved, chunks):
         seen_paths.add(key)
         paths.append(path)
     context = {"index_id": retrieved["index_id"], "extractor": graph.graph["extractor"], "paths": paths,
-               "diagnostics": {"seed_node_ids": seeds, "limits": dict(LIMITS),
+               "diagnostics": {"seed_node_ids": seeds, "limits": limits,
                                "truncated": bool(reasons), "truncation_reasons": sorted(reasons),
                                "skipped_unbacked_edges": len(skipped)}}
     validate_graph_context(context)

@@ -332,3 +332,15 @@ def test_cycle_search_matches_networkx_on_small_graphs(traversal_graph):
         actual = query_cycles(graph, max_paths=100)
         assert {tuple(path) for path in actual["cycles"]} == expected
         assert not actual["truncated"]
+
+
+def test_typed_paths_find_shorter_evidence_before_result_cutoff(traversal_graph):
+    from archie.graph import query_paths
+
+    graph = traversal_graph
+    for _, _, edge in graph.edges(data=True):
+        edge.update(kind="calls", status="extracted")
+    graph.add_edge("A", "D", key="ad", **{"id": "ad", "kind": "calls", "status": "extracted", "from": "A", "to": "D"})
+    result = query_paths(graph, "A", "D", edge_kind="calls", max_paths=1)
+    assert result["paths"] == [["ad"]]
+    assert result["truncation_reasons"] == ["max_paths"]

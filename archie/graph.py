@@ -1,5 +1,6 @@
 """Evidence-preserving graphs and bounded dependency queries."""
 import json
+from collections import deque
 from itertools import islice
 from pathlib import Path
 
@@ -85,8 +86,6 @@ def _result(graph, nodes, edges, reasons, **details):
 
 def query_neighborhood(graph, symbol, *, reverse=False, max_depth=2, max_nodes=100, max_edges=1000):
     """Return outgoing or incoming breadth-first evidence within the requested depth."""
-    from collections import deque
-
     for name, value, maximum in (("max_depth", max_depth, 10), ("max_nodes", max_nodes, 1000),
                                  ("max_edges", max_edges, 1000)):
         _check_limit(name, value, maximum)
@@ -116,8 +115,8 @@ def query_neighborhood(graph, symbol, *, reverse=False, max_depth=2, max_nodes=1
                    limits={"max_depth": max_depth, "max_nodes": max_nodes, "max_edges": max_edges})
 
 
-def _search_paths(graph, source, target, *, max_depth, max_nodes, max_paths, max_steps):
-    """Bound edge-distinct simple-path search, including work between results."""
+def _search_paths(graph, source, target, *, max_depth, max_nodes, max_paths, max_steps, edge_kind=None):
+    """Bound simple-path search. Typed searches return shorter paths first."""
     for name, value, maximum in (("max_depth", max_depth, 10), ("max_nodes", max_nodes, 1000),
                                  ("max_paths", max_paths, 100), ("max_steps", max_steps, 100000)):
         _check_limit(name, value, maximum)
@@ -127,6 +126,7 @@ def _search_paths(graph, source, target, *, max_depth, max_nodes, max_paths, max
     cycles = source is None
     found, reasons, visited = [], set(), set()
     steps = 0
+    pending = deque()
 
     def visit(node):
         if node not in visited:
@@ -145,6 +145,8 @@ def _search_paths(graph, source, target, *, max_depth, max_nodes, max_paths, max
                 reasons.add("max_steps")
                 return
             steps += 1
+            if edge_kind is not None and (data["kind"] != edge_kind or data["status"] != "extracted"):
+                continue
             # Only the smallest node starts a cycle, so rotations are not repeated.
             if cycles and neighbor < start:
                 continue
@@ -157,7 +159,12 @@ def _search_paths(graph, source, target, *, max_depth, max_nodes, max_paths, max
                     return
                 found.append(path + [dict(data)])
             elif neighbor not in ancestors:
-                walk(start, neighbor, ancestors | {neighbor}, path + [dict(data)])
+                next_path = path + [dict(data)]
+                next_ancestors = ancestors | {neighbor}
+                if edge_kind is None:
+                    walk(start, neighbor, next_ancestors, next_path)
+                elif len(next_path) < max_depth:
+                    pending.append((neighbor, next_ancestors, next_path))
             if reasons:
                 return
 
@@ -169,6 +176,8 @@ def _search_paths(graph, source, target, *, max_depth, max_nodes, max_paths, max
             if not visit(start):
                 break
             walk(start, start, {start}, [])
+            while pending and not reasons:
+                walk(start, *pending.popleft())
             if reasons:
                 break
     edges = {edge["id"]: edge for path in found for edge in path}
@@ -182,9 +191,9 @@ def _search_paths(graph, source, target, *, max_depth, max_nodes, max_paths, max
                            "max_paths": max_paths, "max_steps": max_steps})
 
 
-def query_paths(graph, source, target, *, max_depth=3, max_nodes=100, max_paths=10, max_steps=10000):
+def query_paths(graph, source, target, *, max_depth=3, max_nodes=100, max_paths=10, max_steps=10000, edge_kind=None):
     return _search_paths(graph, source, target, max_depth=max_depth, max_nodes=max_nodes,
-                         max_paths=max_paths, max_steps=max_steps)
+                         max_paths=max_paths, max_steps=max_steps, edge_kind=edge_kind)
 
 
 def query_cycles(graph, *, max_depth=3, max_nodes=100, max_paths=10, max_steps=10000):

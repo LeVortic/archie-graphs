@@ -8,7 +8,7 @@ import hashlib
 import json
 from warnings import warn
 
-from .graph import PARTIAL_WARNING
+from .graph import PARTIAL_WARNING, load_graph
 import math
 import re
 import statistics
@@ -180,7 +180,25 @@ def _group(records):
             "paired_f1": _paired(records)}
 
 
-def analyze(experiment_path, review_path, benchmark_path, subsets=None):
+def _relationship_coverage(answers, items, gold, indexed):
+    coverage = []
+    for number, answer in enumerate(answers):
+        question = answer["question_id"]
+        if answer["mode"] != "graph" or question not in gold:
+            continue
+        expected = set(gold[question])
+        graph_evidence = {e["id"]: e["edge_ids"] for e in answer.get("evidence", []) if e["kind"] == "graph_path"}
+        labels = (items[number].get("assessment") or {}).get("claim_labels", {})
+        correct_citations = {edge for claim in answer["claims"] if labels.get(claim["id"]) in CORRECT_LABELS
+                             for citation in claim["evidence_ids"] for edge in graph_evidence.get(citation, ())}
+        supplied = {edge for edges in graph_evidence.values() for edge in edges}
+        coverage.append({"question_id": question, "expected": sorted(expected),
+                         "indexed": sorted(expected & indexed), "supplied": sorted(expected & supplied),
+                         "cited_by_correct_claims": sorted(expected & correct_citations)})
+    return coverage
+
+
+def analyze(experiment_path, review_path, benchmark_path, subsets=None, *, index=None, relationship_gold=None):
     """Return the analysis as a dict; subsets maps a name to a regular expression over question IDs."""
     experiment = json.loads(Path(experiment_path).read_text(encoding="utf-8"))
     review = json.loads(Path(review_path).read_text(encoding="utf-8"))
@@ -198,7 +216,7 @@ def analyze(experiment_path, review_path, benchmark_path, subsets=None):
     for name, pattern in (subsets or {}).items():
         expression = re.compile(pattern)
         groups[name] = [r for r in records if expression.search(r["question_id"])]
-    return {
+    result = {
         "schema_version": "archie.analysis.v1",
         "run_id": experiment["run_id"],
         "benchmark_version": benchmark["version"],
@@ -221,11 +239,32 @@ def analyze(experiment_path, review_path, benchmark_path, subsets=None):
         "per_answer": records,
     }
 
+    if (index is None) != (relationship_gold is None):
+        raise ValueError("Relationship coverage requires both an index and relationship gold")
+    if relationship_gold is not None:
+        graph = load_graph(index)
+        if graph.graph["index_id"] != experiment["index_id"]:
+            raise ValueError("Relationship coverage index must match the experiment")
+        gold = json.loads(Path(relationship_gold).read_text(encoding="utf-8"))
+        if not isinstance(gold, dict) or any(question not in questions or not isinstance(edges, list)
+                or not edges or any(not isinstance(edge, str) or not edge.startswith("edge:") for edge in edges)
+                or len(edges) != len(set(edges)) for question, edges in gold.items()):
+            raise ValueError("Relationship gold must map benchmark question IDs to unique expected edge IDs")
+        indexed = {edge["id"] for _, _, edge in graph.edges(data=True) if edge["status"] == "extracted"}
+        result["inputs"]["relationship_gold"] = {"path": str(relationship_gold), "sha256": _digest(relationship_gold)}
+        result["index_id"] = graph.graph["index_id"]
+        result["relationship_coverage"] = _relationship_coverage(experiment["answers"], items, gold, indexed)
+    return result
 
-def analyze_to_file(experiment_path, review_path, benchmark_path, output_path, subsets=None):
+
+def analyze_to_file(experiment_path, review_path, benchmark_path, output_path, subsets=None, *,
+                    index=None, relationship_gold=None):
     output_path = Path(output_path).resolve()
-    if output_path in {Path(p).resolve() for p in (experiment_path, review_path, benchmark_path)}:
+    if output_path in {Path(p).resolve() for p in (experiment_path, review_path, benchmark_path, relationship_gold) if p is not None}:
         raise ValueError("The analysis output must not replace an input record")
-    result = analyze(experiment_path, review_path, benchmark_path, subsets)
+    if index is not None and output_path.is_relative_to(Path(index).resolve()):
+        raise ValueError("The analysis output must not write into the published index")
+    result = analyze(experiment_path, review_path, benchmark_path, subsets, index=index,
+                     relationship_gold=relationship_gold)
     output_path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     return result

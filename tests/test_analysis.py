@@ -137,3 +137,32 @@ def test_analyze_cli(records, tmp_path, capsys):
     assert "a" in json.loads(output.read_text())["groups"]
     assert main(["analyze", str(run), "--review", str(records["review"]), "--benchmark", str(records["benchmark"]),
                  "--output", str(output), "--subset", "no-equals-sign"]) == 1
+
+
+def test_relationship_coverage_distinguishes_index_evidence_and_correct_citations(records, tmp_path, monkeypatch):
+    from networkx import MultiDiGraph
+
+    experiment = json.loads(records["experiment"].read_text())
+    experiment["index_id"] = "index:test"
+    answer = experiment["answers"][1]
+    answer["evidence"] = [
+        {"id": "evidence:1", "kind": "graph_path", "edge_ids": ["edge:correct"]},
+        {"id": "evidence:2", "kind": "graph_path", "edge_ids": ["edge:unsupported"]},
+    ]
+    for number, claim in enumerate(answer["claims"], 1):
+        claim["evidence_ids"] = [f"evidence:{number}"]
+    records["experiment"].write_text(json.dumps(experiment))
+    graph = MultiDiGraph(index_id="index:test")
+    for edge in ("correct", "unsupported", "missing_from_context"):
+        graph.add_edge("a", "b", id=f"edge:{edge}", status="extracted")
+    monkeypatch.setattr("archie.analysis.load_graph", lambda _: graph)
+    gold = tmp_path / "gold.json"
+    gold.write_text(json.dumps({"question:a": ["edge:correct", "edge:unsupported",
+                                               "edge:missing_from_context", "edge:missing_from_index"]}))
+    result = analyze(records["experiment"], records["review"], records["benchmark"],
+                     index=tmp_path / "index", relationship_gold=gold)
+    row, = result["relationship_coverage"]
+    assert len(row["expected"]) == 4
+    assert len(row["indexed"]) == 3
+    assert len(row["supplied"]) == 2
+    assert row["cited_by_correct_claims"] == ["edge:correct"]

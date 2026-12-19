@@ -101,18 +101,18 @@ def test_roslyn_fixture_end_to_end(tmp_path):
     assert a == b
     assert a["status"] == "succeeded", a["diagnostics"]
     assert len(a["projects"]) == 2
-    assert {e["kind"] for e in a["edges"]} == {"inherits", "implements", "calls", "field_use", "constructor_use"}
+    assert {e["kind"] for e in a["edges"]} == {"inherits", "implements", "calls", "field_use", "constructor_use", "parameter_type", "creates", "overrides"}
     by_id = {n["id"]: n for n in a["nodes"]}
     call = next(e for e in a["edges"] if e["kind"] == "calls")
     assert by_id[call["from"]]["project_id"] != by_id[call["to"]]["project_id"]
     assert call["source"]["start_line"] == 9
     assert {"field_use", "constructor_use"} <= set(a["extractor"]["capabilities"])
-    dependencies = [e for e in a["edges"] if e["kind"] in {"field_use", "constructor_use"}
+    dependencies = [e for e in a["edges"] if e["kind"] in {"field_use", "constructor_use", "parameter_type"}
                     and by_id[e["from"]]["name"] == "Controller"]
     assert {(e["kind"], by_id[e["from"]]["name"], by_id[e["to"]]["name"],
              e["source"]["start_line"]) for e in dependencies} == {
         ("field_use", "Controller", "IService", 7),
-        ("constructor_use", "Controller", "IService", 8),
+        ("parameter_type", "Controller", "IService", 8),
         ("constructor_use", "Controller", "Service", 10),
         ("constructor_use", "Controller", "Service", 11),
     }
@@ -120,7 +120,7 @@ def test_roslyn_fixture_end_to_end(tmp_path):
     controller = next(n["id"] for n in a["nodes"] if n["name"] == "Controller" and n["kind"] == "type")
     service = next(n["id"] for n in a["nodes"] if n["name"] == "IService")
     assert {e["id"] for e in query_dependencies(graph, controller)["edges"]} == {e["id"] for e in dependencies}
-    assert {e["kind"] for e in query_dependencies(graph, service, reverse=True)["edges"]} == {"field_use", "constructor_use", "implements"}
+    assert {e["kind"] for e in query_dependencies(graph, service, reverse=True)["edges"]} == {"field_use", "parameter_type", "implements", "inherits"}
     base = next(n["id"] for n in a["nodes"] if n["name"] == "BaseService")
     paths = query_paths(graph, controller, base)
     assert len(paths["paths"]) == 2 and all(len(path) == 2 for path in paths["paths"])
@@ -137,6 +137,17 @@ def test_roslyn_fixture_end_to_end(tmp_path):
     context = build_graph_context(graph, retrieved, chunks)
     assert any(len(path["edges"]) == 2 and path["nodes"][-1]["id"] == base for path in context["paths"])
     assert all(edge["status"] == "extracted" for path in context["paths"] for edge in path["edges"])
+    assert {(by_id[e["from"]]["qualified_name"], by_id[e["to"]]["name"], e["source"]["start_line"])
+            for e in a["edges"] if e["kind"] == "creates"} == {
+        ("Fixture.App.Controller.Create()", "Service", 10),
+        ("Fixture.App.Controller.CreateImplicit()", "Service", 11),
+    }
+    override = next(e for e in a["edges"] if e["kind"] == "overrides")
+    assert by_id[override["from"]]["qualified_name"] == "Fixture.Core.Service.Run()"
+    assert by_id[override["to"]]["qualified_name"] == "Fixture.Core.BaseService.Run()"
+    assert override["source"]["start_line"] == 7
+    assert any(e["kind"] == "inherits" and by_id[e["from"]]["name"] == "IDerived"
+               and by_id[e["to"]]["name"] == "IService" for e in a["edges"])
     lines = (ROOT / "fixtures/csharp/App/Controller.cs").read_text().splitlines()
     for edge in dependencies:
         assert by_id[edge["from"]]["project_id"] != by_id[edge["to"]]["project_id"]
@@ -144,7 +155,7 @@ def test_roslyn_fixture_end_to_end(tmp_path):
         assert span["path"] == "App/Controller.cs"
         assert span["start_line"] == span["end_line"]
         evidence = lines[span["start_line"] - 1][span["start_column"] - 1:span["end_column"]]
-        assert evidence == {7: "IService", 8: "IService", 10: "new Service()", 11: "new()"}[span["start_line"]]
+        assert evidence == {7: "IService service", 8: "IService", 10: "new Service()", 11: "new()"}[span["start_line"]]
 
 
 @pytest.mark.integration

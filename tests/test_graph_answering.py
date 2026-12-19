@@ -265,3 +265,31 @@ def test_prompt_relationships_match_saved_evidence(graph_data):
             assert relationship["to_name"] == saved["nodes"][i + 1]["qualified_name"]
             assert relationship["kind"] == saved["edges"][i]["kind"]
             assert relationship["source"] == saved["edges"][i]["source"]
+
+
+def test_typed_relationship_selection_without_retrieved_chunks(graph_data):
+    graph, retrieved, chunks = graph_data
+    a, b, c = graph.nodes
+    d = "method:Core.End"
+    graph.add_node(d, **{**graph.nodes[c], "id": d, "kind": "method", "name": "End",
+                         "qualified_name": "Core.End()"})
+    first = next(iter(graph.edges(data=True)))[2]
+    for source, target, kind, name in [
+        (a, b, "calls", "first"), (b, c, "calls", "middle"), (c, d, "calls", "last"),
+        (a, d, "field_use", "shortcut"), (a, a, "field_use", "self"),
+    ]:
+        edge = {**first, "from": source, "to": target, "kind": kind, "id": f"edge:{name}"}
+        graph.add_edge(source, target, key=edge["id"], **edge)
+
+    for question, expected in [
+        ("What static call path connects App.CheckoutController to Core.End.",
+         [["edge:first", "edge:middle", "edge:last"]]),
+        ("Which method calls Core.End?", [["edge:last"]]),
+        ("Which class has a field whose type is the same class?", [["edge:self"]]),
+    ]:
+        retrieval = {**retrieved, "query": question, "matches": []}
+        context = build_graph_context(graph, retrieval, chunks)
+        assert [[edge["id"] for edge in path["edges"]] for path in context["paths"]] == expected
+        answer = answer_graph(retrieval, question, RecordingModel(), context)
+        assert answer["status"] == "succeeded"
+        assert [evidence["edge_ids"] for evidence in answer["evidence"]] == expected
